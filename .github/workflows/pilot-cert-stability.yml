@@ -1,0 +1,117 @@
+name: Pilot stable certification
+on:
+  push:
+    branches: [pilot-cert-stability-01]
+    paths: [.github/workflows/pilot-cert-stability.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  certify:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive_digest: ${{ steps.upload.outputs.artifact-digest }}
+      payload_digest: ${{ steps.fixture.outputs.digest }}
+    steps:
+      - id: fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib
+          fixture = dict(schema=1, synthetic=True, repository=os.environ["GITHUB_REPOSITORY"],
+                         anchor=os.environ["GITHUB_SHA"], source_run=os.environ["GITHUB_RUN_ID"],
+                         case="independent-opinions-single-certificate", valid=True)
+          pathlib.Path("certificate.json").write_text(json.dumps(fixture, sort_keys=True, separators=(",", ":")))
+          PY
+          printf 'digest=%s\n' "$(sha256sum certificate.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: synthetic-technical-certificate
+          path: certificate.json
+          if-no-files-found: error
+          retention-days: 3
+  review:
+    needs: certify
+    strategy:
+      matrix:
+        revision: [1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.certify.outputs.artifact }}
+          path: source
+      - shell: bash
+        env:
+          CERT_ID: ${{ needs.certify.outputs.artifact }}
+          ARCHIVE_DIGEST: ${{ needs.certify.outputs.archive_digest }}
+          PAYLOAD_DIGEST: ${{ needs.certify.outputs.payload_digest }}
+          REVISION: ${{ matrix.revision }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          paths = list(pathlib.Path("source").rglob("certificate.json"))
+          assert len(paths) == 1
+          raw = paths[0].read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == os.environ["PAYLOAD_DIGEST"]
+          cert = json.loads(raw)
+          assert cert["synthetic"] and cert["anchor"] == os.environ["GITHUB_SHA"] and cert["source_run"] == os.environ["GITHUB_RUN_ID"]
+          opinion = dict(certificate_id=int(os.environ["CERT_ID"]), archive_digest=os.environ["ARCHIVE_DIGEST"],
+                         payload_digest=os.environ["PAYLOAD_DIGEST"], revision=int(os.environ["REVISION"]),
+                         active=True, synthetic=True)
+          pathlib.Path("opinion.json").write_text(json.dumps(opinion, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: synthetic-opinion-${{ matrix.revision }}
+          path: opinion.json
+          if-no-files-found: error
+          retention-days: 3
+  reconcile:
+    needs: [certify, review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: synthetic-opinion-*
+          path: opinions
+      - name: Confirm one native certificate and block revoked opinion
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CERT_ID: ${{ needs.certify.outputs.artifact }}
+          ARCHIVE_DIGEST: ${{ needs.certify.outputs.archive_digest }}
+          PAYLOAD_DIGEST: ${{ needs.certify.outputs.payload_digest }}
+        run: |
+          set -euo pipefail
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=30" > artifacts.json
+          python - <<'PY'
+          import json, os, pathlib
+          artifacts = json.loads(pathlib.Path("artifacts.json").read_text())
+          assert artifacts["total_count"] == 3
+          exact = [a for a in artifacts["artifacts"] if a["name"] == "synthetic-technical-certificate"]
+          assert len(exact) == 1
+          native = exact[0]
+          cert_id = int(os.environ["CERT_ID"])
+          assert native["id"] == cert_id and native["expired"] is False
+          assert native["digest"] == "sha256:" + os.environ["ARCHIVE_DIGEST"]
+          rows = [json.loads(p.read_text()) for p in pathlib.Path("opinions").rglob("opinion.json")]
+          assert sorted(r["revision"] for r in rows) == [1, 2]
+          for row in rows:
+              assert row["certificate_id"] == cert_id and row["synthetic"] and row["active"]
+              assert row["archive_digest"] == os.environ["ARCHIVE_DIGEST"]
+              assert row["payload_digest"] == os.environ["PAYLOAD_DIGEST"]
+          current = max(rows, key=lambda r: r["revision"])
+          can_admit = lambda r, ci_green: bool(ci_green and r["active"] and r["certificate_id"] == cert_id)
+          assert can_admit(current, True)
+          assert not can_admit(dict(current, active=False), True)
+          print(f"certificates=1; artifact={cert_id}; opinion_revisions=1,2; revoked=blocked; merge_requests=0")
+          PY
