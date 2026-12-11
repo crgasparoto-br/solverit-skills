@@ -1,4 +1,4 @@
-name: Pilot trusted publisher
+name: Phase 2 synthetic authority
 on:
   workflow_dispatch:
     inputs:
@@ -10,83 +10,78 @@ permissions:
   contents: read
   pull-requests: read
   statuses: write
+concurrency:
+  group: synthetic-phase-2-status-writer
+  cancel-in-progress: false
 jobs:
-  publish:
-    name: Pilot trusted publisher (advisory job)
+  scenario:
+    name: Phase 2 synthetic read-back
     runs-on: ubuntu-latest
     timeout-minutes: 4
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: Verify synthetic input and read back the exact result
+      - name: Evaluate only predeclared fixtures
         shell: bash
         run: |
           node --input-type=module <<'EOF'
           import assert from 'node:assert/strict';
           import fs from 'node:fs';
-          const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-          const repo = process.env.GITHUB_REPOSITORY;
-          assert.equal(process.env.GITHUB_REF, 'refs/heads/main');
-          assert.equal(process.env.GITHUB_ACTOR, 'crgasparoto-br');
-          const number = Number(event.inputs.pr_number);
-          assert.ok(Number.isSafeInteger(number) && number > 0);
-          assert.equal(repo, 'crgasparoto-br/solverit-skills');
-          async function api(path, payload) {
-            const resp = await fetch('https://api.github.com/repos/' + repo + '/' + path, {
-              method: payload === undefined ? 'GET' : 'POST',
-              redirect: 'error',
-              headers: {
-                Authorization: 'Bearer ' + process.env.GH_TOKEN,
-                Accept: 'application/vnd.github+json',
-                'X-GitHub-Api-Version': '2022-11-28',
-                'Content-Type': 'application/json'
-              },
-              body: payload === undefined ? undefined : JSON.stringify(payload)
+          const repo='crgasparoto-br/solverit-skills', ref='pilot-authority-phase2';
+          assert.equal(process.env.GITHUB_REPOSITORY,repo);
+          assert.equal(process.env.GITHUB_REF,'refs/heads/'+ref);
+          assert.equal(process.env.GITHUB_ACTOR,'crgasparoto-br');
+          const input=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8'));
+          const number=Number(input.inputs.pr_number);
+          const fixtures = {"6":{"branch":"pilot/v2-verifier-edit","head":"5a69c665e0e6cef4846b578dd86851440190ae0e"},"7":{"branch":"pilot/v2-revocation","head":"fc03fa173c2f132ee33f7ae10f6e47c98a228d54"}}; 
+          assert.ok(Object.hasOwn(fixtures,number),'Not an authorized synthetic fixture');
+          const {branch,head}=fixtures[number], context='pilot/develop';
+          async function api(path,payload) {
+            const res=await fetch('https://api.github.com/repos/'+repo+'/'+path,{
+              method: payload===undefined?'GET':'POST',redirect:'error',
+              headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},
+              body:payload===undefined?undefined:JSON.stringify(payload)
             });
-            if (!resp.ok) throw new Error('GitHub API HTTP ' + resp.status);
-            return resp.json();
+            if(!res.ok) throw new Error('GitHub API HTTP '+res.status);
+            return res.json();
           }
-          const pull = () => api('pulls/' + number);
-          const p = await pull();
-          assert.ok(['develop','main'].includes(p.base.ref));
-          assert.equal(p.base.repo.full_name, repo);
-          assert.equal(p.head.repo?.full_name, repo);
-          assert.ok(p.head.ref === 'develop' || /^pilot\/(valid|invalid|missing-evidence|unpromoted)$/.test(p.head.ref));
-          const sha = p.head.sha;
-          assert.match(sha, /^[0-9a-f]{40}$/);
-          const exact = current => current.state === 'open' && current.base.ref === p.base.ref &&
-            current.base.sha === p.base.sha && current.head.ref === p.head.ref && current.head.sha === sha &&
-            current.head.repo?.full_name === repo;
-          if (!exact(await pull())) throw new Error('PR identity changed');
-          if (p.base.ref === 'develop' && p.head.ref === 'pilot/missing-evidence') {
-            console.log('Synthetic negative control: no required status published.');
-            process.exit(0);
+          async function checkIdentity(){
+            const p=await api('pulls/'+number);
+            assert.equal(p.state,'open'); assert.equal(p.base.ref,'develop');
+            assert.equal(p.base.sha,'2be3227a708f1d475aac15b510037dd525c8c00b');
+            assert.equal(p.base.repo.full_name,repo); assert.equal(p.head.repo.full_name,repo);
+            assert.equal(p.head.ref,branch); assert.equal(p.head.sha,head);
+            const anchor=await api('branches/'+ref);
+            assert.equal(anchor.commit.sha,process.env.GITHUB_SHA);
+            const active=await api('rules/branches/'+ref);
+            assert.ok(active.some(r=>r.type==='update'),'Authority ref must be update-restricted');
           }
-          let allowed = false;
-          if (p.base.ref === 'develop') {
-            const files = await api('pulls/' + number + '/files?per_page=2');
-            if (files.length === 1 && files[0].filename === 'fixtures/case.txt' &&
-                ['added','modified'].includes(files[0].status)) {
-              const blob = await api('contents/fixtures/case.txt?ref=' + sha);
-              allowed = blob.type === 'file' && blob.encoding === 'base64' &&
-                Buffer.from(blob.content,'base64').toString('utf8') === 'PILOT_OK\n';
+          await checkIdentity();
+          const files=await api('pulls/'+number+'/files?per_page=10');
+          const stream=await api('commits/'+head+'/statuses?per_page=30');
+          const previous=stream.find(s=>s.context===context);
+          let state, reason;
+          if(branch==='pilot/v2-verifier-edit'){
+            assert.ok(files.some(f=>f.filename.startsWith('.github/workflows/'))); 
+            assert.equal(previous,undefined,'Negative control must be fresh');
+            state='failure'; reason='Candidate changes verifier; synthetic control denied';
+          } else {
+            assert.equal(files.length,1); assert.equal(files[0].filename,'fixtures/phase2.txt');
+            const fixture=await api('contents/fixtures/phase2.txt?ref='+head);
+            assert.equal(Buffer.from(fixture.content,'base64').toString('utf8'),'SYNTHETIC_PHASE2_APPROVED\n');
+            if(!previous){state='success';reason='Synthetic approval issued';}
+            else {
+              assert.equal(previous.state,'success'); assert.equal(previous.creator.login,'github-actions[bot]');
+              assert.equal(previous.description,'Synthetic approval issued');
+              state='failure';reason='Synthetic approval revoked';
             }
-          } else if (p.head.ref === 'develop') {
-            const develop = await api('branches/develop');
-            allowed = develop.commit.sha === sha;
           }
-          if (!exact(await pull())) throw new Error('PR identity changed before publication');
-          const desired = {
-            state: allowed ? 'success' : 'failure',
-            context: 'pilot/' + p.base.ref,
-            description: allowed ? 'Synthetic pilot rule satisfied' : 'Synthetic pilot rule denied',
-            target_url: 'https://github.com/' + repo + '/actions/runs/' + process.env.GITHUB_RUN_ID
-          };
-          const result = await api('statuses/' + sha, desired);
-          const snapshot = await api('commits/' + sha + '/statuses?per_page=30');
-          const found = snapshot.find(row => row.id === result.id);
-          for (const k of ['state','context','description','target_url']) {
-            assert.equal(found?.[k],desired[k],'Published status failed read-back: ' + k);
-          }
-          console.log(JSON.stringify({head:sha,context:desired.context,state:desired.state,readback:'confirmed'}));
+          await checkIdentity();
+          const body={state,context,description:reason,target_url:'https://github.com/'+repo+'/actions/runs/'+process.env.GITHUB_RUN_ID};
+          const sent=await api('statuses/'+head,body);
+          const after=await api('commits/'+head+'/statuses?per_page=30');
+          const observed=after.find(row=>row.context===context);
+          assert.equal(observed.id,sent.id);
+          for(const field of ['state','context','description','target_url']) assert.equal(observed[field],body[field]);
+          console.log(JSON.stringify({number,head,previous:previous?.state??null,state,reason,readback:'confirmed'}));
           EOF
