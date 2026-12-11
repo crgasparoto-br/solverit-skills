@@ -1,8 +1,11 @@
 name: Pilot trusted publisher
 on:
-  pull_request_target:
-    branches: [develop, main]
-    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Synthetic pull request number
+        type: number
+        required: true
 permissions:
   contents: read
   pull-requests: read
@@ -22,16 +25,12 @@ jobs:
           import assert from 'node:assert/strict';
           import fs from 'node:fs';
           const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-          const p = event.pull_request, repo = process.env.GITHUB_REPOSITORY;
+          const repo = process.env.GITHUB_REPOSITORY;
+          assert.equal(process.env.GITHUB_REF, 'refs/heads/main');
+          assert.equal(process.env.GITHUB_ACTOR, 'crgasparoto-br');
+          const number = Number(event.inputs.pr_number);
+          assert.ok(Number.isSafeInteger(number) && number > 0);
           assert.equal(repo, 'crgasparoto-br/solverit-skills');
-          const branches = new Set(['develop','main']);
-          assert.ok(branches.has(p.base.ref));
-          assert.equal(p.base.repo.full_name, repo);
-          // Never write to fork heads or evaluate checkout content as code.
-          if (p.head.repo?.full_name !== repo) process.exit(0);
-          const sha = p.head.sha;
-          assert.match(sha, /^[0-9a-f]{40}$/);
-          assert.ok(Number.isSafeInteger(event.number) && event.number > 0);
           async function api(path, payload) {
             const resp = await fetch('https://api.github.com/repos/' + repo + '/' + path, {
               method: payload === undefined ? 'GET' : 'POST',
@@ -47,7 +46,14 @@ jobs:
             if (!resp.ok) throw new Error('GitHub API HTTP ' + resp.status);
             return resp.json();
           }
-          const pull = () => api('pulls/' + event.number);
+          const pull = () => api('pulls/' + number);
+          const p = await pull();
+          assert.ok(['develop','main'].includes(p.base.ref));
+          assert.equal(p.base.repo.full_name, repo);
+          assert.equal(p.head.repo?.full_name, repo);
+          assert.ok(p.head.ref === 'develop' || /^pilot\/(valid|invalid|missing-evidence|unpromoted)$/.test(p.head.ref));
+          const sha = p.head.sha;
+          assert.match(sha, /^[0-9a-f]{40}$/);
           const exact = current => current.state === 'open' && current.base.ref === p.base.ref &&
             current.base.sha === p.base.sha && current.head.ref === p.head.ref && current.head.sha === sha &&
             current.head.repo?.full_name === repo;
@@ -58,7 +64,7 @@ jobs:
           }
           let allowed = false;
           if (p.base.ref === 'develop') {
-            const files = await api('pulls/' + event.number + '/files?per_page=2');
+            const files = await api('pulls/' + number + '/files?per_page=2');
             if (files.length === 1 && files[0].filename === 'fixtures/case.txt' &&
                 ['added','modified'].includes(files[0].status)) {
               const blob = await api('contents/fixtures/case.txt?ref=' + sha);
