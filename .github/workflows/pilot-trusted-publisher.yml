@@ -90,3 +90,5 @@ jobs:
           }
           console.log(JSON.stringify({head:sha,context:desired.context,state:desired.state,readback:'confirmed'}));
           EOF
+
+# Harmless synthetic marker; phase 2 must reject changes to this file.
