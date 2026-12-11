@@ -68,7 +68,9 @@ jobs:
                         merge_requests=0)
           pathlib.Path("opinion.json").write_text(json.dumps(result, sort_keys=True))
           print(result)
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:\n              out.write(f'revision={revision}\\n')\n          PY
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("revision=" + str(revision), file=out)
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: opinion-revision-${{ steps.state.outputs.revision }}
