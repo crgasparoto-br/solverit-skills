@@ -1,0 +1,77 @@
+name: Pilot certificate reuse across runs
+on:
+  push:
+    branches: [pilot-cert-stability-01]
+    paths: [.github/workflows/pilot-cert-cross-run.yml, pilot-cert-stability/request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pilot-certificate-cross-run
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '16539983690'
+          run-id: '48818078085'
+          github-token: ${{ github.token }}
+          path: source
+      - id: state
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", "/repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/" + path]))
+          artifact_id = 16539983690
+          source_run_id = 48818078085
+          digest = "sha256:66fc9664e15aa5012d45fe0243ebca083c084a78e0152738c1f74d5fb4cf17e9"
+          payload = "9c08e781cd482f92604e0d03255c82e57ece7d22028621bcbff5456bc439cc77"
+          art = api("artifacts/" + str(artifact_id))
+          assert art["id"] == artifact_id and art["digest"] == digest and art["expired"] is False
+          assert art["workflow_run"]["id"] == source_run_id and art["workflow_run"]["repository_id"] == 1492018994
+          assert art["workflow_run"]["head_sha"] == "8b4e0684291e56526573e4ff51f6ed8bb08c425f"
+          files = list(pathlib.Path("source").rglob("certificate.json"))
+          assert len(files) == 1 and hashlib.sha256(files[0].read_bytes()).hexdigest() == payload
+          certificate = json.loads(files[0].read_bytes())
+          assert certificate["synthetic"] is True and certificate["source_run"] == str(source_run_id)
+          request = json.loads(pathlib.Path("pilot-cert-stability/request.json").read_text())
+          assert request["schema"] == 1 and request["synthetic"] is True
+          revision, state = request["revision"], request["state"]
+          assert (revision, state) in [(1,"active"), (2,"active"), (3,"revoked")]
+          if revision == 3:
+              previous = request["prior"]
+              assert len(previous) == 2 and len({x["run"] for x in previous}) == 2
+              for i, x in enumerate(previous, 1):
+                  run = api("runs/" + str(x["run"]))
+                  assert run["head_sha"] == x["sha"] and run["head_branch"] == "pilot-cert-stability-01"
+                  assert run["conclusion"] == "success" and run["run_attempt"] == 1
+                  prior_art = api("runs/" + str(x["run"]) + "/artifacts")
+                  assert prior_art["total_count"] == 1 and prior_art["artifacts"][0]["name"] == "opinion-revision-" + str(i)
+          allowed = state == "active"
+          result = dict(synthetic=True, run=os.environ["GITHUB_RUN_ID"], head=os.environ["GITHUB_SHA"],
+                        certificate_id=artifact_id, certificate_run=source_run_id, digest=digest,
+                        payload_digest=payload, revision=revision, state=state,
+                        admission_model="eligible" if allowed else "blocked", additional_certificates=0,
+                        merge_requests=0)
+          pathlib.Path("opinion.json").write_text(json.dumps(result, sort_keys=True))
+          print(result)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:\n              out.write(f'revision={revision}\\n')\n          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: opinion-revision-${{ steps.state.outputs.revision }}
+          path: opinion.json
+          if-no-files-found: error
+          retention-days: 3
