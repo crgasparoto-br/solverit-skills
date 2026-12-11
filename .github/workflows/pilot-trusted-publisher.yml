@@ -1,0 +1,86 @@
+name: Pilot trusted publisher
+on:
+  pull_request_target:
+    branches: [develop, main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+jobs:
+  publish:
+    name: Pilot trusted publisher (advisory job)
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Verify synthetic input and read back the exact result
+        shell: bash
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          const p = event.pull_request, repo = process.env.GITHUB_REPOSITORY;
+          assert.equal(repo, 'crgasparoto-br/solverit-skills');
+          const branches = new Set(['develop','main']);
+          assert.ok(branches.has(p.base.ref));
+          assert.equal(p.base.repo.full_name, repo);
+          // Never write to fork heads or evaluate checkout content as code.
+          if (p.head.repo?.full_name !== repo) process.exit(0);
+          const sha = p.head.sha;
+          assert.match(sha, /^[0-9a-f]{40}$/);
+          assert.ok(Number.isSafeInteger(event.number) && event.number > 0);
+          async function api(path, payload) {
+            const resp = await fetch('https://api.github.com/repos/' + repo + '/' + path, {
+              method: payload === undefined ? 'GET' : 'POST',
+              redirect: 'error',
+              headers: {
+                Authorization: 'Bearer ' + process.env.GH_TOKEN,
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+                'Content-Type': 'application/json'
+              },
+              body: payload === undefined ? undefined : JSON.stringify(payload)
+            });
+            if (!resp.ok) throw new Error('GitHub API HTTP ' + resp.status);
+            return resp.json();
+          }
+          const pull = () => api('pulls/' + event.number);
+          const exact = current => current.state === 'open' && current.base.ref === p.base.ref &&
+            current.base.sha === p.base.sha && current.head.ref === p.head.ref && current.head.sha === sha &&
+            current.head.repo?.full_name === repo;
+          if (!exact(await pull())) throw new Error('PR identity changed');
+          if (p.base.ref === 'develop' && p.head.ref === 'pilot/missing-evidence') {
+            console.log('Synthetic negative control: no required status published.');
+            process.exit(0);
+          }
+          let allowed = false;
+          if (p.base.ref === 'develop') {
+            const files = await api('pulls/' + event.number + '/files?per_page=2');
+            if (files.length === 1 && files[0].filename === 'fixtures/case.txt' &&
+                ['added','modified'].includes(files[0].status)) {
+              const blob = await api('contents/fixtures/case.txt?ref=' + sha);
+              allowed = blob.type === 'file' && blob.encoding === 'base64' &&
+                Buffer.from(blob.content,'base64').toString('utf8') === 'PILOT_OK\n';
+            }
+          } else if (p.head.ref === 'develop') {
+            const develop = await api('branches/develop');
+            allowed = develop.commit.sha === sha;
+          }
+          if (!exact(await pull())) throw new Error('PR identity changed before publication');
+          const desired = {
+            state: allowed ? 'success' : 'failure',
+            context: 'pilot/' + p.base.ref,
+            description: allowed ? 'Synthetic pilot rule satisfied' : 'Synthetic pilot rule denied',
+            target_url: 'https://github.com/' + repo + '/actions/runs/' + process.env.GITHUB_RUN_ID
+          };
+          const result = await api('statuses/' + sha, desired);
+          const snapshot = await api('commits/' + sha + '/statuses?per_page=30');
+          const found = snapshot.find(row => row.id === result.id);
+          for (const k of ['state','context','description','target_url']) {
+            assert.equal(found?.[k],desired[k],'Published status failed read-back: ' + k);
+          }
+          console.log(JSON.stringify({head:sha,context:desired.context,state:desired.state,readback:'confirmed'}));
+          EOF
