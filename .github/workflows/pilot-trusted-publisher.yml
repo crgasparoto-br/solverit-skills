@@ -1,92 +1,64 @@
-name: Pilot trusted publisher
+name: Pilot exact-head baseline
 on:
   workflow_dispatch:
-    inputs:
-      pr_number:
-        description: Synthetic pull request number
-        type: number
-        required: true
 permissions:
   contents: read
   pull-requests: read
   statuses: write
+concurrency:
+  group: synthetic-exact-head-draft
+  cancel-in-progress: false
 jobs:
-  publish:
-    name: Pilot trusted publisher (advisory job)
+  baseline:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 3
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: Verify synthetic input and read back the exact result
+      - name: Baseline only for pinned draft fixture
         shell: bash
         run: |
           node --input-type=module <<'EOF'
           import assert from 'node:assert/strict';
-          import fs from 'node:fs';
-          const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-          const repo = process.env.GITHUB_REPOSITORY;
-          assert.equal(process.env.GITHUB_REF, 'refs/heads/main');
-          assert.equal(process.env.GITHUB_ACTOR, 'crgasparoto-br');
-          const number = Number(event.inputs.pr_number);
-          assert.ok(Number.isSafeInteger(number) && number > 0);
-          assert.equal(repo, 'crgasparoto-br/solverit-skills');
-          async function api(path, payload) {
-            const resp = await fetch('https://api.github.com/repos/' + repo + '/' + path, {
-              method: payload === undefined ? 'GET' : 'POST',
-              redirect: 'error',
-              headers: {
-                Authorization: 'Bearer ' + process.env.GH_TOKEN,
-                Accept: 'application/vnd.github+json',
-                'X-GitHub-Api-Version': '2022-11-28',
-                'Content-Type': 'application/json'
-              },
-              body: payload === undefined ? undefined : JSON.stringify(payload)
+          const repo='crgasparoto-br/solverit-skills';
+          const ref='pilot-authority-exact-head';
+          const head='4080e972c7183362e95725dbb4661e44bd5a62f9';
+          const base='2be3227a708f1d475aac15b510037dd525c8c00b';
+          assert.equal(process.env.GITHUB_REPOSITORY,repo);
+          assert.equal(process.env.GITHUB_REF,'refs/heads/'+ref);
+          assert.equal(process.env.GITHUB_ACTOR,'crgasparoto-br');
+          async function api(path, body) {
+            const response=await fetch('https://api.github.com/repos/'+repo+'/'+path,{
+              method:body===undefined?'GET':'POST',redirect:'error',
+              headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+              body:body===undefined?undefined:JSON.stringify(body)
             });
-            if (!resp.ok) throw new Error('GitHub API HTTP ' + resp.status);
-            return resp.json();
+            assert.ok(response.ok,'GitHub HTTP '+response.status);
+            return response.json();
           }
-          const pull = () => api('pulls/' + number);
-          const p = await pull();
-          assert.ok(['develop','main'].includes(p.base.ref));
-          assert.equal(p.base.repo.full_name, repo);
-          assert.equal(p.head.repo?.full_name, repo);
-          assert.ok(p.head.ref === 'develop' || /^pilot\/(valid|invalid|missing-evidence|unpromoted)$/.test(p.head.ref));
-          const sha = p.head.sha;
-          assert.match(sha, /^[0-9a-f]{40}$/);
-          const exact = current => current.state === 'open' && current.base.ref === p.base.ref &&
-            current.base.sha === p.base.sha && current.head.ref === p.head.ref && current.head.sha === sha &&
-            current.head.repo?.full_name === repo;
-          if (!exact(await pull())) throw new Error('PR identity changed');
-          if (p.base.ref === 'develop' && p.head.ref === 'pilot/missing-evidence') {
-            console.log('Synthetic negative control: no required status published.');
-            process.exit(0);
+          async function verify() {
+            const [p,branch,authority,rules,files]=await Promise.all([
+              api('pulls/9'),api('branches/develop'),api('branches/'+ref),
+              api('rules/branches/'+ref),api('pulls/9/files?per_page=2')
+            ]);
+            assert.equal(authority.commit.sha,process.env.GITHUB_SHA);
+            assert.ok(rules.some(r=>r.type==='update'&&r.ruleset_id===29244773));
+            assert.equal(p.draft,true); assert.equal(p.state,'open');
+            assert.equal(p.base.ref,'develop'); assert.equal(p.base.sha,base);
+            assert.equal(branch.commit.sha,base);
+            assert.equal(p.base.repo.full_name,repo); assert.equal(p.head.repo.full_name,repo);
+            assert.equal(p.head.ref,'pilot/exact-head-reapproval'); assert.equal(p.head.sha,head);
+            assert.equal(files.length,1); assert.equal(files[0].filename,'fixtures/exact-head-reapproval.txt');
+            assert.equal(files[0].sha,'84fe32f074e6eaa12a5db2c9373cbcef4557021e');
           }
-          let allowed = false;
-          if (p.base.ref === 'develop') {
-            const files = await api('pulls/' + number + '/files?per_page=2');
-            if (files.length === 1 && files[0].filename === 'fixtures/case.txt' &&
-                ['added','modified'].includes(files[0].status)) {
-              const blob = await api('contents/fixtures/case.txt?ref=' + sha);
-              allowed = blob.type === 'file' && blob.encoding === 'base64' &&
-                Buffer.from(blob.content,'base64').toString('utf8') === 'PILOT_OK\n';
-            }
-          } else if (p.head.ref === 'develop') {
-            const develop = await api('branches/develop');
-            allowed = develop.commit.sha === sha;
-          }
-          if (!exact(await pull())) throw new Error('PR identity changed before publication');
-          const desired = {
-            state: allowed ? 'success' : 'failure',
-            context: 'pilot/' + p.base.ref,
-            description: allowed ? 'Synthetic pilot rule satisfied' : 'Synthetic pilot rule denied',
-            target_url: 'https://github.com/' + repo + '/actions/runs/' + process.env.GITHUB_RUN_ID
-          };
-          const result = await api('statuses/' + sha, desired);
-          const snapshot = await api('commits/' + sha + '/statuses?per_page=30');
-          const found = snapshot.find(row => row.id === result.id);
-          for (const k of ['state','context','description','target_url']) {
-            assert.equal(found?.[k],desired[k],'Published status failed read-back: ' + k);
-          }
-          console.log(JSON.stringify({head:sha,context:desired.context,state:desired.state,readback:'confirmed'}));
+          await verify();
+          const rows=await api('commits/'+head+'/statuses?per_page=30');
+          assert.ok(!rows.some(r=>r.context==='pilot/develop'),'No repeated publication');
+          await verify();
+          const status=await api('statuses/'+head,{state:'success',context:'pilot/develop',
+            description:'Synthetic draft-only exact-HEAD baseline',
+            target_url:'https://github.com/'+repo+'/actions/runs/'+process.env.GITHUB_RUN_ID});
+          assert.equal(status.state,'success');
+          assert.equal(status.context,'pilot/develop');
+          console.log(JSON.stringify({head,base,statusId:status.id,scope:'synthetic draft #9 only'}));
           EOF
