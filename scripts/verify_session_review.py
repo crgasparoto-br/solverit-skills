@@ -429,6 +429,29 @@ def exact_actions_check(row: dict, check_id: int) -> bool:
             and type(app_id) is int and app_id == 15368)
 
 
+def authenticated_terminal_check(repo: str, check_id: int, sha: str,
+                                 receipt: dict) -> tuple[dict, bytes]:
+    expected = canonical(receipt)
+    observed = None
+    for _ in range(2):
+        observed = api(f"/repos/{repo}/check-runs/{check_id}")
+        if (exact_actions_check(observed, check_id)
+                and observed.get("name") == CHECK_NAME
+                and observed.get("head_sha") == sha
+                and observed.get("status") == "completed"
+                and observed.get("conclusion") == "success"
+                and observed.get("external_id") == receipt["fingerprint"]):
+            raw = (observed.get("output") or {}).get("text") or "{}"
+            try:
+                observed_receipt = canonical(strict_json(raw))
+            except (TypeError, ValueError, json.JSONDecodeError):
+                observed_receipt = b""
+            if observed_receipt == expected:
+                return observed, observed_receipt
+    require(isinstance(observed, dict), "terminal review check readback unavailable")
+    raise ValueError("terminal review check could not be authenticated")
+
+
 def publish(repo: str, sha: str, conclusion: str, summary: str, receipt: dict, run_id: str,
             check_id: int | None = None) -> dict:
     require(run_id.isdecimal(), "authenticated Actions run required for publication")
@@ -487,14 +510,8 @@ def publish_review_success(repo: str, sha: str, summary: str, receipt: dict,
     returned_id = result.get("id")
     require(type(returned_id) is int and returned_id > 0
             and (check_id is None or check_id == returned_id), "published check id mismatch")
-    observed = api(f"/repos/{repo}/check-runs/{returned_id}")
-    require(exact_actions_check(observed, returned_id) and observed.get("name") == CHECK_NAME
-            and observed.get("head_sha") == sha and observed.get("status") == "completed"
-            and observed.get("conclusion") == "success"
-            and observed.get("external_id") == receipt["fingerprint"],
-            "terminal review check could not be authenticated")
-    observed_receipt = canonical(strict_json((observed.get("output") or {}).get("text") or "{}"))
-    require(observed_receipt == canonical(receipt), "terminal review check could not be authenticated")
+    observed, observed_receipt = authenticated_terminal_check(
+        repo, returned_id, sha, receipt)
     suite = (observed.get("check_suite") or {}).get("id")
     require(type(suite) is int and suite > 0, "published check suite missing")
     proof = {**origin, "check_id": returned_id, "check_suite_id": suite,
