@@ -67,6 +67,18 @@ mais recentes sem sucesso, inventário truncado, SHA/tree ausentes, origem não 
 conclusões `pending`, `skipped`, `neutral`, `failure` ou `cancelled` bloqueiam; ausência de evidence não é convertida
 em sucesso.
 
+O bootstrap administrativo instalado em `main` usa o ruleset `29412136`, restrito a
+`refs/heads/main`, sem bypass actors e com atualização estrita. Seus gates exigidos são
+`Structure and tests`, `Offline authorization tests` e `Verify session review (exact SHA)`;
+a contagem de revisão humana obrigatória é zero porque a política aplicável é explicitamente
+`operator-attested-session-review`, não aprovação independente de terceiro. Qualquer PR
+sem atestação ativa do operador autorizado permanece bloqueada pelo required check. A adoção
+operacional só termina depois que uma PR piloto demonstrar, no GitHub real, a recusa sem
+atestação, a aceitação com atestação válida e o read-back final da proteção.
+Este piloto consome a decisão administrativa `specification_version: 3` da issue #1, que
+substitui prospectivamente a revisão humana externa pelo modo `operator-attested-session-review`
+somente para este repositório, sem reclassificar atestações legadas nem pareceres de terceiros.
+
 O candidato não pode aprovar a própria política. A PR piloto demonstra primeiro, em GitHub real, diagnóstico negativo
 e posterior observação positiva sobre o mesmo contrato, sem polling ou rerun para fabricar resultado. Depois da
 instalação prospectiva, a proteção efetiva precisa impedir cada caso técnico negativo em read-back. Enquanto o
