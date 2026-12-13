@@ -311,9 +311,11 @@ def test_effective_protection_must_name_both_technical_checks():
     (lambda data: data.update(repository="crgasparoto-br/skill"), "foreign repository"),
     (lambda data: data["technical_observation"]["required_checks"].pop(), "two official"),
     (lambda data: data["independent_review"].update(same_candidate_cannot_approve=False),
-     "independent-review"),
+     "operator-attested"),
     (lambda data: data["independent_review"].update(mode="single-operator"),
-     "independent-review"),
+     "operator-attested"),
+    (lambda data: data["independent_review"].update(operators=[]),
+     "operator-attested"),
     (lambda data: data["integration_decision"].update(automatic=True), "automatic"),
 ])
 def test_policy_rejects_authority_downgrades(mutation, reason):

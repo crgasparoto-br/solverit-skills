@@ -36,7 +36,12 @@ def test_successor_legacy_evidence_jobs_do_not_activate_automatically():
         config = workflow(ROOT / ".github/workflows" / name)
         for job in jobs:
             guard = config["jobs"][job]["if"]
-            assert guard.startswith("github.repository == 'crgasparoto-br/skill'")
+            expected = (
+                "github.repository == 'crgasparoto-br/solverskills'"
+                if name == "main-native-evidence.yml"
+                else "github.repository == 'crgasparoto-br/skill'"
+            )
+            assert guard.startswith(expected)
         assert set(config["permissions"].values()) == {"read"}
 
 

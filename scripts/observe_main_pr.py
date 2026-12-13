@@ -91,20 +91,31 @@ def validate_independent_policy(independent: object) -> None:
         or set(independent) != {
             "required_for_integration",
             "mode",
+            "assurance",
+            "acknowledgement",
+            "operators",
             "same_candidate_cannot_approve",
             "exact_repository_pull_request_base_head_preview_policy",
             "revocation_reread_required",
             "findings_and_disposition_required",
             "enforcement",
         }
-        or independent.get("mode") != "separate-human-independent-context"
+        or independent.get("mode") != "operator-attested-session-review"
+        or independent.get("assurance") != "operator-attested-session-review"
+        or independent.get("acknowledgement")
+        != "separate-context-declared-not-cryptographically-proven"
         or independent.get("required_for_integration") is not True
         or independent.get("same_candidate_cannot_approve") is not True
         or independent.get("exact_repository_pull_request_base_head_preview_policy") is not True
         or independent.get("revocation_reread_required") is not True
         or independent.get("findings_and_disposition_required") is not True
+        or independent.get("operators") != [
+            {"id": 255721831, "login": "crgasparoto-br"}
+        ]
+        or independent.get("enforcement")
+        != "blocked-until-administrative-bootstrap-and-pilot"
     ):
-        raise ValueError("main review policy weakens independent-review identity or revocation")
+        raise ValueError("main review policy weakens operator-attested identity or revocation")
 
 
 def validate_authority_policy(decision: object, installation: object) -> None:
@@ -520,7 +531,7 @@ def observe(
     if not final_protection["configured"]:
         integration_reasons.append("effective-main-protection-not-observed")
     if policy["independent_review"]["enforcement"] != "enabled-and-demonstrated":
-        integration_reasons.append("independent-enforcement-not-enabled-and-demonstrated")
+        integration_reasons.append("operator-attestation-not-enabled-and-demonstrated")
     integration_reasons = sorted(set(integration_reasons))
     return {
         "schema_version": 1,

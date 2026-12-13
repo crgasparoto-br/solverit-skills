@@ -33,15 +33,18 @@ liberação operacional para merge de PRs. Os contratos reutilizáveis dos consu
 
 O recorte local de observação é `.github/main-branch-review-policy.json`. Ele admite somente os jobs
 `Structure and tests` e `Offline authorization tests`, publicados pelo GitHub Actions nos workflows oficiais e
-vinculados ao HEAD exato. `scripts/observe_main_pr.py` reutiliza a autenticação de
+vinculados ao HEAD exato. A revisão de integração usa o modo `operator-attested-session-review`, com o operador
+numérico `255721831` (`crgasparoto-br`) explicitamente autorizado. Esse modo declara separação de contexto, mas não
+prova identidade humana independente. `scripts/observe_main_pr.py` reutiliza a autenticação de
 `scripts/verify_independent_pr_audit.py`, mas não emite check, comentário, review, assinatura, artefato de aprovação
 ou alteração remota. Seu JSON termina em `ready`, `pending` ou `blocked`; `ready` descreve apenas o CI técnico.
 
 O modo normal lê a política no SHA autenticado da base. Durante a PR que instala a política, a execução piloto
 exige `--pilot-policy` de forma explícita, marcando que os bytes vieram da working tree candidata. Essa marca nunca
 transfere autoridade ao candidato. A política permanece inativa e a integração bloqueada até que uma PR piloto em
-GitHub demonstre os controles positivos e negativos, uma revisão realmente independente vincule a política/PR/SHA e
-uma decisão administrativa confirme o read-back efetivo da proteção.
+GitHub demonstre os controles positivos e negativos, uma atestação do operador vincule a política/PR/SHA e uma
+decisão administrativa confirme o read-back efetivo da proteção. Antes do bootstrap, essa política permanece
+bloqueada; depois dele, o ruleset exige a revisão atestada no lugar de uma identidade humana externa.
 
 Antes de qualquer decisão de integração, reler repositório, PR, base, HEAD, preview, árvores, checks, workflows, App,
 runs, tentativas, jobs, estado de revisão/revogação e regras efetivas da `main`. Drift de qualquer identidade material,
