@@ -260,3 +260,26 @@ def test_original_pytest_summary_cannot_be_reassigned():
     checkpoints["checkpoints"][0]["metrics_readback"]["run_id"] = checkpoints["checkpoints"][1]["workflow"]["run_id"]
     with pytest.raises(ValueError, match="outro material"):
         baseline.validate_checkpoints(ROOT, checkpoints)
+
+
+@pytest.mark.parametrize("change", ["missing", "extra", "duplicate", "wrong-blob"])
+def test_checkpoints_refuse_unbound_flow_scenarios(change):
+    checkpoints = load("docs/governance/baseline-checkpoints.json")
+    fixture = checkpoints["checkpoints"][0]["attribution"]["fixture_flows"]
+    if change == "missing":
+        fixture["scenarios"].remove("recovery")
+    elif change == "extra":
+        fixture["scenarios"].append("resume")
+    elif change == "duplicate":
+        fixture["scenarios"].append("recovery")
+    else:
+        fixture["source_blob_sha"] = "0" * 40
+    with pytest.raises(ValueError, match="cenários ou origem da fixture divergem"):
+        baseline.validate_checkpoints(ROOT, checkpoints)
+
+
+def test_checkpoint_does_not_label_terminal_pytest_counts_as_junit_total():
+    checkpoints = load("docs/governance/baseline-checkpoints.json")
+    checkpoints["checkpoints"][0]["attribution"]["operations"]["denominator"] = "total JUnit"
+    with pytest.raises(ValueError, match="escopo do denominador divergente"):
+        baseline.validate_checkpoints(ROOT, checkpoints)

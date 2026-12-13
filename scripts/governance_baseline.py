@@ -668,6 +668,25 @@ def static_context_bytes(root: Path, sha: str) -> list[dict[str, Any]]:
     return rows
 
 
+CONTROLLER_FIXTURE = "entregar-issue/references/controller-baseline-flows.json"
+PYTEST_DENOMINATOR = "resumo terminal do pytest verificado; total de casos JUnit não reconciliado"
+
+
+def fixture_flow_inventory(root: Path, checkpoint_sha: str) -> dict[str, Any]:
+    blob = git(root, "rev-parse", f"{checkpoint_sha}:{CONTROLLER_FIXTURE}")
+    fixture = json.loads(git(root, "cat-file", "blob", blob))
+    rows = fixture.get("scenarios")
+    if not isinstance(rows, list) or not rows or any(not isinstance(row, dict) for row in rows):
+        raise ValueError("baseline-checkpoints: catálogo de cenários da fixture inválido")
+    ids = [row.get("id") for row in rows]
+    if any(not isinstance(item, str) or not item or item.strip() != item for item in ids):
+        raise ValueError("baseline-checkpoints: identificador de cenário inválido")
+    if len(ids) != len(set(ids)):
+        raise ValueError("baseline-checkpoints: identificador de cenário duplicado")
+    return {"status": "fixture-reference", "source": CONTROLLER_FIXTURE, "source_blob_sha": blob,
+            "scenarios": ids, "not_observed_in_run": True}
+
+
 def denominator_identity(row: dict[str, Any]) -> dict[str, Any]:
     workflow, metrics = row["workflow"], row["metrics"]
     return {"run_id": workflow["run_id"], "attempt": workflow["attempt"],
@@ -806,12 +825,7 @@ def checkpoint_records(root: Path) -> list[dict[str, Any]]:
                     "run_id": run["id"],
                     "attempt": run["run_attempt"],
                 },
-                "fixture_flows": {
-                    "status": "fixture-reference",
-                    "source": "entregar-issue/references/controller-baseline-flows.json",
-                    "scenarios": ["normal", "remediation", "resume", "recoverable-failure", "limit"],
-                    "not_observed_in_run": True,
-                },
+                "fixture_flows": fixture_flow_inventory(root, head_sha),
                 "operations": {
                     "runs": 1,
                     "jobs": len(jobs),
@@ -826,7 +840,7 @@ def checkpoint_records(root: Path) -> list[dict[str, Any]]:
                         "reason": "chamadas GitHub não são instrumentadas pelo workflow",
                     },
                     "suite_errors": unknown("Conclusão do workflow não demonstra contagem de erros do runner."),
-                    "denominator": "casos do JUnit e resumo do pytest do run exato",
+                    "denominator": PYTEST_DENOMINATOR,
                 },
             },
             "material_inputs": material_inputs(root, head_sha),
@@ -1053,28 +1067,27 @@ def validate_checkpoint_inventory(
             raise ValueError("baseline-checkpoints: proveniência de digest inválida")
 
 
-def validate_checkpoint_attribution(row: dict[str, Any], expected_run: int) -> None:
+def validate_checkpoint_attribution(root: Path, row: dict[str, Any], expected_run: int) -> None:
     checkpoint_id = row["id"]
     attribution = row.get("attribution")
     if not isinstance(attribution, dict):
         raise ValueError(f"baseline-checkpoints: atribuição ausente em {checkpoint_id}")
     fixture_flows = attribution.get("fixture_flows", {})
-    scenarios = set(fixture_flows.get("scenarios", []))
-    if fixture_flows.get("status") != "fixture-reference" or not {
-        "normal", "remediation", "resume", "recoverable-failure", "limit",
-    }.issubset(scenarios):
-        raise ValueError(f"baseline-checkpoints: cenários de fluxo incompletos em {checkpoint_id}")
+    if fixture_flows.get("not_observed_in_run") is not True:
+        raise ValueError("baseline-checkpoints: fixture misturada à operação")
+    if fixture_flows != fixture_flow_inventory(root, row["identity"]["subject_sha"]):
+        raise ValueError(f"baseline-checkpoints: cenários ou origem da fixture divergem em {checkpoint_id}")
     operations = attribution.get("operations", {})
     if "denominator" not in operations or not operations.get("denominator"):
         raise ValueError(f"baseline-checkpoints: denominador ausente em {checkpoint_id}")
+    if operations["denominator"] != PYTEST_DENOMINATOR:
+        raise ValueError("baseline-checkpoints: escopo do denominador divergente")
     if operations.get("denominator_identity") != denominator_identity(row):
         raise ValueError("baseline-checkpoints: identidade do denominador divergente")
     if operations.get("runs") != 1 or operations.get("jobs") != len(row["jobs"]) or operations.get("workflow_prior_attempts") != 0:
         raise ValueError("baseline-checkpoints: contagem de operações divergente")
     if attribution.get("suite") != {"kind": "operation", "status": "observed", "run_id": expected_run, "attempt": 1}:
         raise ValueError("baseline-checkpoints: atribuição stale")
-    if fixture_flows.get("not_observed_in_run") is not True:
-        raise ValueError("baseline-checkpoints: fixture misturada à operação")
     for missing in (operations.get("subprocesses"), operations.get("github_operations"),
                     operations.get("retries"), operations.get("suite_errors")):
         if not isinstance(missing, dict) or missing.get("status") != "UNKNOWN" or not missing.get("reason"):
@@ -1110,7 +1123,7 @@ def validate_checkpoints(root: Path, checkpoints: dict[str, Any]) -> None:
     for row, definition, expected_run in zip(rows, CHECKPOINTS_DEFINITION, RUN_IDS, strict=True):
         validate_checkpoint_identity(root, row, definition, expected_run, checkpoints.get("historical_cohort"))
         validate_checkpoint_inventory(row, seen_jobs, seen_artifacts)
-        validate_checkpoint_attribution(row, expected_run)
+        validate_checkpoint_attribution(root, row, expected_run)
         validate_checkpoint_metrics(root, row, definition[2])
         validate_metrics_readback(row)
 

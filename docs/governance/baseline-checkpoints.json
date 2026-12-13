@@ -55,11 +55,11 @@
         "fixture_flows": {
           "status": "fixture-reference",
           "source": "entregar-issue/references/controller-baseline-flows.json",
+          "source_blob_sha": "bdc87dc0b67c955cbeb36ffe718da0184489a25e",
           "scenarios": [
             "normal",
             "remediation",
-            "resume",
-            "recoverable-failure",
+            "recovery",
             "limit"
           ],
           "not_observed_in_run": true
@@ -83,7 +83,7 @@
             "status": "UNKNOWN",
             "reason": "Conclusão do workflow não demonstra contagem de erros do runner."
           },
-          "denominator": "casos do JUnit e resumo do pytest do run exato",
+          "denominator": "resumo terminal do pytest verificado; total de casos JUnit não reconciliado",
           "workflow_prior_attempts": 0,
           "denominator_identity": {
             "run_id": 49094698008,
@@ -331,11 +331,11 @@
         "fixture_flows": {
           "status": "fixture-reference",
           "source": "entregar-issue/references/controller-baseline-flows.json",
+          "source_blob_sha": "bdc87dc0b67c955cbeb36ffe718da0184489a25e",
           "scenarios": [
             "normal",
             "remediation",
-            "resume",
-            "recoverable-failure",
+            "recovery",
             "limit"
           ],
           "not_observed_in_run": true
@@ -359,7 +359,7 @@
             "status": "UNKNOWN",
             "reason": "Conclusão do workflow não demonstra contagem de erros do runner."
           },
-          "denominator": "casos do JUnit e resumo do pytest do run exato",
+          "denominator": "resumo terminal do pytest verificado; total de casos JUnit não reconciliado",
           "workflow_prior_attempts": 0,
           "denominator_identity": {
             "run_id": 49098532409,
@@ -607,11 +607,11 @@
         "fixture_flows": {
           "status": "fixture-reference",
           "source": "entregar-issue/references/controller-baseline-flows.json",
+          "source_blob_sha": "bdc87dc0b67c955cbeb36ffe718da0184489a25e",
           "scenarios": [
             "normal",
             "remediation",
-            "resume",
-            "recoverable-failure",
+            "recovery",
             "limit"
           ],
           "not_observed_in_run": true
@@ -635,7 +635,7 @@
             "status": "UNKNOWN",
             "reason": "Conclusão do workflow não demonstra contagem de erros do runner."
           },
-          "denominator": "casos do JUnit e resumo do pytest do run exato",
+          "denominator": "resumo terminal do pytest verificado; total de casos JUnit não reconciliado",
           "workflow_prior_attempts": 0,
           "denominator_identity": {
             "run_id": 49116701652,
