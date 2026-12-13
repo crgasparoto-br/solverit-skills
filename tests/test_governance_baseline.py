@@ -315,5 +315,5 @@ def test_manual_reconciliation_checks_comment_identity_and_coverage(change):
         row["id"] = row["id"].replace("C7292557144", "C7292593607")
     else:
         manual["rows"].pop(index)
-    with pytest.raises(ValueError, match="origem divergente|identidade da âncora|âncora omitida"):
+    with pytest.raises(ValueError, match=r"origem divergente|identidade da âncora|âncora omitida"):
         baseline.validate_manual_obligations(ROOT, snapshots, coverage, manual)
