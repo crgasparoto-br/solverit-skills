@@ -20,9 +20,14 @@ Quando houver conflito, aplicar esta precedência:
 O desenvolvimento é sequencial: uma issue por vez, sem divergência paralela.
 
 1. Abrir a issue usando um template de `.github/ISSUE_TEMPLATE/`. Issue sem forma canônica é lacuna de especificação, não detalhe de redação.
-2. Criar a branch a partir de `develop`, com prefixo `feat/`, `fix/`, `chore/` ou `docs/`.
-3. Abrir a PR contra `develop`.
-4. Promover `develop` para `main` somente em release. Nenhuma skill tem autoridade implícita de merge, e nenhuma automação deste repositório faz merge. Tags e releases apontam para commits já mergeados em `main`.
+2. Criar a branch temporária a partir de `main`, com prefixo `feat/`, `fix/`, `chore/` ou `docs/`.
+3. Abrir a PR diretamente contra `main`; não criar uma branch permanente `develop`.
+4. Exigir CI técnico e parecer independente vinculados à revisão candidata antes da decisão de merge. Nenhuma skill tem autoridade implícita de merge, e nenhuma automação deste repositório faz merge. Tags e releases apontam para commits já mergeados em `main`.
+
+Durante a estabilização do novo repositório, os workflows de auditoria, coleta e publicação legados permanecem
+isolados da operação local. CI verde ou check ignorado não equivale a aprovação independente. A instalação da nova
+autoridade, a prova em PR piloto e a configuração de proteção da `main` são etapas explícitas; até então, não há
+liberação operacional para merge de PRs. Os contratos reutilizáveis dos consumidores antigos continuam preservados.
 
 Na perda irreversivel da conversa original de implementacao, nunca inventar
 referencia ChatGPT. Somente a opcao `github-implementation-provenance`

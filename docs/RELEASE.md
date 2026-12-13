@@ -16,7 +16,7 @@ A versão pública é a referência para consumidores externos. A linhagem inter
 
 ## Alinhamento da versão publicada
 
-A linha de release é `main`. Toda promoção de `develop` para `main` que avance commits além da última tag precisa publicar uma versão que identifique esse conteúdo: `VERSION` e `config/compatibility.json.release_version` devem ficar à frente da versão da última tag, e o `CHANGELOG.md` precisa descrever a versão declarada.
+A linha de release é `main`. Neste repositório há uma única branch permanente; PRs de entrega apontam diretamente para `main`. Todo avanço de commits além da última tag precisa manter uma versão de desenvolvimento à frente da publicada que identifique esse conteúdo: `VERSION` e `config/compatibility.json.release_version` devem ficar à frente da versão da última tag, e o `CHANGELOG.md` precisa descrever a versão declarada.
 
 `scripts/validate_versioning.py` reprova a divergência, com mensagem que informa a tag, a contagem de commits e a versão corrente. A verificação é fail-closed: sem repositório git, sem tag alcançável, em clone raso ou quando a tag não é ancestral da linha de release, a conformidade não é presumida. Por isso o checkout da CI usa `fetch-depth: 0`, que traz as tags.
 
@@ -70,6 +70,11 @@ Os casos de prompt injection não estão entre os itens abertos: a matriz `V030-
 com conteúdo hostil vindo de README, de issue, de fixture e de contrato, na mesma ordem.
 
 ## Handoff de release
+
+O contrato a seguir descreve a promoção legada em dois ramos e permanece disponível para consumidores existentes.
+Não é uma exigência de criar `develop` neste repositório nem prova da nova autoridade de aprovação. Durante a
+estabilização, a operação local não pode usar os coletores e publicadores legados como autorização de merge.
+A substituição por um contrato de release da `main` única exige validação própria antes de ativação.
 
 O workflow de certificado semântico de **issue** (`.github/workflows/handoff-evidence.yml`)
 é exclusivo de PRs contra `develop`. Uma PR de promoção `develop` → `main`

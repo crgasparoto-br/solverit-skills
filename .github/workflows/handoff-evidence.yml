@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   collect:
+    if: github.repository == 'crgasparoto-br/skill'
     uses: ./.github/workflows/reusable-handoff.yml
     with:
       base-ref: ${{ github.event.pull_request.base.ref }}

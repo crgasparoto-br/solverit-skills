@@ -16,6 +16,30 @@ def workflow(path: Path) -> dict:
     return yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
 
 
+def test_successor_technical_ci_targets_main_without_duplicate_feature_pushes():
+    for name in ("validate.yml", "github-audit-mcp.yml"):
+        config = workflow(ROOT / ".github/workflows" / name)
+        assert config["on"]["push"] == {"branches": ["main"]}
+        assert config["on"]["pull_request"] == {"branches": ["main"]}
+        assert set(config["on"]) == {"push", "pull_request", "workflow_dispatch"}
+        assert config["permissions"] == {"contents": "read"}
+
+
+def test_successor_legacy_evidence_jobs_do_not_activate_automatically():
+    paths = {
+        "handoff-evidence.yml": ("collect",),
+        "main-native-evidence.yml": ("collect", "verify"),
+        "prepare-neutral-audit-packet.yml": ("packet",),
+        "independent-audit-gate.yml": ("verify",),
+    }
+    for name, jobs in paths.items():
+        config = workflow(ROOT / ".github/workflows" / name)
+        for job in jobs:
+            guard = config["jobs"][job]["if"]
+            assert guard.startswith("github.repository == 'crgasparoto-br/skill'")
+        assert set(config["permissions"].values()) == {"read"}
+
+
 def test_native_and_legacy_routes_have_separate_real_validation_jobs():
     jobs = workflow(HANDOFF)["jobs"]
     collector, legacy, native = (jobs[key] for key in ("evidence", "certification", "native_audit_evidence"))
