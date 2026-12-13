@@ -352,6 +352,16 @@ def test_session_routing_never_silently_downgrades_policy_missing_from_base(tmp_
         publisher.session_mode_active("owner/repo", base, consumer)
 
 
+@pytest.mark.parametrize("name,job_name", [
+    ("session-review.yml", "verify"),
+    ("solo-audit-attestation.yml", "revalidate"),
+    ("publish-handoff.yml", "publish"),
+])
+def test_legacy_write_authority_cannot_activate_in_a_successor_repository(name, job_name):
+    condition = workflow(name)["jobs"][job_name]["if"].removeprefix("${{").strip()
+    assert condition.startswith("github.repository == 'crgasparoto-br/skill' && github.ref_protected &&")
+
+
 def test_privileged_publisher_selects_trusted_default_not_pr_checkout():
     config = workflow("publish-handoff.yml")
     assert set(config["on"]) == {"workflow_run"}

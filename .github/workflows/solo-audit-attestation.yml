@@ -35,8 +35,9 @@ jobs:
     name: Trusted solo audit controller
     # No caller-selected ref. `github.workflow_sha` is checked out below; the
     # event payload is used only to locate live PRs through authenticated REST.
+    # Legacy authority is scoped to its original repository; no implicit activation.
     if: >-
-      github.ref_protected &&
+      github.repository == 'crgasparoto-br/skill' && github.ref_protected &&
       ((github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main') ||
        github.event_name == 'pull_request_review') &&
       (github.event_name != 'issue_comment' || github.event.issue.pull_request) &&

@@ -16,7 +16,8 @@ permissions:
 jobs:
   publish:
     name: Verify and publish result-only child
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' }}
+    # A successor repository must install its own publication authority explicitly.
+    if: ${{ github.repository == 'crgasparoto-br/skill' && github.ref_protected && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
