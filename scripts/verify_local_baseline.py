@@ -27,11 +27,10 @@ def unique_object(pairs: list[tuple[str, object]]) -> dict:
 
 
 def verify(root: Path, report: dict) -> int:
-    if (report.get("repository"), report.get("issue"), report.get("specification_version")) != (
-        "crgasparoto-br/solverskills",
-        3,
-        3,
-    ):
+    version = report.get("specification_version")
+    if type(version) is not int or version != 3:
+        raise ValueError("unsupported specification version")
+    if report.get("repository") != "crgasparoto-br/solverskills" or report.get("issue") != 3:
         raise ValueError("wrong scope")
     if report.get("measurement_mode") != "static Git bytes; not timing, sessions, or CI":
         raise ValueError("wrong measurement mode")

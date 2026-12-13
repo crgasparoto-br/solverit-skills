@@ -72,3 +72,22 @@ def test_static_reader_refuses_double_count_and_misreported_bytes(report: dict) 
 def test_static_reader_rejects_duplicate_json_key() -> None:
     with pytest.raises(ValueError, match="duplicate JSON key"):
         baseline.unique_object([("key", 1), ("key", 2)])
+
+
+@pytest.mark.parametrize("version", [2, 4, 3.0, "3", None])
+def test_static_reader_rejects_incompatible_specification(report: dict, version: object) -> None:
+    report["specification_version"] = version
+    with pytest.raises(ValueError, match="unsupported specification version"):
+        baseline.verify(Path(), report)
+
+
+def test_static_reader_rejects_duplicate_checkpoint(report: dict) -> None:
+    report["checkpoints"][1] = deepcopy(report["checkpoints"][0])
+    with pytest.raises(ValueError, match="missing or duplicate checkpoint"):
+        baseline.verify(Path(), report)
+
+
+def test_static_reader_rejects_wrong_blob(report: dict) -> None:
+    report["checkpoints"][0]["static_context_bytes"][0]["blob_sha"] = "different"
+    with pytest.raises(ValueError, match="wrong blob or raw byte count"):
+        baseline.verify(Path(), report)
