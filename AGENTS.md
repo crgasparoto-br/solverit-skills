@@ -29,6 +29,26 @@ isolados da operação local. CI verde ou check ignorado não equivale a aprova�
 autoridade, a prova em PR piloto e a configuração de proteção da `main` são etapas explícitas; até então, não há
 liberação operacional para merge de PRs. Os contratos reutilizáveis dos consumidores antigos continuam preservados.
 
+### Observação prospectiva da `main`
+
+O recorte local de observação é `.github/main-branch-review-policy.json`. Ele admite somente os jobs
+`Structure and tests` e `Offline authorization tests`, publicados pelo GitHub Actions nos workflows oficiais e
+vinculados ao HEAD exato. `scripts/observe_main_pr.py` reutiliza a autenticação de
+`scripts/verify_independent_pr_audit.py`, mas não emite check, comentário, review, assinatura, artefato de aprovação
+ou alteração remota. Seu JSON termina em `ready`, `pending` ou `blocked`; `ready` descreve apenas o CI técnico.
+
+O modo normal lê a política no SHA autenticado da base. Durante a PR que instala a política, a execução piloto
+exige `--pilot-policy` de forma explícita, marcando que os bytes vieram da working tree candidata. Essa marca nunca
+transfere autoridade ao candidato. A política permanece inativa e a integração bloqueada até que uma PR piloto em
+GitHub demonstre os controles positivos e negativos, uma revisão realmente independente vincule a política/PR/SHA e
+uma decisão administrativa confirme o read-back efetivo da proteção.
+
+Antes de qualquer decisão de integração, reler repositório, PR, base, HEAD, preview, árvores, checks, workflows, App,
+runs, tentativas, jobs, estado de revisão/revogação e regras efetivas da `main`. Drift de qualquer identidade material,
+inventário incompleto, origem indevida, check ausente, pendente, skipped, neutral ou falho, proteção ausente/UNKNOWN
+e revogação observada bloqueiam a operação. Não reexecutar o comando como polling; cada invocação faz apenas dois
+snapshots delimitados para read-back e encerra com uma disposição explícita.
+
 Na perda irreversivel da conversa original de implementacao, nunca inventar
 referencia ChatGPT. Somente a opcao `github-implementation-provenance`
 explicitamente habilitada **na base confiavel** permite substituir a declaracao

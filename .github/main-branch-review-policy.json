@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "repository": "crgasparoto-br/solverit-skills",
+  "base_ref": "main",
+  "mode": "prospective-inactive",
+  "technical_observation": {
+    "mode": "read-only",
+    "required_checks": [
+      {
+        "name": "Structure and tests",
+        "workflow_path": ".github/workflows/validate.yml"
+      },
+      {
+        "name": "Offline authorization tests",
+        "workflow_path": ".github/workflows/github-audit-mcp.yml"
+      }
+    ],
+    "trusted_app_id": 15368,
+    "event": "pull_request",
+    "exact_head": true,
+    "legacy_handoff_required": false
+  },
+  "independent_review": {
+    "required_for_integration": true,
+    "mode": "separate-human-independent-context",
+    "same_candidate_cannot_approve": true,
+    "exact_repository_pull_request_base_head_preview_policy": true,
+    "revocation_reread_required": true,
+    "findings_and_disposition_required": true,
+    "enforcement": "blocked-no-compatible-independent-enforcement"
+  },
+  "integration_decision": {
+    "mode": "repository-administrator",
+    "automatic": false,
+    "status": "blocked",
+    "reasons": [
+      "independent-enforcement-not-demonstrated",
+      "branch-protection-not-validated",
+      "pilot-positive-and-negative-evidence-not-complete"
+    ]
+  },
+  "installation": {
+    "candidate_authority": false,
+    "implementation_installation_and_operational_proof_separate": true,
+    "main_only": true
+  }
+}

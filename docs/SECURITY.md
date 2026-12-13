@@ -40,6 +40,38 @@ Opera em leitura e deve reconstruir a evidência necessária de forma independen
 
 Recebem um recorte explícito. Não assumem a coordenação global, não repetem discovery geral sem necessidade e não ampliam permissões além do recorte.
 
+## Autoridade prospectiva do repositório de `main` única
+
+Neste repositório, `.github/main-branch-review-policy.json` é a política prospectiva específica da operação local; os
+contratos genéricos do catálogo continuam preservados. A política nasce inativa e distingue quatro fatos que não podem
+substituir uns aos outros:
+
+1. **observação técnica**: `scripts/observe_main_pr.py` faz somente leituras e autentica os dois checks oficiais,
+   `Structure and tests` e `Offline authorization tests`, contra repositório, PR, base, HEAD, preview, árvore, workflow,
+   App, run, tentativa e job exatos;
+2. **parecer independente**: revisão por identidade humana externa à implementação, vinculada à política, repositório,
+   PR, base, HEAD e preview exatos, com achados, disposição e revogação lidos novamente;
+3. **instalação**: alteração administrativa autorizada da política/proteção, separada da implementação candidata;
+4. **decisão de integração**: read-back da configuração efetiva e ausência de lacuna material antes de qualquer merge.
+
+O observador publica somente JSON no stdout. Ele não cria Check Run, comentário, review, assinatura, PR, ruleset ou
+decisão de merge. `technical_observation.state=ready` não é `independent_review.approved`, e nenhum dos estados do
+observador é autorização de integração. A observação técnica positiva não é autorização de integração. A ausência do
+mecanismo de enforcement humano independente mantém
+`integration_decision.authorized=false`; não se fabrica aprovação por contexto separado do próprio operador.
+
+O read-back é obrigatório antes da instalação e imediatamente antes da decisão. Uma mudança de base, HEAD, preview,
+política, revisão, revogação, workflow ou proteção invalida somente o recorte afetado e exige nova avaliação. Runs
+mais recentes sem sucesso, inventário truncado, SHA/tree ausentes, origem não autenticada, job/tentativa divergente e
+conclusões `pending`, `skipped`, `neutral`, `failure` ou `cancelled` bloqueiam; ausência de evidence não é convertida
+em sucesso.
+
+O candidato não pode aprovar a própria política. A PR piloto demonstra primeiro, em GitHub real, diagnóstico negativo
+e posterior observação positiva sobre o mesmo contrato, sem polling ou rerun para fabricar resultado. Depois da
+instalação prospectiva, a proteção efetiva precisa impedir cada caso técnico negativo em read-back. Enquanto o
+mecanismo de parecer independente não puder ser imposto por branch/ruleset ou equivalente demonstrado, a operação
+solo permanece bloqueada e a limitação deve constar na disposição final.
+
 ## Registro de auditores confiáveis
 
 A auditoria independente de terceiros é arquitetural: identidade distinta, contexto separado, leitura somente e rederivação com parser próprio. O controle que fecha o ciclo é externo: `validate_external_audit_report.py --trusted-auditors <registro>` aceita apenas parecer assinado por chave presente em um registro que o candidato não pode alterar. A modalidade nativa `Verify independent audit (exact SHA)` continua exigindo review GitHub aprovado por pessoa autorizada distinta de quem implementou.
