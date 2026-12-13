@@ -1617,7 +1617,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "3eb8b338b77783406cf928af8e3c8e6119234134adfceb0d5304d917fca84d22",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "context_cost"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_measures_context_suite_and_workflows"
+            },
+            "scope": "Medição estática de contexto; demais indicadores não demonstrados.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-005",
@@ -1633,7 +1648,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "7777027ac2d2a0485753870f6514be3618f9e297615a79888ef9d9de9b676d35",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "flow_baseline"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_flows_are_reported_as_fixture_and_unknown_observation"
+            },
+            "scope": "Separação de fixture e observação; execução real não demonstrada.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-007",
@@ -1657,7 +1687,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "3fdda14e5f2e6163663206cb2fa7f31b66a165041ea88829ee2fa74de36253bb",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "budgets_report"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_budgets_mark_within_exceeded_and_unknown"
+            },
+            "scope": "Contrato de orçamento e UNKNOWN; consumo histórico não autenticado.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-010",
@@ -1673,7 +1718,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "ad06be933a8355bc0b02b586fab8f1065716692bc691308bca3651bad9bd5ed9",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "parse_junit"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_declared_tests_above_cases_do_not_become_subtests_without_facts"
+            },
+            "scope": "Tratamento do denominador JUnit; inventário histórico não reconciliado.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-012",
@@ -1681,7 +1741,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "4fa70b656d55bde9d1a25f9e715992c1d48c63234ce5a954ca400ffcd592f644",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "module_totals"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_module_without_time_is_unknown_not_zero"
+            },
+            "scope": "Agregação de tempos por módulo; tempos históricos não autenticados.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-013",
@@ -1689,7 +1764,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "980de297a668bf5bbfe8933941199f238a5077004d031698d7a866c85dd49145",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "workflow_inventory"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_workflow_rows_carry_material_isolation_authority_and_gate"
+            },
+            "scope": "Inventário de workflows; ranking e sobreposição reais não demonstrados.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-014",
@@ -1777,7 +1867,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "1cfef5179e59c90fd4f011ba517dc45f645234593c0c4b1bb841b26fc05e20a5",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "context_cost"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_allowance_must_be_an_actual_measurement"
+            },
+            "scope": "Controle de bytes e orçamento; checkpoints medem somente bytes estáticos.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-025",
@@ -1785,7 +1890,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "d35a94302712964fc10b368d2ca37cf6bc3ecebad7be6306915caf3a120305d2",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "artifact_record"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_stale_artifact_digest_is_rejected"
+            },
+            "scope": "Recusa de artefato stale; não comprova todos os negativos.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-026",
@@ -1809,7 +1929,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "c6cf7a33e114af9344855efba47a7397274690c27db083eee52db89ea0c649e4",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "budgets_report"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_budgets_mark_within_exceeded_and_unknown"
+            },
+            "scope": "Contrato de orçamento e ausência; cenários reais não autenticados.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-029",
@@ -1817,7 +1952,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "e3c76e67048f8f00ad1a8f8f82b99203d789ac04cfaf06232aba0d92263c8f54",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "parse_junit"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_duplicate_case_id_is_rejected"
+            },
+            "scope": "Recusa de duplicação de casos; não prova deduplicação entre controladores.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-030",
@@ -1825,7 +1975,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "1e399f2a7fd976bf0effa45d140951945c387b0f2124b39509a4d879385d7508",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "reconcile_totals"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_declared_failure_totals_must_match_parsed_cases"
+            },
+            "scope": "Reconciliação de contagens declaradas; JUnit original não inspecionado.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-031",
@@ -1833,7 +1998,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "3110e78388a59fde7a527b9fd0ef997198a82daa858503498e82e78cb3fdcc6e",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "wall_comparison"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_wall_below_case_sum_is_overlap_not_gain"
+            },
+            "scope": "Separação de tempo de parede e soma de casos; outros negativos requerem prova.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-032",
@@ -1857,7 +2037,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "a3e789d161d2a984712840786231930b48ac4851dc6a7d974a28e6e0db597007",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "classify_scenario"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_scenarios_classify_required_work_and_avoidable_repetition"
+            },
+            "scope": "Classificação em fixture; não equivale a eventos observados.",
+            "status": "source-inspected-not-acceptance"
+          }
         },
         {
           "id": "OBS-245-035",
@@ -1865,7 +2060,22 @@
           "classification": "unverified",
           "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
           "main_paths": [],
-          "main_tests": []
+          "main_tests": [],
+          "candidate_evidence": {
+            "source_obligation_sha256": "3d95f66b65489c666d89c5ff96c89bc8482d3022cf88ad9b627fa82e213b9967",
+            "main_path": {
+              "path": "entregar-issue/scripts/report_controller_baseline.py",
+              "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+              "symbol": "cohorts_record"
+            },
+            "main_test": {
+              "path": "entregar-issue/tests/test_controller_baseline.py",
+              "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+              "symbol": "test_cli_rejects_mixed_cohort"
+            },
+            "scope": "Contrato de coortes; não comprova comparabilidade histórica.",
+            "status": "source-inspected-not-acceptance"
+          }
         }
       ]
     },

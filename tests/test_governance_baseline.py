@@ -195,3 +195,33 @@ def test_checkpoint_rejects_mixed_or_fabricated_attribution(mutation):
         row["metric_coverage"]["subprocesses"] = {"status": "observed", "value": 0}
     with pytest.raises(ValueError):
         baseline.validate_checkpoints(ROOT, checkpoints)
+
+
+def test_full_source_coverage_is_rederived():
+    snapshots = baseline.load_snapshots(ROOT)
+    coverage = load("docs/governance/source-coverage.json")
+    baseline.validate_coverage(snapshots, coverage)
+    assert len(coverage["rows"]) == 53
+    assert any(span[2] == "UNKNOWN" for row in coverage["rows"]
+               for document in row["documents"] for span in document["spans"])
+    coverage["rows"][0]["documents"][0]["spans"].pop()
+    with pytest.raises(ValueError, match="trecho omitido"):
+        baseline.validate_coverage(snapshots, coverage)
+
+
+def test_individual_candidate_evidence_is_not_approval():
+    snapshots = baseline.load_snapshots(ROOT)
+    matrix = load("docs/governance/obligation-matrix.json")
+    row = next(row for row in matrix["rows"] if row["source_number"] == 245)
+    detail = next(item for item in row["obligation_details"] if "candidate_evidence" in item)
+    assert detail["disposition"] == "UNKNOWN"
+    detail["candidate_evidence"]["main_test"]["symbol"] = "fake_test"
+    with pytest.raises(ValueError, match="disposição individual divergente"):
+        baseline.validate_matrix(ROOT, snapshots, matrix)
+
+
+def test_static_context_bytes_cannot_be_fabricated():
+    checkpoints = load("docs/governance/baseline-checkpoints.json")
+    checkpoints["checkpoints"][0]["static_context_bytes"][0]["bytes"] += 1
+    with pytest.raises(ValueError, match="orçamento estático"):
+        baseline.validate_checkpoints(ROOT, checkpoints)

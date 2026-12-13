@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import base64
 import hashlib
 import json
@@ -20,6 +21,7 @@ DOSSIER = Path("docs") / "governance"
 SNAPSHOTS = DOSSIER / "source-snapshots.json"
 MATRIX = DOSSIER / "obligation-matrix.json"
 CHECKPOINTS = DOSSIER / "baseline-checkpoints.json"
+COVERAGE = DOSSIER / "source-coverage.json"
 SOURCE_REPOSITORY = "crgasparoto-br/skill"
 DESTINATION_REPOSITORY = "crgasparoto-br/solverskills"
 GITHUB_HOST = base64.b64decode("Z2l0aHViLmNvbQ==").decode("ascii")
@@ -531,6 +533,54 @@ def unknown(reason: str) -> dict[str, str]:
     return {"status": "UNKNOWN", "reason": reason}
 
 
+# Individually inspected, narrow source-code capabilities, never accepted obligations.
+BASELINE_SOURCE_BODY_SHA = "966b9542d55a9b60f63034a861196aee08e615b5fc7c6ee3880f4ba243c48ed8"
+BASELINE_CODE_PATH = "entregar-issue/scripts/report_controller_baseline.py"
+BASELINE_TEST_PATH = "entregar-issue/tests/test_controller_baseline.py"
+BASELINE_CODE_BLOB = "e11c641ccb935c7744752ba80b6c9d529af591db"
+BASELINE_TEST_BLOB = "b7e6a175ff947c9482f74d98419d45006d41919b"
+BASELINE_FACETS = {
+    "OBS-245-004": ("context_cost", "test_measures_context_suite_and_workflows", "Medição estática de contexto; demais indicadores não demonstrados."),
+    "OBS-245-006": ("flow_baseline", "test_flows_are_reported_as_fixture_and_unknown_observation", "Separação de fixture e observação; execução real não demonstrada."),
+    "OBS-245-009": ("budgets_report", "test_budgets_mark_within_exceeded_and_unknown", "Contrato de orçamento e UNKNOWN; consumo histórico não autenticado."),
+    "OBS-245-011": ("parse_junit", "test_declared_tests_above_cases_do_not_become_subtests_without_facts", "Tratamento do denominador JUnit; inventário histórico não reconciliado."),
+    "OBS-245-012": ("module_totals", "test_module_without_time_is_unknown_not_zero", "Agregação de tempos por módulo; tempos históricos não autenticados."),
+    "OBS-245-013": ("workflow_inventory", "test_workflow_rows_carry_material_isolation_authority_and_gate", "Inventário de workflows; ranking e sobreposição reais não demonstrados."),
+    "OBS-245-024": ("context_cost", "test_allowance_must_be_an_actual_measurement", "Controle de bytes e orçamento; checkpoints medem somente bytes estáticos."),
+    "OBS-245-025": ("artifact_record", "test_stale_artifact_digest_is_rejected", "Recusa de artefato stale; não comprova todos os negativos."),
+    "OBS-245-028": ("budgets_report", "test_budgets_mark_within_exceeded_and_unknown", "Contrato de orçamento e ausência; cenários reais não autenticados."),
+    "OBS-245-029": ("parse_junit", "test_duplicate_case_id_is_rejected", "Recusa de duplicação de casos; não prova deduplicação entre controladores."),
+    "OBS-245-030": ("reconcile_totals", "test_declared_failure_totals_must_match_parsed_cases", "Reconciliação de contagens declaradas; JUnit original não inspecionado."),
+    "OBS-245-031": ("wall_comparison", "test_wall_below_case_sum_is_overlap_not_gain", "Separação de tempo de parede e soma de casos; outros negativos requerem prova."),
+    "OBS-245-034": ("classify_scenario", "test_scenarios_classify_required_work_and_avoidable_repetition", "Classificação em fixture; não equivale a eventos observados."),
+    "OBS-245-035": ("cohorts_record", "test_cli_rejects_mixed_cohort", "Contrato de coortes; não comprova comparabilidade histórica."),
+}
+
+
+def candidate_evidence(source: dict[str, Any], item: dict[str, Any]) -> dict[str, Any] | None:
+    if source["number"] != 245 or source["body"]["sha256"] != BASELINE_SOURCE_BODY_SHA:
+        return None
+    facet = BASELINE_FACETS.get(item["id"])
+    if facet is None:
+        return None
+    code, test, scope = facet
+    return {"source_obligation_sha256": item["sha256"],
+            "main_path": {"path": BASELINE_CODE_PATH, "blob_sha": BASELINE_CODE_BLOB, "symbol": code},
+            "main_test": {"path": BASELINE_TEST_PATH, "blob_sha": BASELINE_TEST_BLOB, "symbol": test},
+            "scope": scope, "status": "source-inspected-not-acceptance"}
+
+
+def verify_baseline_facets(root: Path, base_sha: str) -> None:
+    for path, blob, column in ((BASELINE_CODE_PATH, BASELINE_CODE_BLOB, 0),
+                               (BASELINE_TEST_PATH, BASELINE_TEST_BLOB, 1)):
+        if git(root, "rev-parse", f"{base_sha}:{path}") != blob:
+            raise ValueError("obligation-matrix: blob de capacidade divergente")
+        module = ast.parse(git(root, "show", f"{base_sha}:{path}"))
+        names = {node.name for node in ast.walk(module) if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
+        if any(facet[column] not in names for facet in BASELINE_FACETS.values()):
+            raise ValueError("obligation-matrix: símbolo de capacidade ausente")
+
+
 def obligation_details(source: dict[str, Any]) -> list[dict[str, Any]]:
     rows = []
     for item in source["obligations"]:
@@ -539,8 +589,80 @@ def obligation_details(source: dict[str, Any]) -> list[dict[str, Any]]:
             classification = ("legacy-architecture-or-mixed"
                               if int(item["id"].rsplit("-", 1)[1]) in ARCHITECTURE_OR_MIXED_88
                               else "residual-write-control")
-        rows.append({"id": item["id"], "disposition": "UNKNOWN", "classification": classification,
-                     "reason": REVIEW_REASON, "main_paths": [], "main_tests": []})
+        detail = {"id": item["id"], "disposition": "UNKNOWN", "classification": classification,
+                  "reason": REVIEW_REASON, "main_paths": [], "main_tests": []}
+        evidence = candidate_evidence(source, item)
+        if evidence is not None:
+            detail["candidate_evidence"] = evidence
+        rows.append(detail)
+    return rows
+
+
+def source_coverage(snapshots: dict[str, Any]) -> dict[str, Any]:
+    """Index all nonblank source lines, including paragraphs and all comments.
+
+    Non-list spans stay UNKNOWN; this is a semantic review queue, not approval.
+    """
+    rows = []
+    for source in snapshots["origins"] + snapshots["epics"] + snapshots["destination_issues"]:
+        body = source["body"]
+        documents = [("body", body["sha256"], body["text_base64"])]
+        documents += [(f"comment:{c['id']}", c["sha256"], c["body_base64"]) for c in source["comments"]]
+        obligations = iter(source["obligations"])
+        indexed = []
+        for location, digest, content in documents:
+            lines = decoded(content).splitlines()
+            spans = []
+            active = False
+            start = None
+            for number, raw in enumerate(lines, 1):
+                line = raw.strip()
+                if not line:
+                    if start is not None:
+                        spans.append([start, number - 1, "UNKNOWN"])
+                        start = None
+                    continue
+                if line.startswith("#"):
+                    heading = normalize(re.sub(r"^#+\s*", "", line))
+                    active = any(heading.startswith(item) for item in NORMATIVE_HEADINGS)
+                elif active and is_obligation_list_line(line):
+                    cleaned = re.sub(r"^\s*(?:-\s\[[ xX]\]|[-*+]|\d+[.)])\s+", "", line).strip()
+                    if cleaned:
+                        item = next(obligations, None)
+                        if item is None or item["source_location"] != location or decoded(item["text_base64"]) != cleaned:
+                            raise ValueError("source-coverage: obrigação divergente")
+                        if start is not None:
+                            spans.append([start, number - 1, "UNKNOWN"])
+                            start = None
+                        spans.append([number, number, item["id"]])
+                        continue
+                if start is None:
+                    start = number
+            if start is not None:
+                spans.append([start, len(lines), "UNKNOWN"])
+            indexed.append({"location": location, "sha256": digest, "spans": spans})
+        if next(obligations, None) is not None:
+            raise ValueError("source-coverage: obrigação omitida")
+        rows.append({"repository": source["repository"], "number": source["number"], "documents": indexed})
+    return {"schema_version": 1, "captured_at": snapshots["captured_at"],
+            "meaning": "[start_line,end_line,obligation_id_or_UNKNOWN]; every nonblank line is indexed; UNKNOWN is a review queue, not semantic reconciliation or approval",
+            "rows": rows}
+
+
+def validate_coverage(snapshots: dict[str, Any], coverage: dict[str, Any]) -> None:
+    if coverage != source_coverage(snapshots):
+        raise ValueError("source-coverage: trecho omitido, duplicado ou divergente")
+
+
+def static_context_bytes(root: Path, sha: str) -> list[dict[str, Any]]:
+    config = json.loads(git(root, "show", f"{sha}:config/context-budget.json"))
+    rows = []
+    for path in ("entregar-issue/SKILL.md", "auditar-issue/SKILL.md"):
+        blob = git(root, "rev-parse", f"{sha}:{path}")
+        rows.append({"path": path, "blob_sha": blob, "bytes": int(git(root, "cat-file", "-s", blob)),
+                     "effective_budget_bytes": config.get("allowances", {}).get(path, {}).get(
+                         "max_bytes", config["defaults"]["control_plane"]["max_bytes"]),
+                     "kind": "static-bytes-not-tokens"})
     return rows
 
 
@@ -724,6 +846,7 @@ def checkpoint_records(root: Path) -> list[dict[str, Any]]:
     for row in records:
         row['attribution']['operations']['denominator_identity'] = denominator_identity(row)
         row['metric_coverage'] = metric_coverage()
+        row['static_context_bytes'] = static_context_bytes(root, row['identity']['subject_sha'])
     return records
 
 
@@ -795,6 +918,7 @@ def capture(root: Path) -> None:
     }
     write_snapshots(root, snapshot_payload)
     write_json(root / MATRIX, matrix_payload)
+    write_json(root / COVERAGE, source_coverage(snapshot_payload))
     write_json(root / CHECKPOINTS, checkpoint_payload)
 
 
@@ -857,6 +981,7 @@ def validate_matrix(root: Path, snapshots: dict[str, Any], matrix: dict[str, Any
     base_sha = CHECKPOINTS_DEFINITION[-1][2]
     identity = {"head_sha": base_sha, "tree_sha": git(root, "rev-parse", f"{base_sha}^{{tree}}")}
     evidence = {owner: evidence_rows(root, owner, base_sha) for owner in OWNER_MAP}
+    verify_baseline_facets(root, base_sha)
     sources = {row["number"]: row for row in snapshots["origins"]}
     expected_owner = {number: owner for owner, numbers in OWNER_MAP.items() for number in numbers}
     for row in rows:
@@ -944,6 +1069,8 @@ def validate_checkpoints(root: Path, checkpoints: dict[str, Any]) -> None:
             raise ValueError("baseline-checkpoints: atribuição stale")
         if fixture_flows.get("not_observed_in_run") is not True:
             raise ValueError("baseline-checkpoints: fixture misturada à operação")
+        if row.get("static_context_bytes") != static_context_bytes(root, expected_sha):
+            raise ValueError("baseline-checkpoints: bytes ou orçamento estático divergente")
         if row.get("metric_coverage") != metric_coverage():
             raise ValueError("baseline-checkpoints: cobertura de métricas UNKNOWN divergente")
         for missing in (operations.get("subprocesses"), operations.get("github_operations"),
@@ -967,6 +1094,7 @@ def validate(root: Path) -> None:
     matrix = read_json(root / MATRIX)
     checkpoints = read_json(root / CHECKPOINTS)
     validate_hashes(snapshots)
+    validate_coverage(snapshots, read_json(root / COVERAGE))
     validate_matrix(root, snapshots, matrix)
     validate_checkpoints(root, checkpoints)
     print(

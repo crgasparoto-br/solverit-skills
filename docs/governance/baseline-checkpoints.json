@@ -250,7 +250,23 @@
           "status": "UNKNOWN",
           "reason": "Não autenticada individualmente; ausência não equivale a zero."
         }
-      }
+      },
+      "static_context_bytes": [
+        {
+          "path": "entregar-issue/SKILL.md",
+          "blob_sha": "ac273eb38a8d666323f7fe5bf2bb7876e8e7be97",
+          "bytes": 67610,
+          "effective_budget_bytes": 67610,
+          "kind": "static-bytes-not-tokens"
+        },
+        {
+          "path": "auditar-issue/SKILL.md",
+          "blob_sha": "f5dd4fec41cf3c497851fc6431e1eabaf915904e",
+          "bytes": 40009,
+          "effective_budget_bytes": 40009,
+          "kind": "static-bytes-not-tokens"
+        }
+      ]
     },
     {
       "id": "B1",
@@ -497,7 +513,23 @@
           "status": "UNKNOWN",
           "reason": "Não autenticada individualmente; ausência não equivale a zero."
         }
-      }
+      },
+      "static_context_bytes": [
+        {
+          "path": "entregar-issue/SKILL.md",
+          "blob_sha": "ac273eb38a8d666323f7fe5bf2bb7876e8e7be97",
+          "bytes": 67610,
+          "effective_budget_bytes": 67610,
+          "kind": "static-bytes-not-tokens"
+        },
+        {
+          "path": "auditar-issue/SKILL.md",
+          "blob_sha": "f5dd4fec41cf3c497851fc6431e1eabaf915904e",
+          "bytes": 40009,
+          "effective_budget_bytes": 40009,
+          "kind": "static-bytes-not-tokens"
+        }
+      ]
     },
     {
       "id": "G0",
@@ -744,7 +776,23 @@
           "status": "UNKNOWN",
           "reason": "Não autenticada individualmente; ausência não equivale a zero."
         }
-      }
+      },
+      "static_context_bytes": [
+        {
+          "path": "entregar-issue/SKILL.md",
+          "blob_sha": "ac273eb38a8d666323f7fe5bf2bb7876e8e7be97",
+          "bytes": 67610,
+          "effective_budget_bytes": 67610,
+          "kind": "static-bytes-not-tokens"
+        },
+        {
+          "path": "auditar-issue/SKILL.md",
+          "blob_sha": "f5dd4fec41cf3c497851fc6431e1eabaf915904e",
+          "bytes": 40009,
+          "effective_budget_bytes": 40009,
+          "kind": "static-bytes-not-tokens"
+        }
+      ]
     }
   ]
 }
