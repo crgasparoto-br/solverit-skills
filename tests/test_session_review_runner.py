@@ -670,11 +670,11 @@ def test_ambiguous_pr_reference_is_retained_for_revocation(monkeypatch):
     assert runner.resolve_targets("owner/repo", event) == [(10, 0)]
 
 
-def test_review_revocation_events_are_queued_not_replaced():
+def test_inactive_successor_review_workflow_uses_startup_safe_concurrency():
     root = Path(__file__).resolve().parents[1]
     workflow = (root / ".github/workflows/session-review.yml").read_text()
-    assert "  queue: max\n" in workflow
     assert "  cancel-in-progress: false\n" in workflow
+    assert "  queue:" not in workflow
 
 
 class ReviewBackend:
