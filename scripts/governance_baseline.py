@@ -1012,6 +1012,91 @@ def validate_matrix(root: Path, snapshots: dict[str, Any], matrix: dict[str, Any
             raise ValueError(f"obligation-matrix: disposição individual divergente em #{number}")
 
 
+def validate_checkpoint_identity(
+    root: Path, row: dict[str, Any], definition: tuple[str, str, str],
+    expected_run: int, historical_cohort: Any,
+) -> None:
+    checkpoint_id, expected_cohort, expected_sha = definition
+    identity = row.get("identity", {})
+    if identity.get("subject_sha") != expected_sha:
+        raise ValueError(f"baseline-checkpoints: SHA divergente em {checkpoint_id}")
+    if identity.get("tree_sha") != git(root, "rev-parse", f"{expected_sha}^{{tree}}"):
+        raise ValueError(f"baseline-checkpoints: tree divergente em {checkpoint_id}")
+    if row.get("cohort") != expected_cohort or row.get("cohort") == historical_cohort:
+        raise ValueError(f"baseline-checkpoints: coorte histórica misturada em {checkpoint_id}")
+    if row.get("workflow", {}).get("status") != "completed":
+        raise ValueError(f"baseline-checkpoints: run incompleto em {checkpoint_id}")
+    if not isinstance(row.get("jobs"), list) or not row["jobs"]:
+        raise ValueError(f"baseline-checkpoints: jobs ausentes em {checkpoint_id}")
+    workflow = row["workflow"]
+    if workflow.get("run_id") != expected_run or workflow.get("attempt") != 1:
+        raise ValueError("baseline-checkpoints: run ou tentativa stale")
+
+
+def validate_checkpoint_inventory(
+    row: dict[str, Any], seen_jobs: set[int], seen_artifacts: set[int],
+) -> None:
+    for job in row["jobs"]:
+        job_id = job.get("id")
+        if type(job_id) is not int or job_id in seen_jobs:
+            raise ValueError("baseline-checkpoints: job duplicado ou inválido")
+        seen_jobs.add(job_id)
+    for artifact in row.get("artifacts", []):
+        artifact_id = artifact.get("id")
+        if type(artifact_id) is not int or artifact_id in seen_artifacts:
+            raise ValueError("baseline-checkpoints: artefato duplicado ou inválido")
+        seen_artifacts.add(artifact_id)
+        metadata = artifact_metadata(artifact)
+        if any(artifact.get(key) != value for key, value in metadata.items()):
+            raise ValueError("baseline-checkpoints: proveniência de digest inválida")
+
+
+def validate_checkpoint_attribution(row: dict[str, Any], expected_run: int) -> None:
+    checkpoint_id = row["id"]
+    attribution = row.get("attribution")
+    if not isinstance(attribution, dict):
+        raise ValueError(f"baseline-checkpoints: atribuição ausente em {checkpoint_id}")
+    fixture_flows = attribution.get("fixture_flows", {})
+    scenarios = set(fixture_flows.get("scenarios", []))
+    if fixture_flows.get("status") != "fixture-reference" or not {
+        "normal", "remediation", "resume", "recoverable-failure", "limit",
+    }.issubset(scenarios):
+        raise ValueError(f"baseline-checkpoints: cenários de fluxo incompletos em {checkpoint_id}")
+    operations = attribution.get("operations", {})
+    if "denominator" not in operations or not operations.get("denominator"):
+        raise ValueError(f"baseline-checkpoints: denominador ausente em {checkpoint_id}")
+    if operations.get("denominator_identity") != denominator_identity(row):
+        raise ValueError("baseline-checkpoints: identidade do denominador divergente")
+    if operations.get("runs") != 1 or operations.get("jobs") != len(row["jobs"]) or operations.get("workflow_prior_attempts") != 0:
+        raise ValueError("baseline-checkpoints: contagem de operações divergente")
+    if attribution.get("suite") != {"kind": "operation", "status": "observed", "run_id": expected_run, "attempt": 1}:
+        raise ValueError("baseline-checkpoints: atribuição stale")
+    if fixture_flows.get("not_observed_in_run") is not True:
+        raise ValueError("baseline-checkpoints: fixture misturada à operação")
+    for missing in (operations.get("subprocesses"), operations.get("github_operations"),
+                    operations.get("retries"), operations.get("suite_errors")):
+        if not isinstance(missing, dict) or missing.get("status") != "UNKNOWN" or not missing.get("reason"):
+            raise ValueError(f"baseline-checkpoints: indisponibilidade não justificada em {checkpoint_id}")
+
+
+def validate_checkpoint_metrics(root: Path, row: dict[str, Any], expected_sha: str) -> None:
+    checkpoint_id = row["id"]
+    if row.get("static_context_bytes") != static_context_bytes(root, expected_sha):
+        raise ValueError("baseline-checkpoints: bytes ou orçamento estático divergente")
+    if row.get("metric_coverage") != metric_coverage():
+        raise ValueError("baseline-checkpoints: cobertura de métricas UNKNOWN divergente")
+    if not isinstance(row.get("material_inputs"), list) or not row["material_inputs"]:
+        raise ValueError(f"baseline-checkpoints: configuração ausente em {checkpoint_id}")
+    metrics = row.get("metrics", {})
+    if metrics.get("status") == "observed":
+        required = ("passed", "subtests", "pytest_seconds")
+        if any(type(metrics.get(key)) not in (int, float) or not math.isfinite(metrics[key]) or metrics[key] < 0
+               for key in required) or any(type(metrics.get(key)) is not int for key in ("passed", "subtests")):
+            raise ValueError(f"baseline-checkpoints: métricas incompletas em {checkpoint_id}")
+    elif not isinstance(metrics.get("reason"), str) or not metrics["reason"].strip():
+        raise ValueError(f"baseline-checkpoints: UNKNOWN sem causa em {checkpoint_id}")
+
+
 def validate_checkpoints(root: Path, checkpoints: dict[str, Any]) -> None:
     rows = checkpoints.get("checkpoints")
     if not isinstance(rows, list) or [row.get("id") for row in rows] != ["B0", "B1", "G0"]:
@@ -1021,72 +1106,10 @@ def validate_checkpoints(root: Path, checkpoints: dict[str, Any]) -> None:
     seen_jobs: set[int] = set()
     seen_artifacts: set[int] = set()
     for row, definition, expected_run in zip(rows, CHECKPOINTS_DEFINITION, RUN_IDS, strict=True):
-        checkpoint_id, expected_cohort, expected_sha = definition
-        identity = row.get("identity", {})
-        if checkpoint_id in {"B0", "B1", "G0"} and identity.get("subject_sha") != expected_sha:
-            raise ValueError(f"baseline-checkpoints: SHA divergente em {checkpoint_id}")
-        if identity.get("tree_sha") != git(root, "rev-parse", f"{expected_sha}^{{tree}}"):
-            raise ValueError(f"baseline-checkpoints: tree divergente em {checkpoint_id}")
-        if row.get("cohort") != expected_cohort or row.get("cohort") == checkpoints.get("historical_cohort"):
-            raise ValueError(f"baseline-checkpoints: coorte histórica misturada em {checkpoint_id}")
-        if row.get("workflow", {}).get("status") != "completed":
-            raise ValueError(f"baseline-checkpoints: run incompleto em {checkpoint_id}")
-        if not isinstance(row.get("jobs"), list) or not row["jobs"]:
-            raise ValueError(f"baseline-checkpoints: jobs ausentes em {checkpoint_id}")
-        workflow = row["workflow"]
-        if workflow.get("run_id") != expected_run or workflow.get("attempt") != 1:
-            raise ValueError("baseline-checkpoints: run ou tentativa stale")
-        for job in row["jobs"]:
-            job_id = job.get("id")
-            if type(job_id) is not int or job_id in seen_jobs:
-                raise ValueError("baseline-checkpoints: job duplicado ou inválido")
-            seen_jobs.add(job_id)
-        for artifact in row.get("artifacts", []):
-            artifact_id = artifact.get("id")
-            if type(artifact_id) is not int or artifact_id in seen_artifacts:
-                raise ValueError("baseline-checkpoints: artefato duplicado ou inválido")
-            seen_artifacts.add(artifact_id)
-            metadata = artifact_metadata(artifact)
-            if any(artifact.get(key) != value for key, value in metadata.items()):
-                raise ValueError("baseline-checkpoints: proveniência de digest inválida")
-        attribution = row.get("attribution")
-        if not isinstance(attribution, dict):
-            raise ValueError(f"baseline-checkpoints: atribuição ausente em {checkpoint_id}")
-        fixture_flows = attribution.get("fixture_flows", {})
-        scenarios = set(fixture_flows.get("scenarios", []))
-        if fixture_flows.get("status") != "fixture-reference" or not {
-            "normal", "remediation", "resume", "recoverable-failure", "limit",
-        }.issubset(scenarios):
-            raise ValueError(f"baseline-checkpoints: cenários de fluxo incompletos em {checkpoint_id}")
-        operations = attribution.get("operations", {})
-        if "denominator" not in operations or not operations.get("denominator"):
-            raise ValueError(f"baseline-checkpoints: denominador ausente em {checkpoint_id}")
-        if operations.get("denominator_identity") != denominator_identity(row):
-            raise ValueError("baseline-checkpoints: identidade do denominador divergente")
-        if operations.get("runs") != 1 or operations.get("jobs") != len(row["jobs"]) or operations.get("workflow_prior_attempts") != 0:
-            raise ValueError("baseline-checkpoints: contagem de operações divergente")
-        if attribution.get("suite") != {"kind": "operation", "status": "observed", "run_id": expected_run, "attempt": 1}:
-            raise ValueError("baseline-checkpoints: atribuição stale")
-        if fixture_flows.get("not_observed_in_run") is not True:
-            raise ValueError("baseline-checkpoints: fixture misturada à operação")
-        if row.get("static_context_bytes") != static_context_bytes(root, expected_sha):
-            raise ValueError("baseline-checkpoints: bytes ou orçamento estático divergente")
-        if row.get("metric_coverage") != metric_coverage():
-            raise ValueError("baseline-checkpoints: cobertura de métricas UNKNOWN divergente")
-        for missing in (operations.get("subprocesses"), operations.get("github_operations"),
-                        operations.get("retries"), operations.get("suite_errors")):
-            if not isinstance(missing, dict) or missing.get("status") != "UNKNOWN" or not missing.get("reason"):
-                raise ValueError(f"baseline-checkpoints: indisponibilidade não justificada em {checkpoint_id}")
-        if not isinstance(row.get("material_inputs"), list) or not row["material_inputs"]:
-            raise ValueError(f"baseline-checkpoints: configuração ausente em {checkpoint_id}")
-        metrics = row.get("metrics", {})
-        if metrics.get("status") == "observed":
-            required = ("passed", "subtests", "pytest_seconds")
-            if any(type(metrics.get(key)) not in (int, float) or not math.isfinite(metrics[key]) or metrics[key] < 0
-                   for key in required) or any(type(metrics.get(key)) is not int for key in ("passed", "subtests")):
-                raise ValueError(f"baseline-checkpoints: métricas incompletas em {checkpoint_id}")
-        elif not isinstance(metrics.get("reason"), str) or not metrics["reason"].strip():
-            raise ValueError(f"baseline-checkpoints: UNKNOWN sem causa em {checkpoint_id}")
+        validate_checkpoint_identity(root, row, definition, expected_run, checkpoints.get("historical_cohort"))
+        validate_checkpoint_inventory(row, seen_jobs, seen_artifacts)
+        validate_checkpoint_attribution(row, expected_run)
+        validate_checkpoint_metrics(root, row, definition[2])
 
 
 def validate(root: Path) -> None:
