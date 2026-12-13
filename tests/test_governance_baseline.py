@@ -250,8 +250,24 @@ def test_partial_readback_cannot_claim_full_source_coverage():
     snapshots = baseline.load_snapshots(ROOT)
     receipt = load("docs/governance/source-readback.json")
     baseline.validate_source_readback(snapshots, receipt)
+    receipt["rows"].pop()
+    receipt["scope"] = "partial-readback"
     receipt["remaining_sources"] = 0
     with pytest.raises(ValueError, match="denominador"):
+        baseline.validate_source_readback(snapshots, receipt)
+
+
+def test_complete_readback_cannot_claim_omitted_source_or_altered_comment():
+    snapshots = baseline.load_snapshots(ROOT)
+    receipt = load("docs/governance/source-readback.json")
+    incomplete = copy.deepcopy(receipt)
+    incomplete["rows"].pop()
+    incomplete["remaining_sources"] = 1
+    with pytest.raises(ValueError, match="denominador"):
+        baseline.validate_source_readback(snapshots, incomplete)
+    row = next(row for row in receipt["rows"] if row["comment_digests"])
+    row["comment_digests"][0]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="digests de comentários"):
         baseline.validate_source_readback(snapshots, receipt)
 
 

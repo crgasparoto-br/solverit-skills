@@ -1203,8 +1203,9 @@ def validate_manual_obligations(root: Path, snapshots: dict[str, Any], coverage:
 
 
 def validate_source_readback(snapshots: dict[str, Any], receipt: dict[str, Any]) -> None:
-    """Validate linkage of the recorded partial observation, not live GitHub."""
-    if receipt.get("schema_version") != 1 or receipt.get("scope") != "partial-readback":
+    """Validate linkage of a recorded observation, not live GitHub."""
+    scope = receipt.get("scope")
+    if receipt.get("schema_version") != 1 or scope not in ("partial-readback", "complete-readback"):
         raise ValueError("source-readback: escopo de observação inválido")
     sources = {(row["repository"], row["number"]): row
                for row in snapshots["origins"] + snapshots["epics"] + snapshots["destination_issues"]}
@@ -1221,7 +1222,12 @@ def validate_source_readback(snapshots: dict[str, Any], receipt: dict[str, Any])
             raise ValueError("source-readback: vínculo com snapshot divergente")
         if any(row.get(field) is not True for field in ("body_equal", "metadata_equal", "comments_equal")):
             raise ValueError("source-readback: divergência exige disposição explícita")
-    if receipt["remaining_sources"] != len(sources) - len(keys):
+        if scope == "complete-readback":
+            expected = [{"id": comment["id"], "sha256": comment["sha256"]} for comment in source["comments"]]
+            if row.get("comment_digests") != expected:
+                raise ValueError("source-readback: digests de comentários divergentes")
+    missing = len(sources) - len(keys)
+    if receipt["remaining_sources"] != missing or (scope == "complete-readback") != (missing == 0):
         raise ValueError("source-readback: denominador de cobertura divergente")
 
 

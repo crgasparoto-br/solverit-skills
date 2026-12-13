@@ -92,11 +92,11 @@ Sete registros têm referências estreitas a código/teste da base. Todas as
 disposições permanecem UNKNOWN: referência inspecionada não equivale a
 teste executado nem a aceite. Os 51 registros não encerram os demais trechos.
 
-`source-readback.json` registra comparação direta de oito fontes com a API
-REST oficial; as outras 45 permanecem sem releitura registrada nesta rodada.
-O validador confere o vínculo do registro com o snapshot, não simula uma
-consulta remota. O comando `--verify-origins` continua necessário para a
-revalidação integral antes da entrega.
+`source-readback.json` registra a conferência REST oficial de 53 fontes
+(49 origens, duas épicas e dois destinos) e 102 comentários. Compara os corpos,
+o estado e a data de atualização da issue, e o inventário e conteúdo dos
+comentários. O validador vincula o registro ao snapshot; não simula a consulta
+remota, não substitui `--verify-origins` e não comprova aceite semântico.
 
 Os resumos de pytest de B0, B1 e G0 foram relidos nos jobs oficiais.
 O dossiê guarda a linha do log, job, run, tentativa e identidade do material.

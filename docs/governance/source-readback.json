@@ -1,18 +1,36 @@
 {
   "schema_version": 1,
   "observed_date": "2026-12-13",
-  "candidate_at_readback": "ec665a03ab8eb67f630f0a592e2991c9fd4d00f4",
-  "method": "GET GitHub REST issue and comments; equality of body, title, state, created/updated/closed timestamps; comments count, IDs, bodies, timestamps, author and association. This is a recorded observation, not an independent cryptographic attestation.",
-  "scope": "partial-readback",
-  "remaining_sources": 45,
+  "candidate_at_readback": "7db8ff8136f9aa839680a1621a4f88f32ea83031",
+  "method": "Comparação pela API REST oficial: bytes UTF-8 de corpos e comentários, estado e data de atualização da issue, quantidade, IDs e datas de atualização dos comentários. Não equivale a reconciliação semântica nem a atestação.",
+  "scope": "complete-readback",
+  "remaining_sources": 0,
   "rows": [
     {
       "repository": "crgasparoto-br/skill",
-      "number": 245,
-      "comment_count": 4,
-      "updated_at": "2026-12-05T02:42:47Z",
-      "body_sha256": "966b9542d55a9b60f63034a861196aee08e615b5fc7c6ee3880f4ba243c48ed8",
-      "state_reason": null,
+      "number": 66,
+      "issue_id": 5768203427,
+      "comment_count": 1,
+      "updated_at": "2026-10-09T13:17:38Z",
+      "body_sha256": "ec9398d14bb58327f59207dd330f94f0c14d9b94a331f05cd98ce7e6a289624e",
+      "comment_digests": [
+        {
+          "id": "6081668660",
+          "sha256": "be37be36a3e1eb4054d0c4b06f777b58a77025c0efc1d362279bc8052ffd33c9"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 79,
+      "issue_id": 5784221117,
+      "comment_count": 0,
+      "updated_at": "2026-11-30T14:40:53Z",
+      "body_sha256": "d0464a128534c2fe341bb148d6860b4eab8a15f8b723824442f91b3f788ab702",
+      "comment_digests": [],
       "body_equal": true,
       "metadata_equal": true,
       "comments_equal": true
@@ -20,32 +38,230 @@
     {
       "repository": "crgasparoto-br/skill",
       "number": 88,
+      "issue_id": 5787070536,
       "comment_count": 11,
       "updated_at": "2026-11-30T13:17:28Z",
       "body_sha256": "ed8349aae768609400bb0d544c93c453185ce0cfad3d552d5e15277603ef4806",
-      "state_reason": "not_planned",
+      "comment_digests": [
+        {
+          "id": "6150425906",
+          "sha256": "8ed6a4b01bc8ce2a4d7d110dc10ada0fd5462fc2b84162b7bde65e6c68a92c50"
+        },
+        {
+          "id": "6202388467",
+          "sha256": "989a378cfd53a7d447add2f520d4f78e522a7873521fd5ed3bdf648c6fb02cc6"
+        },
+        {
+          "id": "6203936657",
+          "sha256": "da217fb52c5a9eddaf7695a1ccf15084ee33be685ce1cc691ab03c3b6db2a8b8"
+        },
+        {
+          "id": "6204062481",
+          "sha256": "ca4a102489ee76777ee0fe83f597697fe294d67880f0fe5449f4b1701e3a4f97"
+        },
+        {
+          "id": "6204153222",
+          "sha256": "da4a182f3fc4be3f52e20e24a829ed455e66319ffc6dc82344f4bff6ff9a084a"
+        },
+        {
+          "id": "6204260315",
+          "sha256": "b5f5974755a8022744faaa4d3ee6ebbe6b6c6ca090567993b56e9c6fdbf8a7e2"
+        },
+        {
+          "id": "6254512580",
+          "sha256": "3ce5f5adf824b7234b3a9c5167ca64de0106ca71d6f3a0262bbd06aad4ea74bb"
+        },
+        {
+          "id": "6269149564",
+          "sha256": "b933f58a91bc3d24ad5ede0f7b631074e5be31e37f9202855ee8b5c10adaa706"
+        },
+        {
+          "id": "6269265286",
+          "sha256": "2bd25985cbb3729f3655462b0941a408513bebb09599d21a3788699f16c01efc"
+        },
+        {
+          "id": "6272503158",
+          "sha256": "04f0170a0d10b3813fc5cfc1036aece7eddd731239fdf46eb0705a2d72fb401e"
+        },
+        {
+          "id": "6289794139",
+          "sha256": "e129b2b84931ac876c00689683a6cfd7267ca6a184d6c6c4c038cae9864048de"
+        }
+      ],
       "body_equal": true,
       "metadata_equal": true,
       "comments_equal": true
     },
     {
       "repository": "crgasparoto-br/skill",
-      "number": 305,
+      "number": 95,
+      "issue_id": 5870263414,
       "comment_count": 0,
-      "updated_at": "2026-12-08T17:20:45Z",
-      "body_sha256": "e6c0a0c7347e3f4fad8cb44f7c08a6b4e881ccc0f9bafb356e36c1c8e1c0d87e",
-      "state_reason": null,
+      "updated_at": "2026-10-15T16:47:47Z",
+      "body_sha256": "66e298bd494c6cbf3624e8699f48a6673bfbbb0ea40329a74a378eeb09205f63",
+      "comment_digests": [],
       "body_equal": true,
       "metadata_equal": true,
       "comments_equal": true
     },
     {
       "repository": "crgasparoto-br/skill",
-      "number": 295,
+      "number": 110,
+      "issue_id": 5971739661,
       "comment_count": 0,
-      "updated_at": "2026-12-06T15:40:43Z",
-      "body_sha256": "22d4c6be7874b7f11db722c804d569f037b22f730d30bd3b9cdeb8a117763433",
-      "state_reason": null,
+      "updated_at": "2026-10-23T01:37:18Z",
+      "body_sha256": "efc2df2526f054dd0c2a2354caa339be3a0a32d8a8733ed86e99628450d3f60e",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 112,
+      "issue_id": 5978448909,
+      "comment_count": 5,
+      "updated_at": "2026-11-30T21:26:22Z",
+      "body_sha256": "4c82884cde976e8a33819b9411c4e744ac989aff82c73bf4d134b09fd4c07d75",
+      "comment_digests": [
+        {
+          "id": "6368310057",
+          "sha256": "3bb735f3ea610139b13dc01e03e38dd24e08e9ae66bae786bcac0cad143ca7fc"
+        },
+        {
+          "id": "6373106614",
+          "sha256": "45f84c1ba0fea8f053808394cc225b14a2eb4a6ddc1032d9a4bbf65867bfb30f"
+        },
+        {
+          "id": "6375025194",
+          "sha256": "beb281248056e6adbe87d80504534abc60378d0845961f7e57bc2e6e5cac7766"
+        },
+        {
+          "id": "6384338204",
+          "sha256": "1d8a6ae7dac87f8885d62ed3318e84e98631c9d17ee686d7ad874c0817fbc06a"
+        },
+        {
+          "id": "6398028840",
+          "sha256": "b96a7e474ab7e13c8d0d6e8049d4ed04952ab8f2df184151aa14a7b2f98d517e"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 114,
+      "issue_id": 5998026774,
+      "comment_count": 0,
+      "updated_at": "2026-10-23T12:47:42Z",
+      "body_sha256": "654fb9e1ff8230332d9021feaff80be239dc40289d0cc40f199b08cd5f1cb208",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 119,
+      "issue_id": 6000493941,
+      "comment_count": 23,
+      "updated_at": "2026-12-11T23:14:27Z",
+      "body_sha256": "ffc65b4ba81926687c7fb45942ccefed14451323fcbfa0e4fe7738eec4354ea6",
+      "comment_digests": [
+        {
+          "id": "6370752656",
+          "sha256": "8dc32c4ef3cef19da7d3613c00f52bffe85e333665c6a0a89c6ae769fd671d3c"
+        },
+        {
+          "id": "6372539107",
+          "sha256": "075c6482dd248bcb95888231e7a4aca7019745e5c0cb6e17029a9320b1109f5b"
+        },
+        {
+          "id": "6373130275",
+          "sha256": "d0e544a3ff6e6febdbedf37f31b86133fd7f92cc4f40281d8511d664591ad1ad"
+        },
+        {
+          "id": "6378679683",
+          "sha256": "6fb355fea29df578d63b9ab3d68a52f7a7a699a832a9dd4da5471269494b20be"
+        },
+        {
+          "id": "6384314520",
+          "sha256": "e7fba55a08ba465a71b1552016d3373f493f522ed05212a516e6e2fe1839a5db"
+        },
+        {
+          "id": "6391513966",
+          "sha256": "25e8cd1b8ee26da6d6d707794f26c2c7ba54f5d7ccc5cea4ac8811144c85699c"
+        },
+        {
+          "id": "6397825574",
+          "sha256": "b646bab512e11f522a2926073a34ba17fd10e3c8e7caa1d224c113d333db81a4"
+        },
+        {
+          "id": "6505112711",
+          "sha256": "bb2fe387f6507e72b8a26a9f2f86f921e18e4511fad1c162b9a48b6466252f2d"
+        },
+        {
+          "id": "7292564590",
+          "sha256": "23f5b1cc95132bede36a5ae3b36928395d00f1d4a6e181bb30325e98103502cd"
+        },
+        {
+          "id": "7293012574",
+          "sha256": "8f55bbc6a9428159d0444298e9e0efd380e72ae1767526d3b0817e51e9c75a3e"
+        },
+        {
+          "id": "7293023520",
+          "sha256": "d64a1925573fa8c063e5d3789f344ed6a16891e025c41195bc68558a5dc324b1"
+        },
+        {
+          "id": "7293058456",
+          "sha256": "5fedeacff94a6e95ff19b6c904742832e37c83022be93f9d79e27417459bfa35"
+        },
+        {
+          "id": "7293116855",
+          "sha256": "88a888120461b0b4204eba14427ba6c24e2af45094420e5a6465897a716c5980"
+        },
+        {
+          "id": "7308282660",
+          "sha256": "23b848f3830d07c0e1a8e3ed37ba9f126301dc09174e4b7febdbf6fd4ef30d92"
+        },
+        {
+          "id": "7358992157",
+          "sha256": "9c2b19066c7a993df4c4dcc2c9ed619883cc640c833a692def3afe5e57504518"
+        },
+        {
+          "id": "7360059685",
+          "sha256": "6e8b542a31942e14bb787a6206d910a01c91063be34f12c1301a4ccec6ee880d"
+        },
+        {
+          "id": "7360136188",
+          "sha256": "81693982283b3a8749f511e4c8be6aeafdd324f85f18643c2718aedcfd7969e7"
+        },
+        {
+          "id": "7361605922",
+          "sha256": "30c7845e6f371762ef2cad4de930992a578f289aed4090c557e1d46e70db6d31"
+        },
+        {
+          "id": "7538179706",
+          "sha256": "c30417fa7b22d7b3a776a9b7f38e362a090fa2bacc572b803dca677dab5b77ed"
+        },
+        {
+          "id": "7583925924",
+          "sha256": "5fe59ff2d85b9c9d4e4d5065b5a523fc0217d9b099c9ea495e2904be92778706"
+        },
+        {
+          "id": "7598099340",
+          "sha256": "6a71bd796770618343b2b7ac785f4b5eb5bcd041e622eaa61efa46dce3fad1b9"
+        },
+        {
+          "id": "7598756158",
+          "sha256": "2e415a48a11b2bd94d60553690ba0160a4d6629f7b62f8fa3fb3f19b2215f1f8"
+        },
+        {
+          "id": "7638340864",
+          "sha256": "db5d010119c1d93a25c0e74e6063be55862677f8faa8eb94a9b25f4e81a38409"
+        }
+      ],
       "body_equal": true,
       "metadata_equal": true,
       "comments_equal": true
@@ -53,21 +269,194 @@
     {
       "repository": "crgasparoto-br/skill",
       "number": 125,
+      "issue_id": 6038135445,
       "comment_count": 0,
       "updated_at": "2026-10-26T10:45:56Z",
       "body_sha256": "60e53e24bcb36b84512f982c4d2301b53e8884076058a0dafe64556bd7322a3c",
-      "state_reason": null,
+      "comment_digests": [],
       "body_equal": true,
       "metadata_equal": true,
       "comments_equal": true
     },
     {
       "repository": "crgasparoto-br/skill",
-      "number": 282,
+      "number": 127,
+      "issue_id": 6045656156,
+      "comment_count": 16,
+      "updated_at": "2026-12-03T01:50:57Z",
+      "body_sha256": "62ea4192b3dc89948457a461552e86a7676dca41c15c42c54316aad8420b0c07",
+      "comment_digests": [
+        {
+          "id": "6427516623",
+          "sha256": "9a592ae70940c314b434976e6f6db8dc6e592f4a7ffaa3fd5ca4b22cb0967f71"
+        },
+        {
+          "id": "6444005150",
+          "sha256": "be639a37c5dd964ad3a48510dc5313892eb93abe5db7f877e5fcec2f50040861"
+        },
+        {
+          "id": "6451460964",
+          "sha256": "88b9470844c04298aac29a697c3b994164d2bfdefc698049c54c7c9843216265"
+        },
+        {
+          "id": "6452438110",
+          "sha256": "9f5bcb7e6e748b1ef11f643ef86ebc7ac55a4d4a777c0bfb68e68b9e64c40c9a"
+        },
+        {
+          "id": "6472144664",
+          "sha256": "d9a04deb73586ddd945507aadd6781f7af0bf10200bf8350638ca354f95ef260"
+        },
+        {
+          "id": "6479262117",
+          "sha256": "03c351a088ab5e8449356ec6a3df63e0c6ba5fbe9cabfb37ff91750ac157f555"
+        },
+        {
+          "id": "6479536513",
+          "sha256": "d43600b3ff89bdd5aad0942c51a072d5cfbf98c1b16de2005f2993829bfcc91d"
+        },
+        {
+          "id": "6479796761",
+          "sha256": "7792ff3f810915d5182e2fc0e2eacfbdd159c7c1c963cfa4fad8034066527a6a"
+        },
+        {
+          "id": "6480003906",
+          "sha256": "b0eecd7b0a8fcb4ed7c401171d127eea6b484001bc12a6de04e154b9ee2e3f82"
+        },
+        {
+          "id": "6480995610",
+          "sha256": "9b3dae0d841645a4f7658e5b54c7ac3f8b179a202ee3a8621d4c0b19fa2283bc"
+        },
+        {
+          "id": "6481525235",
+          "sha256": "48a6aba987e27977125da484720a49631295d1b934f2f5218bcc598ac3d25077"
+        },
+        {
+          "id": "6481890638",
+          "sha256": "08ac64ffdbd88a725b01474dc442d9e018846b1566f7899b1b888cd9fe90540d"
+        },
+        {
+          "id": "6494719288",
+          "sha256": "3153742fe28e777311b296c120b84644bf85a0cb42c99dfdc13b631fe0f4d14c"
+        },
+        {
+          "id": "6595850013",
+          "sha256": "d7319ab431d138a021c6c51a92538d6538623dd0b6cac8ad8aa90631835519e3"
+        },
+        {
+          "id": "6596432250",
+          "sha256": "4c2afdea557b1db160b3535e7c495c662b97c8df6f1f99b0427063714fba7dbf"
+        },
+        {
+          "id": "7364803118",
+          "sha256": "e8676369c46367d51f02fd6d588a63b3877de59facad57d2dc13842c0704e187"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 154,
+      "issue_id": 6109333770,
       "comment_count": 1,
-      "updated_at": "2026-12-04T17:32:59Z",
-      "body_sha256": "4888ff6f598f91dc4e00a5f8bd1a87dc0395e84163b8e4c03e1bc2393f65f94e",
-      "state_reason": null,
+      "updated_at": "2026-10-30T17:01:09Z",
+      "body_sha256": "258c7541c04c24cbbef12e4028e7ea49c632beccfba5a634c6dd4e0de780c71b",
+      "comment_digests": [
+        {
+          "id": "6528522943",
+          "sha256": "22c5402992690bfdbee5faca17138ac546434661d9feeb417b61da3bdfbcfaad"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 159,
+      "issue_id": 6121027519,
+      "comment_count": 4,
+      "updated_at": "2026-12-02T22:21:18Z",
+      "body_sha256": "02fd63756d83a1131e979f537c1e1e97e632fbbb126d03e825c6f33f1d7e5a10",
+      "comment_digests": [
+        {
+          "id": "6528405829",
+          "sha256": "14eaba350b0c03b920dfba0be1a8c61ada83830cf71c20b18789743892b169eb"
+        },
+        {
+          "id": "6528521977",
+          "sha256": "32b985581b49943bd668d7609121a46f70bb27ce78ed82a59f30f920753d9cfe"
+        },
+        {
+          "id": "6528537476",
+          "sha256": "83da765db72919a0cbdbe3695ef32e99952d1462805d90e64d69dd1ed74e3eb2"
+        },
+        {
+          "id": "7360576791",
+          "sha256": "f664d48a77ba1e2568c1f63765f0e8bc84e709fcd591d654d598fc9b4fa9e56a"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 167,
+      "issue_id": 6153242492,
+      "comment_count": 0,
+      "updated_at": "2026-11-01T23:10:54Z",
+      "body_sha256": "c82a54e3c651de1cabf9889471db59bd71085a83db5b18411dc5d3454e7ff1c6",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 169,
+      "issue_id": 6155292376,
+      "comment_count": 0,
+      "updated_at": "2026-11-02T02:53:36Z",
+      "body_sha256": "96c702897161722554604a105565e1501b3b30e6f8bcef479ce1f0297113f06f",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 171,
+      "issue_id": 6182627140,
+      "comment_count": 0,
+      "updated_at": "2026-11-03T12:33:34Z",
+      "body_sha256": "3eaf919d8cb3fc8f90c443707380b0c08e41676edb9b3241ac84f9d37b88e91b",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 173,
+      "issue_id": 6187766010,
+      "comment_count": 0,
+      "updated_at": "2026-11-03T17:25:57Z",
+      "body_sha256": "5284634a9e0f8436eb3e62ec73c8dd0f6493d5899f62adf0f92b755742e24ca7",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 175,
+      "issue_id": 6188585251,
+      "comment_count": 0,
+      "updated_at": "2026-11-30T21:27:08Z",
+      "body_sha256": "21813d4173e2713dd0e94048266c0cee937ff96947a0153c0e99aca58116968c",
+      "comment_digests": [],
       "body_equal": true,
       "metadata_equal": true,
       "comments_equal": true
@@ -75,10 +464,600 @@
     {
       "repository": "crgasparoto-br/skill",
       "number": 179,
+      "issue_id": 6208061830,
       "comment_count": 1,
       "updated_at": "2026-11-04T19:50:40Z",
       "body_sha256": "dbb4997fe445e068a9d4e8a8b4958921f45e25d4956dca67d984c50e355f2239",
-      "state_reason": null,
+      "comment_digests": [
+        {
+          "id": "6640518177",
+          "sha256": "0d2ab05d059caed71e084ba10b487f387f9e2e1d0ac13f098d4e14d3a3d53fe0"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 183,
+      "issue_id": 6267487029,
+      "comment_count": 0,
+      "updated_at": "2026-11-08T04:13:32Z",
+      "body_sha256": "d3f29e9a4d9e4b980957c7043e62c810d04aa5646cca82b95d9562e7e8e566d0",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 186,
+      "issue_id": 6278922283,
+      "comment_count": 1,
+      "updated_at": "2026-11-09T20:20:32Z",
+      "body_sha256": "d8d639da4ca1e4f445c74650bcfbb1348904f315bb73fa5b374faf454f44c1e7",
+      "comment_digests": [
+        {
+          "id": "6750470018",
+          "sha256": "3c54cba3ff77d931238206b0818b809555ec283d972e8eceada2434ea2930c3d"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 188,
+      "issue_id": 6284810444,
+      "comment_count": 0,
+      "updated_at": "2026-11-09T11:01:57Z",
+      "body_sha256": "8f97982240b5d4c7f05faac0f0447276dd483fc15e631b2d9807c6a94a25d413",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 191,
+      "issue_id": 6291350649,
+      "comment_count": 0,
+      "updated_at": "2026-11-09T17:50:52Z",
+      "body_sha256": "988860aaeed303eb47bb74f3a0470ecef4dab800df27fe58f5e3fdab196c746b",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 194,
+      "issue_id": 6421790374,
+      "comment_count": 3,
+      "updated_at": "2026-11-29T08:57:52Z",
+      "body_sha256": "9fc25688db422364dd031b45420843cab081cca092f00732b7b28dd718f41d47",
+      "comment_digests": [
+        {
+          "id": "7239237525",
+          "sha256": "467ef95294dc83be889bfb1968a79eef80e95daa7a4adec1fd33f8711e9ddbed"
+        },
+        {
+          "id": "7239435417",
+          "sha256": "d33b1770079ab3130741c4169a0155ddf6a2097f93475090139482784a3f0311"
+        },
+        {
+          "id": "7253444522",
+          "sha256": "da977a9ed4390b62cd4180a8145bbd6b01944f9507d8d6338ed17d5e0209b1bf"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 198,
+      "issue_id": 6496450470,
+      "comment_count": 11,
+      "updated_at": "2026-11-30T21:25:50Z",
+      "body_sha256": "6af99afd0c7820f47fee5164f6e031ddfcd89b529cedf052f7b959764ab29065",
+      "comment_digests": [
+        {
+          "id": "7021481426",
+          "sha256": "8e3a1cc996eaa748e3815eeca8b7de6ee0b26ca2c2b7fbc119b79ed1492c1542"
+        },
+        {
+          "id": "7022052917",
+          "sha256": "ae68efd11265ab6dd6080a77d15356f53d0851e7fe9e6fb0ce0baaaf54c98983"
+        },
+        {
+          "id": "7137580159",
+          "sha256": "0bbcd0ff6de2c483cf01613e0552251ead57b45d2c2b532c72553dfaa1e33573"
+        },
+        {
+          "id": "7139015503",
+          "sha256": "23367238b57eccad382becb3f971c772fa0159197ca501169be24da641756339"
+        },
+        {
+          "id": "7139128478",
+          "sha256": "5a1f1632ef2361af540889bd3f98530051ace2329243c925d8f62143893a7787"
+        },
+        {
+          "id": "7139148584",
+          "sha256": "dae7cbd6a3ac4437cad6b32a71227e3dea37ac5ce7ab0fd5600daa59954f0832"
+        },
+        {
+          "id": "7139173931",
+          "sha256": "aed01a9b0a33549b4b553e875570790d8f4631c6195ab9cf5d735d93d626fbe9"
+        },
+        {
+          "id": "7178138776",
+          "sha256": "58dfb638e960bb3dc885833e1d362619310192da50ef650a820a6d25b821e239"
+        },
+        {
+          "id": "7180590588",
+          "sha256": "1592caf4ce17536a1abb04be04aad89b03fe3ef2b3a4963dca66832c46dde940"
+        },
+        {
+          "id": "7191779427",
+          "sha256": "37482705f471c22bda1e4f939b5b962b58240fc9127244c1b0c6d9720c48f001"
+        },
+        {
+          "id": "7192966982",
+          "sha256": "95d61b5cf7ddaa59af8d53eb6bf58a52ef58b222163af377726e58a837f5aee8"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 209,
+      "issue_id": 6572948483,
+      "comment_count": 1,
+      "updated_at": "2026-12-04T17:33:01Z",
+      "body_sha256": "cf9e7c620cb75a2935412f5c42065fa135b4bb4d674d1a8b60c430952ab9733f",
+      "comment_digests": [
+        {
+          "id": "7419104001",
+          "sha256": "cbf8b76c45708742b47edc42fb392033e192ee4b8c55b96697108b8a838c9573"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 212,
+      "issue_id": 6586453879,
+      "comment_count": 0,
+      "updated_at": "2026-11-30T21:28:47Z",
+      "body_sha256": "1fb47f00f0fb1478f0203101c1cb0962f7362ccd52523cf05ba8ad8c1ce20adb",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 213,
+      "issue_id": 6586464041,
+      "comment_count": 1,
+      "updated_at": "2026-11-27T02:37:41Z",
+      "body_sha256": "693cb059546e8d6b53a3eb1caa2c546142ba885b5ca606bb138a352c15b31a3e",
+      "comment_digests": [
+        {
+          "id": "7208293462",
+          "sha256": "5adf7489e71814afce6c9614f8b64e9057a11f432bc35aad6fa398656134c2ce"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 214,
+      "issue_id": 6586464678,
+      "comment_count": 0,
+      "updated_at": "2026-11-24T17:14:14Z",
+      "body_sha256": "dc83913d99e6649eef5b5e6f5cc65f6aaf74041b4cf93db26098b2b2b5d93008",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 215,
+      "issue_id": 6586465346,
+      "comment_count": 0,
+      "updated_at": "2026-11-30T13:41:04Z",
+      "body_sha256": "fb693ddcffe37c8830479ee83763696539a79a27a2dfcb2403c84b0b40e04d0b",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 216,
+      "issue_id": 6586466001,
+      "comment_count": 0,
+      "updated_at": "2026-11-30T13:41:07Z",
+      "body_sha256": "003540150049843fb588f6e01556bd469baca279ddae375fd6b547bec7b4bc27",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 225,
+      "issue_id": 6618153192,
+      "comment_count": 2,
+      "updated_at": "2026-12-01T10:18:03Z",
+      "body_sha256": "62f7692ead3661dce1c7baac678df88dd1ae6a6d50b71d9c70c9224dd7dab9cf",
+      "comment_digests": [
+        {
+          "id": "7293114596",
+          "sha256": "75d2be796e4366016dbaf007ee515747eef8a92acb1e6b71ad83424e36166007"
+        },
+        {
+          "id": "7307972469",
+          "sha256": "4488bd470e1dff928cf858eb7af1568dffbd9f710710ab39fda952f2dc8cd3f7"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 235,
+      "issue_id": 6650473366,
+      "comment_count": 2,
+      "updated_at": "2026-11-30T21:31:07Z",
+      "body_sha256": "1551cdf10d925112aa3cae93a6fafd5c7774d6286057b946c0ce1331b4b00b47",
+      "comment_digests": [
+        {
+          "id": "7292433749",
+          "sha256": "a77ee7c3bd0db69c63c0a3f43090cac2064f2515acd2438786180184c3c345db"
+        },
+        {
+          "id": "7292518202",
+          "sha256": "fd2662bea2b41970dca30601cbbf86c4713ba72386bf7b993298585e7f906158"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 237,
+      "issue_id": 6650589177,
+      "comment_count": 0,
+      "updated_at": "2026-11-30T21:25:57Z",
+      "body_sha256": "07c8cd1205942de88221777ba866f2ac36f3a0ea8ed7cfcf07fbf9d612718a5c",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 238,
+      "issue_id": 6651017005,
+      "comment_count": 2,
+      "updated_at": "2026-12-01T10:07:05Z",
+      "body_sha256": "b3f6d3a9e1b96dc261962ebd8d5b34ee716a0bccec576e874f1cd50cc82459c4",
+      "comment_digests": [
+        {
+          "id": "7293115726",
+          "sha256": "9535162101fce6700c57e1e4a9f83f84aa9dd4302111902bcf587d9926a1f598"
+        },
+        {
+          "id": "7307688199",
+          "sha256": "96aff5b8f55ea4b0927e4ded640db6af7327b101d8d5088b0be8ad3db62d0f7d"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 241,
+      "issue_id": 6673632067,
+      "comment_count": 1,
+      "updated_at": "2026-12-03T00:50:21Z",
+      "body_sha256": "f2bed992e93a63ff906db0adcbc48f402d9d09311bae1221d60aabe24f677a69",
+      "comment_digests": [
+        {
+          "id": "7363650346",
+          "sha256": "a24dd8317fe328a4ddf797d6c33fd958787a24d4e4f090b70347b34d12325d18"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 243,
+      "issue_id": 6683157061,
+      "comment_count": 3,
+      "updated_at": "2026-12-04T22:02:09Z",
+      "body_sha256": "a20f5b7f74586bf6bccd6c3ae996512b334bcff83e3671bac27a483c31fef405",
+      "comment_digests": [
+        {
+          "id": "7363451198",
+          "sha256": "1b5ddd18c61a6ee160808015050b68a6e29daccd99116b7ce30a7d613d94b061"
+        },
+        {
+          "id": "7410849092",
+          "sha256": "2f03aeb28a0b2d2cdd411dde54da4815eecb976461fc1f56105a650892e12daa"
+        },
+        {
+          "id": "7425444326",
+          "sha256": "1f4c6b6131ac273a68091e474d858e5209d4ff6f7fb15a7a12dcd07ca8fbdecc"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 244,
+      "issue_id": 6697135112,
+      "comment_count": 3,
+      "updated_at": "2026-12-10T19:28:41Z",
+      "body_sha256": "64770a5581aca953f7b7d174967b024f63ef1dce3e094cf7f4663f497c2d33ce",
+      "comment_digests": [
+        {
+          "id": "7358981300",
+          "sha256": "164166f981486cd501ad58a3ec082bb97cd708c029092394c4ca4b6df5703ac3"
+        },
+        {
+          "id": "7363541596",
+          "sha256": "aea930337c7959f705d01841086f2f9928a04d81763d7b48a841f6b2e68fa103"
+        },
+        {
+          "id": "7446739267",
+          "sha256": "8051c6f89c5e0838a8217ba33e6f7e826474e9785e6139b712e8b0730ea839b3"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 245,
+      "issue_id": 6697152203,
+      "comment_count": 4,
+      "updated_at": "2026-12-05T02:42:47Z",
+      "body_sha256": "966b9542d55a9b60f63034a861196aee08e615b5fc7c6ee3880f4ba243c48ed8",
+      "comment_digests": [
+        {
+          "id": "7292557144",
+          "sha256": "418482c8cb4bc72bea062bb5f6c15ce6fdd858bc9cb650681a05788e291c8023"
+        },
+        {
+          "id": "7292593607",
+          "sha256": "ea3e99cb3b368da213c0c25d5fbf1bc6312291d05d0aa0b346cc4a874a956af5"
+        },
+        {
+          "id": "7359996406",
+          "sha256": "7ba0005aaa7271270a8fe0935ed75e19f73d9403344ddbc48e5a2a63ab2479e3"
+        },
+        {
+          "id": "7430486388",
+          "sha256": "f9184f53f2388fac3030a37f76539fcf61cead124fd44209a1f74ae5993b7d0c"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 246,
+      "issue_id": 6697152942,
+      "comment_count": 0,
+      "updated_at": "2026-12-09T02:46:53Z",
+      "body_sha256": "dd02c7ae9daa596a0b61389b6e745127ec55e5917989345e33d24e2b81921424",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 247,
+      "issue_id": 6697153592,
+      "comment_count": 0,
+      "updated_at": "2026-11-30T21:26:28Z",
+      "body_sha256": "5da43c229df34a0245b99859211c13cf384959497ee79927fe0893c5402ba48a",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 248,
+      "issue_id": 6697154252,
+      "comment_count": 1,
+      "updated_at": "2026-12-05T22:28:13Z",
+      "body_sha256": "e5bab0ba1e51e365b26241100590ccb81a17b075b796bc09843f6cd929436129",
+      "comment_digests": [
+        {
+          "id": "7446738935",
+          "sha256": "34050ae0b3b077b57c86460644e276494bc7c14ea98bae6de22029121664fd38"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 281,
+      "issue_id": 6795216680,
+      "comment_count": 3,
+      "updated_at": "2026-12-04T17:02:26Z",
+      "body_sha256": "90e39069e013442dbb6cd4165d78f3a30ab8c4191f65ef40e41993507ff905a2",
+      "comment_digests": [
+        {
+          "id": "7416498266",
+          "sha256": "dd3181001b23db202bdfbef51f6d6466e469d352044f98c5225056fd0a0aec45"
+        },
+        {
+          "id": "7416518827",
+          "sha256": "335715e1e2d7070c6dd6eb3a52d8441fba94289c2bfa5acb8da5499e95795596"
+        },
+        {
+          "id": "7418336642",
+          "sha256": "140c33270875d20e3d85da89659d5418685c73314cbf007dfef0497813d20428"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 282,
+      "issue_id": 6796791853,
+      "comment_count": 1,
+      "updated_at": "2026-12-04T17:32:59Z",
+      "body_sha256": "4888ff6f598f91dc4e00a5f8bd1a87dc0395e84163b8e4c03e1bc2393f65f94e",
+      "comment_digests": [
+        {
+          "id": "7419103573",
+          "sha256": "cb7c25fa2a9d465691fd5be51b27b1f9527f3d1cada590eb59f613ec60f6006f"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 288,
+      "issue_id": 6815757082,
+      "comment_count": 0,
+      "updated_at": "2026-12-05T18:47:46Z",
+      "body_sha256": "59abd52f72077c0baf3f9918883d64a78c22be352ca8ee874ff99da9e2c3f65e",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 295,
+      "issue_id": 6828988728,
+      "comment_count": 0,
+      "updated_at": "2026-12-06T15:40:43Z",
+      "body_sha256": "22d4c6be7874b7f11db722c804d569f037b22f730d30bd3b9cdeb8a117763433",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 301,
+      "issue_id": 6854105841,
+      "comment_count": 0,
+      "updated_at": "2026-12-07T19:09:47Z",
+      "body_sha256": "62b4e74c3e5a78a6189919b75b60aa426c3f11c14dfc0c0a134f713cabaaf56b",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 304,
+      "issue_id": 6876706490,
+      "comment_count": 1,
+      "updated_at": "2026-12-10T10:13:23Z",
+      "body_sha256": "faebea66062d1941f6ba5b5f5fbea52ea08aff8b2ba7c659c14829ca83c8c44e",
+      "comment_digests": [
+        {
+          "id": "7582395983",
+          "sha256": "22689f3be35d17466354b0bf166b4d9fa9e1ebb8c6e8e3f24c1da5e823c46aab"
+        }
+      ],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 305,
+      "issue_id": 6876854054,
+      "comment_count": 0,
+      "updated_at": "2026-12-08T17:20:45Z",
+      "body_sha256": "e6c0a0c7347e3f4fad8cb44f7c08a6b4e881ccc0f9bafb356e36c1c8e1c0d87e",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 314,
+      "issue_id": 6884876147,
+      "comment_count": 0,
+      "updated_at": "2026-12-10T19:28:38Z",
+      "body_sha256": "0daf6e457e8fda0bd12ad9a201963b2341e762c6509b1251ee57622931f2af4c",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 318,
+      "issue_id": 6908286047,
+      "comment_count": 0,
+      "updated_at": "2026-12-10T01:10:30Z",
+      "body_sha256": "a8bdbd97d1089741719a942491d36351cbb1aa849fb75282e5c3c47b334eb4d1",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 321,
+      "issue_id": 6921902384,
+      "comment_count": 0,
+      "updated_at": "2026-12-10T13:56:42Z",
+      "body_sha256": "6e6c1c29b5ae7e2144cd3c5402527e6d4105877ef7034776aae78826d23de912",
+      "comment_digests": [],
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/solverskills",
+      "number": 2,
+      "issue_id": 6978911688,
+      "comment_count": 0,
+      "updated_at": "2026-12-13T13:10:08Z",
+      "body_sha256": "d9b9c16dda052513821c67cfd1cf1a09a9ae020fdcbc4d54910a88a5be56e12e",
+      "comment_digests": [],
       "body_equal": true,
       "metadata_equal": true,
       "comments_equal": true
@@ -86,10 +1065,11 @@
     {
       "repository": "crgasparoto-br/solverskills",
       "number": 3,
+      "issue_id": 6978918156,
       "comment_count": 0,
       "updated_at": "2026-12-13T10:36:37Z",
       "body_sha256": "6b43f16cc0246269d96ca34f5b3c44377affaf14ae23a2998d973ed19b63b0fa",
-      "state_reason": null,
+      "comment_digests": [],
       "body_equal": true,
       "metadata_equal": true,
       "comments_equal": true
