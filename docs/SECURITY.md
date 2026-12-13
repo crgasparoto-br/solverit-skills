@@ -75,6 +75,9 @@ a contagem de revisão humana obrigatória é zero porque a política aplicável
 sem atestação ativa do operador autorizado permanece bloqueada pelo required check. A adoção
 operacional só termina depois que uma PR piloto demonstrar, no GitHub real, a recusa sem
 atestação, a aceitação com atestação válida e o read-back final da proteção.
+Este piloto consome a decisão administrativa `specification_version: 3` da issue #1, que
+substitui prospectivamente a revisão humana externa pelo modo `operator-attested-session-review`
+somente para este repositório, sem reclassificar atestações legadas nem pareceres de terceiros.
 
 O candidato não pode aprovar a própria política. A PR piloto demonstra primeiro, em GitHub real, diagnóstico negativo
 e posterior observação positiva sobre o mesmo contrato, sem polling ou rerun para fabricar resultado. Depois da
