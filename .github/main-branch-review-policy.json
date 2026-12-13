@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "repository": "crgasparoto-br/solverit-skills",
+  "repository": "crgasparoto-br/solverskills",
   "base_ref": "main",
   "mode": "prospective-inactive",
   "technical_observation": {
@@ -22,19 +22,27 @@
   },
   "independent_review": {
     "required_for_integration": true,
-    "mode": "separate-human-independent-context",
+    "mode": "operator-attested-session-review",
+    "assurance": "operator-attested-session-review",
+    "acknowledgement": "separate-context-declared-not-cryptographically-proven",
+    "operators": [
+      {
+        "id": 255721831,
+        "login": "crgasparoto-br"
+      }
+    ],
     "same_candidate_cannot_approve": true,
     "exact_repository_pull_request_base_head_preview_policy": true,
     "revocation_reread_required": true,
     "findings_and_disposition_required": true,
-    "enforcement": "blocked-no-compatible-independent-enforcement"
+    "enforcement": "blocked-until-administrative-bootstrap-and-pilot"
   },
   "integration_decision": {
     "mode": "repository-administrator",
     "automatic": false,
     "status": "blocked",
     "reasons": [
-      "independent-enforcement-not-demonstrated",
+      "operator-attested-enforcement-not-installed",
       "branch-protection-not-validated",
       "pilot-positive-and-negative-evidence-not-complete"
     ]

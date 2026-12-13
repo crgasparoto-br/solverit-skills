@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "entregar-issue/scripts/resolve_trusted_audit_transport.py"
 MAIN = "docs/audit/github-native-main-contract.json"
 DEVELOP = "docs/audit/github-native-contract.json"
-REPOSITORY = "crgasparoto-br/skill"
+REPOSITORY = "crgasparoto-br/solverskills"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 facts = importlib.import_module("session_review_github")
@@ -53,7 +53,9 @@ def run_transport(repo, branch, base, head):
 def test_cli_requires_immutable_branch_specific_contract(tmp_path):
     repo = tmp_path
     git(repo, "init", "-q")
-    put(repo, DEVELOP, (ROOT / DEVELOP).read_bytes())
+    develop_policy = json.loads((ROOT / DEVELOP).read_bytes())
+    develop_policy["repository"] = REPOSITORY
+    put(repo, DEVELOP, json.dumps(develop_policy).encode())
     old_main = commit(repo, "base without distinct main policy")
     put(repo, MAIN, (ROOT / MAIN).read_bytes())
     new_main = commit(repo, "installed authorized main policy")

@@ -49,8 +49,9 @@ substituir uns aos outros:
 1. **observação técnica**: `scripts/observe_main_pr.py` faz somente leituras e autentica os dois checks oficiais,
    `Structure and tests` e `Offline authorization tests`, contra repositório, PR, base, HEAD, preview, árvore, workflow,
    App, run, tentativa e job exatos;
-2. **parecer independente**: revisão por identidade humana externa à implementação, vinculada à política, repositório,
-   PR, base, HEAD e preview exatos, com achados, disposição e revogação lidos novamente;
+2. **parecer atestado pelo operador**: revisão do único operador autorizado, vinculada à política, repositório,
+   PR, base, HEAD e preview exatos, com contexto separado declarado, achados, disposição e revogação lidos novamente;
+   este parecer não afirma identidade humana independente;
 3. **instalação**: alteração administrativa autorizada da política/proteção, separada da implementação candidata;
 4. **decisão de integração**: read-back da configuração efetiva e ausência de lacuna material antes de qualquer merge.
 
@@ -69,8 +70,9 @@ em sucesso.
 O candidato não pode aprovar a própria política. A PR piloto demonstra primeiro, em GitHub real, diagnóstico negativo
 e posterior observação positiva sobre o mesmo contrato, sem polling ou rerun para fabricar resultado. Depois da
 instalação prospectiva, a proteção efetiva precisa impedir cada caso técnico negativo em read-back. Enquanto o
-mecanismo de parecer independente não puder ser imposto por branch/ruleset ou equivalente demonstrado, a operação
-solo permanece bloqueada e a limitação deve constar na disposição final.
+check `Verify session review (exact SHA)` e sua política `operator-attested-session-review` não puderem ser impostos
+por branch/ruleset ou equivalente demonstrado, a operação solo permanece bloqueada e a limitação deve constar na
+disposição final.
 
 ## Registro de auditores confiáveis
 

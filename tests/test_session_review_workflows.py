@@ -30,16 +30,17 @@ def test_candidate_selected_refs_cannot_start_review_workflows(name):
     assert not {"workflow_dispatch", "workflow_call", "pull_request"}.intersection(triggers)
     for event in ("push", "pull_request_target"):
         if event in triggers:
-            assert set(triggers[event]["branches"]) == {"develop", "main"}
+            expected = {"main"} if name == "session-review.yml" else {"develop", "main"}
+            assert set(triggers[event]["branches"]) == expected
     job = next(iter(config["jobs"].values()))
-    assert "(github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main') &&" in job["if"]
+    if name == "session-review.yml":
+        assert "github.repository == 'crgasparoto-br/solverskills'" in job["if"]
+        assert "github.ref == 'refs/heads/main'" in job["if"]
+    else:
+        assert "(github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main') &&" in job["if"]
     assert "github.event.workflow_run.head_repository.full_name == github.repository" in job["if"]
     checkouts = [step for step in job["steps"] if step.get("uses", "").startswith("actions/checkout@")]
-    assert len(checkouts) == 2
-    bridge = checkouts[1]
-    assert bridge["with"] == {"ref": "2b93611605dd1b9e905f9eda949333ed22e79cf9",
-                              "path": ".trusted-develop-parity", "persist-credentials": "false"}
-    assert "'refs/heads/main'" in bridge["if"] and "'crgasparoto-br/skill'" in bridge["if"]
+    assert len(checkouts) == (1 if name == "session-review.yml" else 2)
     assert checkouts[0]["with"] == {"ref": "${{ github.workflow_sha }}", "persist-credentials": "false"}
     assert job["steps"].index(checkouts[0]) < next(i for i, step in enumerate(job["steps"]) if "run" in step)
     assert config["permissions"]["checks"] == ("write" if name == "session-review.yml" else "read")
@@ -359,7 +360,8 @@ def test_session_routing_never_silently_downgrades_policy_missing_from_base(tmp_
 ])
 def test_legacy_write_authority_cannot_activate_in_a_successor_repository(name, job_name):
     condition = workflow(name)["jobs"][job_name]["if"].removeprefix("${{").strip()
-    assert condition.startswith("github.repository == 'crgasparoto-br/skill' && github.ref_protected &&")
+    expected = "crgasparoto-br/solverskills" if name == "session-review.yml" else "crgasparoto-br/skill"
+    assert condition.startswith(f"github.repository == '{expected}' && github.ref_protected &&")
 
 
 def test_privileged_publisher_selects_trusted_default_not_pr_checkout():

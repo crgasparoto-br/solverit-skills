@@ -15,7 +15,7 @@ permissions:
 jobs:
   collect:
     name: Collect main technical tests
-    if: github.repository == 'crgasparoto-br/skill' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.repository == 'crgasparoto-br/solverskills' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -96,7 +96,7 @@ jobs:
   verify:
     name: Require main native audit evidence (exact SHA)
     needs: collect
-    if: github.repository == 'crgasparoto-br/skill' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.repository == 'crgasparoto-br/solverskills' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
