@@ -1,8 +1,10 @@
 """Regression controls for the issue #3 governance dossier."""
 from __future__ import annotations
 
+import base64
 import copy
 import hashlib
+import importlib
 import importlib.util
 import json
 from pathlib import Path
@@ -27,7 +29,7 @@ def load(relative: str) -> dict:
 
 
 def test_frozen_dossier_validates_49_unique_origins_and_checkpoints():
-    snapshots = load("docs/governance/source-snapshots.json")
+    snapshots = baseline.load_snapshots(ROOT)
     matrix = load("docs/governance/obligation-matrix.json")
     checkpoints = load("docs/governance/baseline-checkpoints.json")
 
@@ -41,7 +43,7 @@ def test_frozen_dossier_validates_49_unique_origins_and_checkpoints():
 
 
 def test_source_hash_tampering_is_rejected():
-    snapshots = load("docs/governance/source-snapshots.json")
+    snapshots = baseline.load_snapshots(ROOT)
     original = baseline.decoded(snapshots["origins"][0]["body"]["text_base64"])
     snapshots["origins"][0]["body"]["text_base64"] = baseline.encoded(original + "\n# changed")
 
@@ -50,7 +52,7 @@ def test_source_hash_tampering_is_rejected():
 
 
 def test_duplicate_origin_cannot_hide_as_a_different_owner():
-    snapshots = load("docs/governance/source-snapshots.json")
+    snapshots = baseline.load_snapshots(ROOT)
     matrix = load("docs/governance/obligation-matrix.json")
     matrix["rows"][1]["source_number"] = matrix["rows"][0]["source_number"]
 
@@ -80,7 +82,7 @@ def test_checkpoint_without_denominator_cannot_be_counted():
 
 
 def test_historical_approval_is_never_transferred():
-    snapshots = load("docs/governance/source-snapshots.json")
+    snapshots = baseline.load_snapshots(ROOT)
     matrix = load("docs/governance/obligation-matrix.json")
     matrix["rows"][0]["approval"] = "accepted-in-successor"
 
@@ -97,3 +99,52 @@ def test_obligation_hash_is_bound_to_normalized_source_text():
         "rejeitar denominador inválido",
     ]
     assert all(row["sha256"] == digest(row["text"]) for row in rows)
+
+
+def test_snapshot_shards_round_trip_and_fit_github_contents_api(tmp_path):
+    snapshots = baseline.load_snapshots(ROOT)
+    baseline.write_snapshots(tmp_path, snapshots)
+
+    assert baseline.load_snapshots(tmp_path) == snapshots
+    for path in (tmp_path / baseline.DOSSIER).glob("*.json"):
+        assert path.stat().st_size < 1024 * 1024
+
+
+def test_snapshot_shards_reject_missing_or_modified_files(tmp_path):
+    snapshots = baseline.load_snapshots(ROOT)
+    baseline.write_snapshots(tmp_path, snapshots)
+    shard = tmp_path / baseline.DOSSIER / "source-origins-01.json"
+    original = shard.read_bytes()
+    shard.write_bytes(original + b" ")
+    with pytest.raises(ValueError, match="hash ou tamanho divergente"):
+        baseline.load_snapshots(tmp_path)
+    shard.unlink()
+    with pytest.raises(FileNotFoundError):
+        baseline.load_snapshots(tmp_path)
+
+
+def test_trusted_review_freezes_all_snapshot_files(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    reviewer = importlib.import_module("verify_session_review")
+    paths = [baseline.SNAPSHOTS, *(
+        path.relative_to(ROOT) for path in sorted((ROOT / baseline.DOSSIER).glob("source-origins-*.json"))
+    )]
+
+    def contents_api(endpoint):
+        prefix = "/repos/owner/repo/contents/"
+        assert endpoint.startswith(prefix)
+        path = endpoint[len(prefix):].split("?", 1)[0]
+        data = (ROOT / path).read_bytes()
+        return {
+            "type": "file",
+            "encoding": "base64" if len(data) < 1024 * 1024 else "none",
+            "content": base64.b64encode(data).decode("ascii") if len(data) < 1024 * 1024 else "",
+            "sha": "a" * 40,
+        }
+
+    monkeypatch.setattr(reviewer, "api", contents_api)
+    files = [{"status": "added", "filename": str(path)} for path in paths]
+    frozen, _ = reviewer.freeze_files("owner/repo", files, "b" * 40, "a" * 40)
+    assert len(frozen) == len(paths)
+    for path in paths:
+        assert frozen[f"head/{path}"] == (ROOT / path).read_text(encoding="utf-8")

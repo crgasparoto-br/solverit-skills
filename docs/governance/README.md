@@ -6,10 +6,12 @@ O dossiê reconcilia 49 issues de origem sem transferir aprovação histórica, 
 
 ## Arquivos
 
-- [`source-snapshots.json`](source-snapshots.json): corpo, comentários, versão, timestamps,
-  hashes SHA-256, obrigações e referências das 49 origens, das épicas #244/#212 e das issues
-  destino #2/#3. O texto de entrada não confiável é Base64; a decodificação é estrita e o
-  hash/byte count fecha o snapshot sem permitir que conteúdo externo vire norma de portabilidade.
+- [`source-snapshots.json`](source-snapshots.json) é o índice dos sete fragmentos
+  `source-origins-01.json` a `source-origins-07.json` e contém as épicas #244/#212 e as issues
+  destino #2/#3. Os fragmentos preservam corpos, comentários, obrigações e hashes das 49 origens.
+  Seus hashes e contagens são conferidos antes de reconstruir o snapshot. Cada arquivo fica
+  abaixo de 1 MiB para a API de conteúdo usada na revisão. O texto não confiável é Base64;
+  a decodificação e os hashes do conteúdo original são verificados.
 - [`obligation-matrix.json`](obligation-matrix.json): owner primário, estado administrativo,
   identidade, caminhos/blobs, testes, disposição e ausência de transferência de aceite.
 - [`baseline-checkpoints.json`](baseline-checkpoints.json): SHAs, árvores, runs, tentativas,

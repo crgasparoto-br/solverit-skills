@@ -25,6 +25,8 @@ GITHUB_HOST = base64.b64decode("Z2l0aHViLmNvbQ==").decode("ascii")
 EPICS = (212, 244)
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 MAX_INPUT = 64 * 1024 * 1024
+MAX_CONTENT_FILE = 1024 * 1024
+ORIGINS_PER_SHARD = 7
 
 OWNER_MAP: dict[int, tuple[int, ...]] = {
     1: (119, 114, 127, 318),
@@ -223,6 +225,53 @@ def read_json(path: Path) -> dict[str, Any]:
 def write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def write_snapshots(root: Path, snapshots: dict[str, Any]) -> None:
+    origins = snapshots["origins"]
+    if len(origins) != len(ORIGINS):
+        raise ValueError("source-snapshots: inventário de origens incompleto")
+    shards = []
+    for start in range(0, len(origins), ORIGINS_PER_SHARD):
+        name = f"source-origins-{start // ORIGINS_PER_SHARD + 1:02d}.json"
+        data = (json.dumps({"origins": origins[start:start + ORIGINS_PER_SHARD]},
+                           ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        if len(data) >= MAX_CONTENT_FILE:
+            raise ValueError(f"source-snapshots: {name} excede o limite de conteúdo do GitHub")
+        shards.append({"path": name, "sha256": hashlib.sha256(data).hexdigest(),
+                       "count": len(origins[start:start + ORIGINS_PER_SHARD])})
+        path = root / DOSSIER / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    manifest = {key: value for key, value in snapshots.items() if key != "origins"}
+    manifest["origin_shards"] = shards
+    data = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    if len(data) >= MAX_CONTENT_FILE:
+        raise ValueError("source-snapshots: manifesto excede o limite de conteúdo do GitHub")
+    (root / SNAPSHOTS).write_bytes(data)
+
+
+def load_snapshots(root: Path) -> dict[str, Any]:
+    manifest = read_json(root / SNAPSHOTS)
+    shards = manifest.pop("origin_shards", None)
+    count = (len(ORIGINS) + ORIGINS_PER_SHARD - 1) // ORIGINS_PER_SHARD
+    if not isinstance(shards, list) or len(shards) != count:
+        raise ValueError("source-snapshots: inventário de fragmentos incompleto")
+    origins = []
+    for index, shard in enumerate(shards, 1):
+        name = f"source-origins-{index:02d}.json"
+        if not isinstance(shard, dict) or shard.get("path") != name:
+            raise ValueError("source-snapshots: fragmento duplicado ou caminho inválido")
+        path = root / DOSSIER / name
+        data = path.read_bytes()
+        if len(data) >= MAX_CONTENT_FILE or hashlib.sha256(data).hexdigest() != shard.get("sha256"):
+            raise ValueError(f"source-snapshots: hash ou tamanho divergente em {name}")
+        rows = read_json(path).get("origins")
+        if not isinstance(rows, list) or len(rows) != shard.get("count") or len(rows) != ORIGINS_PER_SHARD:
+            raise ValueError(f"source-snapshots: contagem divergente em {name}")
+        origins.extend(rows)
+    manifest["origins"] = origins
+    return manifest
 
 
 def sha256_text(value: str) -> str:
@@ -670,7 +719,7 @@ def capture(root: Path) -> None:
         "historical_comparison": "not-automatic",
         "checkpoints": checkpoint_records(root),
     }
-    write_json(root / SNAPSHOTS, snapshot_payload)
+    write_snapshots(root, snapshot_payload)
     write_json(root / MATRIX, matrix_payload)
     write_json(root / CHECKPOINTS, checkpoint_payload)
 
@@ -779,7 +828,7 @@ def validate_checkpoints(root: Path, checkpoints: dict[str, Any]) -> None:
 
 
 def validate(root: Path) -> None:
-    snapshots = read_json(root / SNAPSHOTS)
+    snapshots = load_snapshots(root)
     matrix = read_json(root / MATRIX)
     checkpoints = read_json(root / CHECKPOINTS)
     validate_hashes(snapshots)
