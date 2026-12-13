@@ -266,7 +266,20 @@
           "effective_budget_bytes": 40009,
           "kind": "static-bytes-not-tokens"
         }
-      ]
+      ],
+      "metrics_readback": {
+        "status": "github-job-log-summary-read",
+        "run_id": 49094698008,
+        "attempt": 1,
+        "job_id": 151018907828,
+        "subject_sha": "5fda9e8a2dca0024976959dcd1089128460d46d1",
+        "log_url": "https://github.com/crgasparoto-br/solverskills/actions/runs/49094698008/job/151018907828",
+        "log_timestamp": "2026-12-13T09:52:09.1634983Z",
+        "summary_line": "4374 passed, 1 warning, 76 subtests passed in 143.47s (0:02:23)",
+        "raw_log_digest": "UNKNOWN",
+        "junit_bytes": "UNKNOWN",
+        "scope": "Original pytest summary; no per-case reconciliation."
+      }
     },
     {
       "id": "B1",
@@ -529,7 +542,20 @@
           "effective_budget_bytes": 40009,
           "kind": "static-bytes-not-tokens"
         }
-      ]
+      ],
+      "metrics_readback": {
+        "status": "github-job-log-summary-read",
+        "run_id": 49098532409,
+        "attempt": 1,
+        "job_id": 151031080852,
+        "subject_sha": "bb518ef9cd95ab10cd45138b38234c2a9742e7d8",
+        "log_url": "https://github.com/crgasparoto-br/solverskills/actions/runs/49098532409/job/151031080852",
+        "log_timestamp": "2026-12-13T10:34:44.9025001Z",
+        "summary_line": "4395 passed, 1 warning, 76 subtests passed in 190.40s (0:03:10)",
+        "raw_log_digest": "UNKNOWN",
+        "junit_bytes": "UNKNOWN",
+        "scope": "Original pytest summary; no per-case reconciliation."
+      }
     },
     {
       "id": "G0",
@@ -792,7 +818,20 @@
           "effective_budget_bytes": 40009,
           "kind": "static-bytes-not-tokens"
         }
-      ]
+      ],
+      "metrics_readback": {
+        "status": "github-job-log-summary-read",
+        "run_id": 49116701652,
+        "attempt": 1,
+        "job_id": 151088499150,
+        "subject_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "log_url": "https://github.com/crgasparoto-br/solverskills/actions/runs/49116701652/job/151088499150",
+        "log_timestamp": "2026-12-13T13:44:06.6183531Z",
+        "summary_line": "4400 passed, 1 warning, 76 subtests passed in 144.54s (0:02:24)",
+        "raw_log_digest": "UNKNOWN",
+        "junit_bytes": "UNKNOWN",
+        "scope": "Original pytest summary; no per-case reconciliation."
+      }
     }
   ]
 }

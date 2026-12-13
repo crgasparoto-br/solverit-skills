@@ -22,6 +22,8 @@ SNAPSHOTS = DOSSIER / "source-snapshots.json"
 MATRIX = DOSSIER / "obligation-matrix.json"
 CHECKPOINTS = DOSSIER / "baseline-checkpoints.json"
 COVERAGE = DOSSIER / "source-coverage.json"
+MANUAL_OBLIGATIONS = DOSSIER / "manual-obligations.json"
+SOURCE_READBACK = DOSSIER / "source-readback.json"
 SOURCE_REPOSITORY = "crgasparoto-br/skill"
 DESTINATION_REPOSITORY = "crgasparoto-br/solverskills"
 GITHUB_HOST = base64.b64decode("Z2l0aHViLmNvbQ==").decode("ascii")
@@ -1110,6 +1112,122 @@ def validate_checkpoints(root: Path, checkpoints: dict[str, Any]) -> None:
         validate_checkpoint_inventory(row, seen_jobs, seen_artifacts)
         validate_checkpoint_attribution(row, expected_run)
         validate_checkpoint_metrics(root, row, definition[2])
+        validate_metrics_readback(row)
+
+
+MANUAL_LINES = {
+    88: (40, 49, 52, 53, 54, 55, 58, 59, 60, 61, 62, 75),
+    125: (5, 6, 7, 8, 9),
+    179: (18, 19, 20, 21, 22, 24),
+    245: (5, 7, 9, 11, 13, 15, 78, 81, 83, 86),
+    282: (11, 15, 19, 23, 27, 28),
+    295: (8, 11, 14, 17, 20, 21, 24, 27, 30, 33, 36),
+    305: (9,),
+}
+
+
+def validate_manual_anchor(row: dict[str, Any], source: dict[str, Any], owner: int,
+                           unknown_lines: set[int]) -> None:
+    number, line = row["source_number"], row["start_line"]
+    if row["id"] != f"MAN-{number}-{line}" or type(line) is not int or row["end_line"] != line:
+        raise ValueError("manual-obligations: identidade da âncora inválida")
+    if row["source_location"] != "body" or row["source_sha256"] != source["body"]["sha256"]:
+        raise ValueError("manual-obligations: origem divergente")
+    lines = decoded(source["body"]["text_base64"]).splitlines()
+    if line not in unknown_lines or row["text"] != lines[line - 1]:
+        raise ValueError("manual-obligations: linha omitida, divergente ou já extraída")
+    if row["destination_owner"] != f"{DESTINATION_REPOSITORY}#{owner}":
+        raise ValueError("manual-obligations: owner divergente")
+    if row["disposition"] != "UNKNOWN" or row["approval"] != "not-transferred" or not row["scope"]:
+        raise ValueError("manual-obligations: disposição não demonstrada")
+
+
+def validate_manual_evidence(root: Path, base: str, entries: list[dict[str, Any]],
+                             cache: dict[str, tuple[str, set[str]]]) -> None:
+    for entry in entries:
+        path = entry["path"]
+        if entry["kind"] not in {"code", "test"} or not path.endswith(".py"):
+            raise ValueError("manual-obligations: tipo de referência inválido")
+        if path not in cache:
+            blob = git(root, "rev-parse", f"{base}:{path}")
+            module = ast.parse(git(root, "show", f"{base}:{path}"))
+            symbols = {node.name for node in ast.walk(module)
+                       if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
+            cache[path] = (blob, symbols)
+        blob, symbols = cache[path]
+        if entry["blob_sha"] != blob or entry["symbol"] not in symbols:
+            raise ValueError("manual-obligations: blob ou símbolo divergente")
+
+
+def manual_unknown_lines(coverage: dict[str, Any]) -> dict[int, set[int]]:
+    return {
+        row["number"]: {line for start, end, label in row["documents"][0]["spans"]
+                        if label == "UNKNOWN" for line in range(start, end + 1)}
+        for row in coverage["rows"] if row["repository"] == SOURCE_REPOSITORY
+    }
+
+
+def validate_manual_obligations(root: Path, snapshots: dict[str, Any], coverage: dict[str, Any],
+                                manual: dict[str, Any]) -> None:
+    base = CHECKPOINTS_DEFINITION[-1][2]
+    if manual.get("schema_version") != 1 or manual.get("base_sha") != base:
+        raise ValueError("manual-obligations: base ou versão divergente")
+    if manual.get("status") != "partial-semantic-reconciliation":
+        raise ValueError("manual-obligations: não é aceite integral")
+    rows = manual["rows"]
+    keys = [(row["source_number"], row["start_line"]) for row in rows]
+    expected = {(number, line) for number, lines in MANUAL_LINES.items() for line in lines}
+    if len(keys) != len(set(keys)) or set(keys) != expected:
+        raise ValueError("manual-obligations: âncora omitida ou duplicada")
+    sources = {row["number"]: row for row in snapshots["origins"]}
+    owners = {number: owner for owner, numbers in OWNER_MAP.items() for number in numbers}
+    unknowns = manual_unknown_lines(coverage)
+    cache: dict[str, tuple[str, set[str]]] = {}
+    for row in rows:
+        number = row["source_number"]
+        validate_manual_anchor(row, sources[number], owners[number], unknowns[number])
+        validate_manual_evidence(root, base, row["evidence"], cache)
+
+
+def validate_source_readback(snapshots: dict[str, Any], receipt: dict[str, Any]) -> None:
+    """Validate linkage of the recorded partial observation, not live GitHub."""
+    if receipt.get("schema_version") != 1 or receipt.get("scope") != "partial-readback":
+        raise ValueError("source-readback: escopo de observação inválido")
+    sources = {(row["repository"], row["number"]): row
+               for row in snapshots["origins"] + snapshots["epics"] + snapshots["destination_issues"]}
+    keys = set()
+    for row in receipt["rows"]:
+        key = (row["repository"], row["number"])
+        if key in keys or key not in sources:
+            raise ValueError("source-readback: origem duplicada ou desconhecida")
+        keys.add(key)
+        source = sources[key]
+        if (row["body_sha256"] != source["body"]["sha256"]
+                or row["updated_at"] != source["updated_at"]
+                or row["comment_count"] != len(source["comments"])):
+            raise ValueError("source-readback: vínculo com snapshot divergente")
+        if any(row.get(field) is not True for field in ("body_equal", "metadata_equal", "comments_equal")):
+            raise ValueError("source-readback: divergência exige disposição explícita")
+    if receipt["remaining_sources"] != len(sources) - len(keys):
+        raise ValueError("source-readback: denominador de cobertura divergente")
+
+
+def validate_metrics_readback(row: dict[str, Any]) -> None:
+    record = row.get("metrics_readback", {})
+    if record.get("status") != "github-job-log-summary-read":
+        raise ValueError("baseline-checkpoints: leitura do resumo oficial ausente")
+    if (record["run_id"] != row["workflow"]["run_id"] or record["attempt"] != row["workflow"]["attempt"]
+            or record["subject_sha"] != row["identity"]["subject_sha"]
+            or record["job_id"] not in {job["id"] for job in row["jobs"]}):
+        raise ValueError("baseline-checkpoints: resumo oficial de outro material")
+    match = re.fullmatch(r"(\d+) passed, \d+ warnings?, (\d+) subtests? passed in ([0-9.]+)s \([^)]*\)",
+                         record["summary_line"])
+    metrics = row["metrics"]
+    if not match or (int(match[1]), int(match[2]), float(match[3])) != (
+            metrics.get("passed"), metrics.get("subtests"), metrics.get("pytest_seconds")):
+        raise ValueError("baseline-checkpoints: resumo oficial diverge das métricas")
+    if record["raw_log_digest"] != "UNKNOWN" or record["junit_bytes"] != "UNKNOWN":
+        raise ValueError("baseline-checkpoints: crédito indevido de bytes")
 
 
 def validate(root: Path) -> None:
@@ -1117,7 +1235,10 @@ def validate(root: Path) -> None:
     matrix = read_json(root / MATRIX)
     checkpoints = read_json(root / CHECKPOINTS)
     validate_hashes(snapshots)
-    validate_coverage(snapshots, read_json(root / COVERAGE))
+    coverage = read_json(root / COVERAGE)
+    validate_coverage(snapshots, coverage)
+    validate_manual_obligations(root, snapshots, coverage, read_json(root / MANUAL_OBLIGATIONS))
+    validate_source_readback(snapshots, read_json(root / SOURCE_READBACK))
     validate_matrix(root, snapshots, matrix)
     validate_checkpoints(root, checkpoints)
     print(

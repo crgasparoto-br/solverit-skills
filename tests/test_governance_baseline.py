@@ -225,3 +225,38 @@ def test_static_context_bytes_cannot_be_fabricated():
     checkpoints["checkpoints"][0]["static_context_bytes"][0]["bytes"] += 1
     with pytest.raises(ValueError, match="orçamento estático"):
         baseline.validate_checkpoints(ROOT, checkpoints)
+
+
+def test_manual_reconciliation_binds_omitted_source_lines():
+    snapshots = baseline.load_snapshots(ROOT)
+    coverage = load("docs/governance/source-coverage.json")
+    manual = load("docs/governance/manual-obligations.json")
+    baseline.validate_manual_obligations(ROOT, snapshots, coverage, manual)
+    manual["rows"].pop()
+    with pytest.raises(ValueError, match="âncora omitida"):
+        baseline.validate_manual_obligations(ROOT, snapshots, coverage, manual)
+
+
+def test_manual_obligation_refuses_changed_source_text():
+    snapshots = baseline.load_snapshots(ROOT)
+    coverage = load("docs/governance/source-coverage.json")
+    manual = load("docs/governance/manual-obligations.json")
+    manual["rows"][0]["text"] += " altered"
+    with pytest.raises(ValueError, match="linha omitida"):
+        baseline.validate_manual_obligations(ROOT, snapshots, coverage, manual)
+
+
+def test_partial_readback_cannot_claim_full_source_coverage():
+    snapshots = baseline.load_snapshots(ROOT)
+    receipt = load("docs/governance/source-readback.json")
+    baseline.validate_source_readback(snapshots, receipt)
+    receipt["remaining_sources"] = 0
+    with pytest.raises(ValueError, match="denominador"):
+        baseline.validate_source_readback(snapshots, receipt)
+
+
+def test_original_pytest_summary_cannot_be_reassigned():
+    checkpoints = load("docs/governance/baseline-checkpoints.json")
+    checkpoints["checkpoints"][0]["metrics_readback"]["run_id"] = checkpoints["checkpoints"][1]["workflow"]["run_id"]
+    with pytest.raises(ValueError, match="outro material"):
+        baseline.validate_checkpoints(ROOT, checkpoints)

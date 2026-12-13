@@ -81,3 +81,23 @@ explícita, não recaptura silenciosa. Permanecem pendentes a reconciliação se
 dos trechos, prova discriminante residual, JUnit/logs originais e verificação das
 três falhas locais relatadas na PR inicial. Nenhum teste local ou CI verde substitui
 o parecer técnico do novo SHA e a atestação do operador.
+
+
+### Reconciliação manual e read-back parcial
+
+`manual-obligations.json` vincula 51 trechos antes não extraídos a texto,
+linha, hash da origem e owner. Abrange as cinco origens com extração vazia
+(#305, #295, #125, #282 e #179) e complementos de #245 e #88.
+Sete registros têm referências estreitas a código/teste da base. Todas as
+disposições permanecem UNKNOWN: referência inspecionada não equivale a
+teste executado nem a aceite. Os 51 registros não encerram os demais trechos.
+
+`source-readback.json` registra comparação direta de oito fontes com a API
+REST oficial; as outras 45 permanecem sem releitura registrada nesta rodada.
+O validador confere o vínculo do registro com o snapshot, não simula uma
+consulta remota. O comando `--verify-origins` continua necessário para a
+revalidação integral antes da entrega.
+
+Os resumos de pytest de B0, B1 e G0 foram relidos nos jobs oficiais.
+O dossiê guarda a linha do log, job, run, tentativa e identidade do material.
+Não foram recalculados hashes dos logs nem inspecionados os XMLs JUnit.

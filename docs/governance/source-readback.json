@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-13",
+  "candidate_at_readback": "ec665a03ab8eb67f630f0a592e2991c9fd4d00f4",
+  "method": "GET GitHub REST issue and comments; equality of body, title, state, created/updated/closed timestamps; comments count, IDs, bodies, timestamps, author and association. This is a recorded observation, not an independent cryptographic attestation.",
+  "scope": "partial-readback",
+  "remaining_sources": 45,
+  "rows": [
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 245,
+      "comment_count": 4,
+      "updated_at": "2026-12-05T02:42:47Z",
+      "body_sha256": "966b9542d55a9b60f63034a861196aee08e615b5fc7c6ee3880f4ba243c48ed8",
+      "state_reason": null,
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 88,
+      "comment_count": 11,
+      "updated_at": "2026-11-30T13:17:28Z",
+      "body_sha256": "ed8349aae768609400bb0d544c93c453185ce0cfad3d552d5e15277603ef4806",
+      "state_reason": "not_planned",
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 305,
+      "comment_count": 0,
+      "updated_at": "2026-12-08T17:20:45Z",
+      "body_sha256": "e6c0a0c7347e3f4fad8cb44f7c08a6b4e881ccc0f9bafb356e36c1c8e1c0d87e",
+      "state_reason": null,
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 295,
+      "comment_count": 0,
+      "updated_at": "2026-12-06T15:40:43Z",
+      "body_sha256": "22d4c6be7874b7f11db722c804d569f037b22f730d30bd3b9cdeb8a117763433",
+      "state_reason": null,
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 125,
+      "comment_count": 0,
+      "updated_at": "2026-10-26T10:45:56Z",
+      "body_sha256": "60e53e24bcb36b84512f982c4d2301b53e8884076058a0dafe64556bd7322a3c",
+      "state_reason": null,
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 282,
+      "comment_count": 1,
+      "updated_at": "2026-12-04T17:32:59Z",
+      "body_sha256": "4888ff6f598f91dc4e00a5f8bd1a87dc0395e84163b8e4c03e1bc2393f65f94e",
+      "state_reason": null,
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/skill",
+      "number": 179,
+      "comment_count": 1,
+      "updated_at": "2026-11-04T19:50:40Z",
+      "body_sha256": "dbb4997fe445e068a9d4e8a8b4958921f45e25d4956dca67d984c50e355f2239",
+      "state_reason": null,
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    },
+    {
+      "repository": "crgasparoto-br/solverskills",
+      "number": 3,
+      "comment_count": 0,
+      "updated_at": "2026-12-13T10:36:37Z",
+      "body_sha256": "6b43f16cc0246269d96ca34f5b3c44377affaf14ae23a2998d973ed19b63b0fa",
+      "state_reason": null,
+      "body_equal": true,
+      "metadata_equal": true,
+      "comments_equal": true
+    }
+  ]
+}
