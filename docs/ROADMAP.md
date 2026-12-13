@@ -548,13 +548,4 @@ As entradas declaradas ficam versionadas em `entregar-issue/references/controlle
 
 O caminho de reprodução em GitHub Actions é o workflow próprio `.github/workflows/controller-baseline.yml` (passo "Run skill tests and measure controller baseline"), que executa `scripts/measure_controller_baseline_ci.py --root .`: a suíte roda dentro da medição para que tempo de parede e código de saída sejam observados pelo mesmo processo, a identidade vem do run (material, HEAD da PR e merge preview), e `baseline.json`/`baseline.md` são publicados como artefato do SHA. O workflow obrigatório de validação permanece intocado, porque a PR não pode alterar o gate que a valida. A baseline é consumida por `scripts/report_controller_efficiency.py --baseline`, preservando os KPIs existentes.
 
-No repositório sucessor, a [issue #3](https://github.com/crgasparoto-br/solverskills/issues/3)
-congela o inventário de 49 obrigações de origem, as especificações das épicas #244/#212 e
-os checkpoints B0/B1/G0 em [`docs/governance/`](governance/README.md). Essa coleta somente
-leitura adapta e preserva a baseline histórica: não reexecuta runs para fabricar passado,
-não mistura coortes, não transfere aprovação e registra a causa quando uma métrica não está
-disponível. A matriz atribui cada origem a um owner único e víncula blobs/testes da `main`;
-`scripts/governance_baseline.py --check` valida hashes, unicidade, árvore e disposição antes
-de cada entrega subsequente.
-
 O benchmark #248 é implementado por `entregar-issue/scripts/benchmark_aa_b.py` e pelo plano versionado `entregar-issue/references/benchmark-aa-b-plan.json`, pre-declarado antes de qualquer amostra: coorte, ambiente, SHAs, rodadas A/A/B intercaladas e rotacionadas, métricas por cenário normal e de falha/retomada, denominador, proveniência e regra decisória. O relatório `docs/BENCHMARK_AA_B_248.md` é gerado a partir desse plano e mantém todas as métricas `UNKNOWN` enquanto o candidato #247 não existir; nenhum ganho é declarado, a meta exploratória de 30% permanece `UNKNOWN` e o relatório registra a disposição explícita de não tratar ausência, ruído ou projeção como sucesso. A comparação efetiva só pode ser publicada quando houver amostras observadas nas coortes #245/#247, com controles preservados e auditoria independente.

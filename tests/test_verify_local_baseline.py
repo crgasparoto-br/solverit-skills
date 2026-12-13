@@ -1,0 +1,74 @@
+"""Defensive controls for the standalone #3 baseline reader."""
+from __future__ import annotations
+
+from copy import deepcopy
+from pathlib import Path
+
+import pytest
+
+from scripts import verify_local_baseline as baseline
+
+
+@pytest.fixture
+def report(monkeypatch: pytest.MonkeyPatch) -> dict:
+    def fake_git(_root: Path, command: str, *args: str) -> bytes:
+        if command == "cat-file":
+            return b"fixture"
+        return b"tree" if args[0].endswith("^{tree}") else b"blob"
+
+    monkeypatch.setattr(baseline, "git", fake_git)
+    return {
+        "repository": "crgasparoto-br/solverskills",
+        "issue": 3,
+        "specification_version": 3,
+        "measurement_mode": "static Git bytes; not timing, sessions, or CI",
+        "checkpoints": [
+            {
+                "id": point,
+                "commit": sha,
+                "tree": "tree",
+                "normalized_case_denominator": None,
+                "static_context_bytes": [
+                    {"path": path, "blob_sha": "blob", "bytes": 7}
+                    for path in sorted(baseline.PATHS)
+                ],
+            }
+            for point, sha in baseline.SUBJECTS.items()
+        ],
+    }
+
+
+def test_static_reader_accepts_separated_checkpoints(report: dict) -> None:
+    assert baseline.verify(Path(), report) == 6
+
+
+@pytest.mark.parametrize(
+    ("field", "replacement", "message"),
+    [
+        ("commit", "f" * 40, "wrong checkpoint identity"),
+        ("tree", "unrelated", "wrong checkpoint identity"),
+        ("normalized_case_denominator", 0, "does not justify a test denominator"),
+    ],
+)
+def test_static_reader_refuses_wrong_identity_and_denominator(
+    report: dict, field: str, replacement: object, message: str
+) -> None:
+    report["checkpoints"][0][field] = replacement
+    with pytest.raises(ValueError, match=message):
+        baseline.verify(Path(), report)
+
+
+def test_static_reader_refuses_double_count_and_misreported_bytes(report: dict) -> None:
+    rows = report["checkpoints"][0]["static_context_bytes"]
+    drift = deepcopy(report)
+    drift["checkpoints"][0]["static_context_bytes"][0]["bytes"] += 1
+    with pytest.raises(ValueError, match="wrong blob or raw byte count"):
+        baseline.verify(Path(), drift)
+    rows[1] = rows[0]
+    with pytest.raises(ValueError, match="missing or duplicate projected path"):
+        baseline.verify(Path(), report)
+
+
+def test_static_reader_rejects_duplicate_json_key() -> None:
+    with pytest.raises(ValueError, match="duplicate JSON key"):
+        baseline.unique_object([("key", 1), ("key", 2)])

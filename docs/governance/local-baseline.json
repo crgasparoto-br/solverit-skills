@@ -1,0 +1,65 @@
+{
+  "repository": "crgasparoto-br/solverskills",
+  "issue": 3,
+  "specification_version": 3,
+  "measurement_mode": "static Git bytes; not timing, sessions, or CI",
+  "checkpoints": [
+    {
+      "id": "B0",
+      "commit": "5fda9e8a2dca0024976959dcd1089128460d46d1",
+      "tree": "fa8f17dd86ae2055eeb80fea890282dc6c3d0c4b",
+      "static_context_bytes": [
+        {
+          "path": "entregar-issue/SKILL.md",
+          "blob_sha": "ac273eb38a8d666323f7fe5bf2bb7876e8e7be97",
+          "bytes": 67610
+        },
+        {
+          "path": "auditar-issue/SKILL.md",
+          "blob_sha": "f5dd4fec41cf3c497851fc6431e1eabaf915904e",
+          "bytes": 40009
+        }
+      ],
+      "normalized_case_denominator": null,
+      "denominator_reason": "not supported by static Git measurements"
+    },
+    {
+      "id": "B1",
+      "commit": "bb518ef9cd95ab10cd45138b38234c2a9742e7d8",
+      "tree": "53990749881875b35d8329ba0ab4ee6e9e1ea767",
+      "static_context_bytes": [
+        {
+          "path": "entregar-issue/SKILL.md",
+          "blob_sha": "ac273eb38a8d666323f7fe5bf2bb7876e8e7be97",
+          "bytes": 67610
+        },
+        {
+          "path": "auditar-issue/SKILL.md",
+          "blob_sha": "f5dd4fec41cf3c497851fc6431e1eabaf915904e",
+          "bytes": 40009
+        }
+      ],
+      "normalized_case_denominator": null,
+      "denominator_reason": "not supported by static Git measurements"
+    },
+    {
+      "id": "G0",
+      "commit": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+      "tree": "a56d83011b844aa7b3e02547c1c83f5083c1018f",
+      "static_context_bytes": [
+        {
+          "path": "entregar-issue/SKILL.md",
+          "blob_sha": "ac273eb38a8d666323f7fe5bf2bb7876e8e7be97",
+          "bytes": 67610
+        },
+        {
+          "path": "auditar-issue/SKILL.md",
+          "blob_sha": "f5dd4fec41cf3c497851fc6431e1eabaf915904e",
+          "bytes": 40009
+        }
+      ],
+      "normalized_case_denominator": null,
+      "denominator_reason": "not supported by static Git measurements"
+    }
+  ]
+}
