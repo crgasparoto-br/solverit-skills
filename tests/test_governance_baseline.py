@@ -299,3 +299,21 @@ def test_checkpoint_does_not_label_terminal_pytest_counts_as_junit_total():
     checkpoints["checkpoints"][0]["attribution"]["operations"]["denominator"] = "total JUnit"
     with pytest.raises(ValueError, match="escopo do denominador divergente"):
         baseline.validate_checkpoints(ROOT, checkpoints)
+
+
+@pytest.mark.parametrize("change", ["body-hash", "wrong-comment-id", "omitted-comment"])
+def test_manual_reconciliation_checks_comment_identity_and_coverage(change):
+    snapshots = baseline.load_snapshots(ROOT)
+    coverage = load("docs/governance/source-coverage.json")
+    manual = load("docs/governance/manual-obligations.json")
+    index = next(i for i, row in enumerate(manual["rows"]) if row["source_location"].startswith("comment:"))
+    row = manual["rows"][index]
+    if change == "body-hash":
+        row["source_sha256"] = next(s["body"]["sha256"] for s in snapshots["origins"]
+                                   if s["number"] == row["source_number"])
+    elif change == "wrong-comment-id":
+        row["id"] = row["id"].replace("C7292557144", "C7292593607")
+    else:
+        manual["rows"].pop(index)
+    with pytest.raises(ValueError, match="origem divergente|identidade da âncora|âncora omitida"):
+        baseline.validate_manual_obligations(ROOT, snapshots, coverage, manual)

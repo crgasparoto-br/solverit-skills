@@ -83,14 +83,15 @@ três falhas locais relatadas na PR inicial. Nenhum teste local ou CI verde subs
 o parecer técnico do novo SHA e a atestação do operador.
 
 
-### Reconciliação manual e read-back parcial
+### Reconciliação manual e read-back
 
-`manual-obligations.json` vincula 51 trechos antes não extraídos a texto,
+`manual-obligations.json` vincula 58 trechos antes não extraídos a texto,
 linha, hash da origem e owner. Abrange as cinco origens com extração vazia
 (#305, #295, #125, #282 e #179) e complementos de #245 e #88.
-Sete registros têm referências estreitas a código/teste da base. Todas as
+Inclui sete âncoras em comentários históricos, com identificação e hash do comentário.
+Treze registros têm referências estreitas a código/teste da base. Todas as
 disposições permanecem UNKNOWN: referência inspecionada não equivale a
-teste executado nem a aceite. Os 51 registros não encerram os demais trechos.
+teste executado nem a aceite. Os 58 registros não encerram os demais trechos.
 
 `source-readback.json` registra a conferência REST oficial de 53 fontes
 (49 origens, duas épicas e dois destinos) e 102 comentários. Compara os corpos,

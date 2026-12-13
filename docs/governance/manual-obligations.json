@@ -13,8 +13,21 @@
       "text": "Merge automático; exclusão de arquivos/branches; execução arbitrária de shell na VPS; acesso irrestrito a organizações; aprovação automática de auditorias.",
       "destination_owner": "crgasparoto-br/solverskills#3",
       "disposition": "UNKNOWN",
-      "scope": "Proibições residuais de merge automático, exclusões, shell arbitrário e autoaprovação.",
-      "evidence": [],
+      "scope": "O MCP de auditoria observado oferece acesso de leitura a repositórios autorizados; não comprova controles de escrita de um executor ou de serviços externos. Não reativar VPS.",
+      "evidence": [
+        {
+          "path": "integrations/github-audit-mcp/server.py",
+          "kind": "code",
+          "symbol": "_get",
+          "blob_sha": "99e918f7a839154ab4132e045b72e590c2fad192"
+        },
+        {
+          "path": "integrations/github-audit-mcp/test_authorization.py",
+          "kind": "test",
+          "symbol": "test_disallowed_repository_never_calls_github",
+          "blob_sha": "32de51289b7263b323fa68193a5a781e62ce8a46"
+        }
+      ],
       "approval": "not-transferred"
     },
     {
@@ -125,8 +138,21 @@
       "text": "- Separar **plano de controle** (MCP, autorizações, GitHub App e assinatura de operações) do **plano de execução** (código não confiável). Disponibilizar credenciais efêmeras e escopadas ao publicador, não ao executor. Reavaliar autorização antes de push/PR; não permitir que comandos de build façam push.",
       "destination_owner": "crgasparoto-br/solverskills#3",
       "disposition": "UNKNOWN",
-      "scope": "Separação de execução e publicação, revalidação de autorização e credenciais.",
-      "evidence": [],
+      "scope": "A fronteira observada solicita escopo de leitura no MCP de auditoria. Não prova segregação de um publicador de escrita nem homologa o executor VPS descartado.",
+      "evidence": [
+        {
+          "path": "integrations/github-audit-mcp/server.py",
+          "kind": "code",
+          "symbol": "_installation_token",
+          "blob_sha": "99e918f7a839154ab4132e045b72e590c2fad192"
+        },
+        {
+          "path": "integrations/github-audit-mcp/test_authorization.py",
+          "kind": "test",
+          "symbol": "test_direct_tool_call_without_context_is_denied",
+          "blob_sha": "32de51289b7263b323fa68193a5a781e62ce8a46"
+        }
+      ],
       "approval": "not-transferred"
     },
     {
@@ -153,8 +179,21 @@
       "text": "- Defender contra prompt injection em issues, README, logs e saídas de testes. Conteúdo do repositório é dado de entrada, não autoridade para ampliar ferramentas, permissões, rede ou segredos.",
       "destination_owner": "crgasparoto-br/solverskills#3",
       "disposition": "UNKNOWN",
-      "scope": "Dados não confiáveis não ampliam permissões.",
-      "evidence": [],
+      "scope": "A lista de repositórios no servidor é uma barreira verificável de escopo; este teste não simula nem prova filtragem geral de instruções de entradas não confiáveis.",
+      "evidence": [
+        {
+          "path": "integrations/github-audit-mcp/server.py",
+          "kind": "code",
+          "symbol": "allowed_repository",
+          "blob_sha": "99e918f7a839154ab4132e045b72e590c2fad192"
+        },
+        {
+          "path": "integrations/github-audit-mcp/test_authorization.py",
+          "kind": "test",
+          "symbol": "test_disallowed_repository_never_calls_github",
+          "blob_sha": "32de51289b7263b323fa68193a5a781e62ce8a46"
+        }
+      ],
       "approval": "not-transferred"
     },
     {
@@ -394,8 +433,21 @@
       "text": "Filha da #244. Já existem config/context-budget.json, scripts/validate_context_budget.py, entregar-issue/scripts/report_controller_efficiency.py, references/controller-execution-efficiency.md, fingerprints e harness evals. Reaproveitar essas bases. Os blobs de develop no snapshot da épica mediam 67071 bytes para entregar-issue/SKILL.md e 40009 para auditar-issue/SKILL.md, ambos com exceções explícitas ao teto padrão de 32768 bytes. São medidas estáticas, não tokens ou latência observados. Reconciliação de #112, #241 e #179 antecede mudanças materiais dependentes.",
       "destination_owner": "crgasparoto-br/solverskills#3",
       "disposition": "UNKNOWN",
-      "scope": "Reuso dos mecanismos, bytes não são tokens e reconciliação de dependências.",
-      "evidence": [],
+      "scope": "A capacidade observada no sucessor mede bytes e orçamento de contexto; isso não mede tokens, custo de sessão nem aprova dependências.",
+      "evidence": [
+        {
+          "path": "entregar-issue/scripts/report_controller_baseline.py",
+          "kind": "code",
+          "symbol": "context_cost",
+          "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db"
+        },
+        {
+          "path": "entregar-issue/tests/test_controller_baseline.py",
+          "kind": "test",
+          "symbol": "test_measures_context_suite_and_workflows",
+          "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b"
+        }
+      ],
       "approval": "not-transferred"
     },
     {
@@ -422,8 +474,21 @@
       "text": "Revisão de especificação (versão histórica 3, 30/11/2026): incorporar o diagnóstico de eficiência da suíte SolverIT à baseline existente, sem criar telemetria paralela. Fontes iniciais: [develop@34cd305](https://github.com/crgasparoto-br/skill/commit/34cd305bec95ff6de2065aa127550796dce22906), [Validate skills 46415950120](https://github.com/crgasparoto-br/skill/actions/runs/46415950120) (3.689 testes aprovados, 58 subtestes, pytest 417,57 s e workflow 491 s), [execução anterior 46339077927](https://github.com/crgasparoto-br/skill/actions/runs/46339077927) (3.668 testes, 393,92 s), [execução 46252397976](https://github.com/crgasparoto-br/skill/actions/runs/46252397976) (3.654 testes, 372,58 s) e [JUnit oficial da PR #234, artefato 15375211195](https://github.com/crgasparoto-br/skill/actions/runs/46411288673/artifacts/15375211195) (material HEAD 0d5cde421834c14e19a49ce7663b9933e0dc926f, árvore Git igual à develop@34cd305, identidade de commit distinta). Essas execuções históricas são índices e observações iniciais, não benchmark A/A/B. A baseline reproduzível precede as mudanças da #247; a classificação segue #112 e a avaliação de ganho pertence à #248.",
       "destination_owner": "crgasparoto-br/solverskills#3",
       "disposition": "UNKNOWN",
-      "scope": "Preservar coortes históricas, não equiparar identidades e benchmark.",
-      "evidence": [],
+      "scope": "Há validação de separação de coortes. Não comprova equivalência do material histórico ou comparação quantitativa válida.",
+      "evidence": [
+        {
+          "path": "entregar-issue/scripts/report_controller_baseline.py",
+          "kind": "code",
+          "symbol": "cohorts_record",
+          "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db"
+        },
+        {
+          "path": "entregar-issue/tests/test_controller_baseline.py",
+          "kind": "test",
+          "symbol": "test_cli_rejects_mixed_cohort",
+          "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b"
+        }
+      ],
       "approval": "not-transferred"
     },
     {
@@ -450,8 +515,21 @@
       "text": "Revisão de especificação (versão histórica 5, 30/11/2026): Referência conceitual: [Superpowers@22f0b46](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7) (MIT); análise comparativa da develop@c88cc47 aprovada pelo proprietário em 30/11/2026. Referência: [diagnosing-superpowers](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/diagnosing-superpowers/SKILL.md). Complementar o relatório existente com correlação causal de desperdício; #246 usa o diagnóstico e #248 avalia os ganhos.",
       "destination_owner": "crgasparoto-br/solverskills#3",
       "disposition": "UNKNOWN",
-      "scope": "Correlação causal de desperdício no relatório existente.",
-      "evidence": [],
+      "scope": "Há classificação determinística de repetição no relatório de fixture; custo causal e frequência operacional permanecem desconhecidos.",
+      "evidence": [
+        {
+          "path": "entregar-issue/scripts/report_controller_baseline.py",
+          "kind": "code",
+          "symbol": "classify_scenario",
+          "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db"
+        },
+        {
+          "path": "entregar-issue/tests/test_controller_baseline.py",
+          "kind": "test",
+          "symbol": "test_scenarios_classify_required_work_and_avoidable_repetition",
+          "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b"
+        }
+      ],
       "approval": "not-transferred"
     },
     {
@@ -794,6 +872,104 @@
           "kind": "test"
         }
       ],
+      "approval": "not-transferred"
+    },
+    {
+      "id": "MAN-245-C7292557144-3",
+      "source_number": 245,
+      "source_location": "comment:7292557144",
+      "source_sha256": "418482c8cb4bc72bea062bb5f6c15ce6fdd858bc9cb650681a05788e291c8023",
+      "start_line": 3,
+      "end_line": 3,
+      "text": "**Estado: coleta de referência pré-migração registrada; G0 de #119 ainda não liberado.** Leitura autenticada das fontes existentes, sem executar workflows, reruns, novo parecer, PR ou alteração de código/proteção. Não confundir com a baseline reproduzível completa de #245 nem com benchmark A/A/B de #248.",
+      "destination_owner": "crgasparoto-br/solverskills#3",
+      "disposition": "UNKNOWN",
+      "scope": "Distinguir coleta histórica de liberação G0 operacional: esta observação não autoriza a migração nem reconstitui o estado do sucessor.",
+      "evidence": [],
+      "approval": "not-transferred"
+    },
+    {
+      "id": "MAN-245-C7292557144-23",
+      "source_number": 245,
+      "source_location": "comment:7292557144",
+      "source_sha256": "418482c8cb4bc72bea062bb5f6c15ce6fdd858bc9cb650681a05788e291c8023",
+      "start_line": 23,
+      "end_line": 23,
+      "text": "Amostras de `Structure and tests` / `python -m pytest -q` lidas dos logs oficiais. Tempo pytest em segundos; tempo do workflow é updated_at menos run_started_at, não soma de casos nem minutos faturados. Todos os runs abaixo attempt 1 e success. Identidade dos HEADs é a da API, não a do merge posterior.",
+      "destination_owner": "crgasparoto-br/solverskills#3",
+      "disposition": "UNKNOWN",
+      "scope": "Separar resumo do pytest e tempo de parede do run de somas por caso ou minutos faturados; preservar essa unidade ao relatar a coorte histórica.",
+      "evidence": [],
+      "approval": "not-transferred"
+    },
+    {
+      "id": "MAN-245-C7292593607-14",
+      "source_number": 245,
+      "source_location": "comment:7292593607",
+      "source_sha256": "ea3e99cb3b368da213c0c25d5fbf1bc6312291d05d0aa0b346cc4a874a956af5",
+      "start_line": 14,
+      "end_line": 14,
+      "text": "São contagens do coletor (casos/subtestes conforme XML), não necessariamente a suíte integral de Validate skills; coletores main e develop não são denominadores equivalentes. Para #236, confirmação adicional de que o caso de regressão `tests.test_external_homologation::test_resealed_policy_rejects_malformed_unused_scenario[http]` consta exatamente uma vez no JUnit autenticado, sem failure/error/skipped. Não é nova auditoria ou prova de M2.",
+      "destination_owner": "crgasparoto-br/solverskills#3",
+      "disposition": "UNKNOWN",
+      "scope": "Contagem do coletor é de seu próprio escopo; não comparar automaticamente aos denominadores do Validate skills ou de outra branch.",
+      "evidence": [],
+      "approval": "not-transferred"
+    },
+    {
+      "id": "MAN-245-C7430486388-54",
+      "source_number": 245,
+      "source_location": "comment:7430486388",
+      "source_sha256": "f9184f53f2388fac3030a37f76539fcf61cead124fd44209a1f74ae5993b7d0c",
+      "start_line": 54,
+      "end_line": 54,
+      "text": "Os cenários são fixture declarada: demonstram que o relatório distingue repetição, retomada e limite, mas não são observação de sessão real nem prova de economia.",
+      "destination_owner": "crgasparoto-br/solverskills#3",
+      "disposition": "UNKNOWN",
+      "scope": "Cenários da coorte histórica são fixtures declaradas, não sessões reais nem evidência de redução de custo.",
+      "evidence": [],
+      "approval": "not-transferred"
+    },
+    {
+      "id": "MAN-245-C7430486388-78",
+      "source_number": 245,
+      "source_location": "comment:7430486388",
+      "source_sha256": "f9184f53f2388fac3030a37f76539fcf61cead124fd44209a1f74ae5993b7d0c",
+      "start_line": 78,
+      "end_line": 78,
+      "text": "A identidade (`identity.json`) declara subject, tree, base, comando, ambiente e `wall_seconds`; o script recusa identidade que diverge do checkout, JUnit de outro material, coorte mista, ID repetido e totais declarados que não fecham com os casos lidos.",
+      "destination_owner": "crgasparoto-br/solverskills#3",
+      "disposition": "UNKNOWN",
+      "scope": "Conservar identidade de subject, tree, base, ambiente, comando e denominador; comportamento declarado do relatório não autentica o JUnit original.",
+      "evidence": [],
+      "approval": "not-transferred"
+    },
+    {
+      "id": "MAN-88-C6289794139-10",
+      "source_number": 88,
+      "source_location": "comment:6289794139",
+      "source_sha256": "e129b2b84931ac876c00689683a6cfd7267ca6a184d6c6c4c038cae9864048de",
+      "start_line": 10,
+      "end_line": 10,
+      "text": "Isso remove apenas a pendência de observação terminal dos cinco checks mencionados no comentário anterior. **Não encerra a Issue #88 nem comprova a homologação operacional da VPS.** Continuam P1: runtime MCP/controller e broker ativos sob identidades separadas, teste OAuth/JWT com token real positivo/negativo, IPC e worker isolado, clonagem/edição/checks/publicação GitHub App com CAS, logs/reentrada/quotas, CI por job, E2E autorizado em `training-system` e auditoria independente. Sem credenciais de SSH/VPS neste contexto, não executei implantação/ativação, não modifiquei o serviço e não afirmei validação desses requisitos.",
+      "destination_owner": "crgasparoto-br/solverskills#3",
+      "disposition": "UNKNOWN",
+      "scope": "Conclusão técnica dos checks da antiga PR #89 não homologa a VPS; o fechamento histórico como not_planned não transfere aceite.",
+      "evidence": [],
+      "approval": "not-transferred"
+    },
+    {
+      "id": "MAN-88-C6289794139-12",
+      "source_number": 88,
+      "source_location": "comment:6289794139",
+      "source_sha256": "e129b2b84931ac876c00689683a6cfd7267ca6a184d6c6c4c038cae9864048de",
+      "start_line": 12,
+      "end_line": 12,
+      "text": "Não foi realizado merge, force-push, exclusão ou ativação na VPS.",
+      "destination_owner": "crgasparoto-br/solverskills#3",
+      "disposition": "UNKNOWN",
+      "scope": "Histórico de não ativação e sem merge ou force-push; não comprova controles de escrita em execução no sucessor.",
+      "evidence": [],
       "approval": "not-transferred"
     }
   ]

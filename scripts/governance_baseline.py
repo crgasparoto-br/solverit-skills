@@ -1139,14 +1139,34 @@ MANUAL_LINES = {
 }
 
 
+MANUAL_COMMENT_LINES = {
+    (245, "comment:7292557144"): (3, 23),
+    (245, "comment:7292593607"): (14,),
+    (245, "comment:7430486388"): (54, 78),
+    (88, "comment:6289794139"): (10, 12),
+}
+
+
+def manual_source_document(source: dict[str, Any], location: str) -> tuple[str, str, str]:
+    if location == "body":
+        return "", source["body"]["sha256"], source["body"]["text_base64"]
+    prefix, _, comment_id = location.partition(":")
+    records = [comment for comment in source["comments"] if comment["id"] == comment_id]
+    if prefix != "comment" or len(records) != 1:
+        raise ValueError("manual-obligations: comentário de origem inválido")
+    record = records[0]
+    return f"C{comment_id}-", record["sha256"], record["body_base64"]
+
+
 def validate_manual_anchor(row: dict[str, Any], source: dict[str, Any], owner: int,
                            unknown_lines: set[int]) -> None:
     number, line = row["source_number"], row["start_line"]
-    if row["id"] != f"MAN-{number}-{line}" or type(line) is not int or row["end_line"] != line:
+    label, digest, content = manual_source_document(source, row["source_location"])
+    if row["id"] != f"MAN-{number}-{label}{line}" or type(line) is not int or row["end_line"] != line:
         raise ValueError("manual-obligations: identidade da âncora inválida")
-    if row["source_location"] != "body" or row["source_sha256"] != source["body"]["sha256"]:
+    if row["source_sha256"] != digest:
         raise ValueError("manual-obligations: origem divergente")
-    lines = decoded(source["body"]["text_base64"]).splitlines()
+    lines = decoded(content).splitlines()
     if line not in unknown_lines or row["text"] != lines[line - 1]:
         raise ValueError("manual-obligations: linha omitida, divergente ou já extraída")
     if row["destination_owner"] != f"{DESTINATION_REPOSITORY}#{owner}":
@@ -1172,11 +1192,14 @@ def validate_manual_evidence(root: Path, base: str, entries: list[dict[str, Any]
             raise ValueError("manual-obligations: blob ou símbolo divergente")
 
 
-def manual_unknown_lines(coverage: dict[str, Any]) -> dict[int, set[int]]:
+def manual_unknown_lines(coverage: dict[str, Any]) -> dict[tuple[int, str], set[int]]:
     return {
-        row["number"]: {line for start, end, label in row["documents"][0]["spans"]
-                        if label == "UNKNOWN" for line in range(start, end + 1)}
+        (row["number"], document["location"]): {
+            line for start, end, label in document["spans"]
+            if label == "UNKNOWN" for line in range(start, end + 1)
+        }
         for row in coverage["rows"] if row["repository"] == SOURCE_REPOSITORY
+        for document in row["documents"]
     }
 
 
@@ -1188,8 +1211,9 @@ def validate_manual_obligations(root: Path, snapshots: dict[str, Any], coverage:
     if manual.get("status") != "partial-semantic-reconciliation":
         raise ValueError("manual-obligations: não é aceite integral")
     rows = manual["rows"]
-    keys = [(row["source_number"], row["start_line"]) for row in rows]
-    expected = {(number, line) for number, lines in MANUAL_LINES.items() for line in lines}
+    keys = [(row["source_number"], row["source_location"], row["start_line"]) for row in rows]
+    anchors = {(number, "body"): lines for number, lines in MANUAL_LINES.items()} | MANUAL_COMMENT_LINES
+    expected = {(number, location, line) for (number, location), lines in anchors.items() for line in lines}
     if len(keys) != len(set(keys)) or set(keys) != expected:
         raise ValueError("manual-obligations: âncora omitida ou duplicada")
     sources = {row["number"]: row for row in snapshots["origins"]}
@@ -1198,7 +1222,7 @@ def validate_manual_obligations(root: Path, snapshots: dict[str, Any], coverage:
     cache: dict[str, tuple[str, set[str]]] = {}
     for row in rows:
         number = row["source_number"]
-        validate_manual_anchor(row, sources[number], owners[number], unknowns[number])
+        validate_manual_anchor(row, sources[number], owners[number], unknowns[number, row["source_location"]])
         validate_manual_evidence(root, base, row["evidence"], cache)
 
 
