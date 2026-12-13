@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "captured_at": "2026-12-13T14:10:37Z",
   "target": "crgasparoto-br/solverskills#3",
   "historical_cohort": "skill@34cd305 / CI 46415950120",
@@ -25,9 +25,9 @@
         "conclusion": "success",
         "started_at": "2026-12-13T09:48:36Z",
         "updated_at": "2026-12-13T09:52:20Z",
-        "wall_seconds": 224.0,
+        "wall_seconds": 224,
         "created_at": "2026-12-13T09:48:36Z",
-        "queue_seconds": 0.0
+        "queue_seconds": 0
       },
       "jobs": [
         {
@@ -67,7 +67,10 @@
         "operations": {
           "runs": 1,
           "jobs": 1,
-          "retries": 0,
+          "retries": {
+            "status": "UNKNOWN",
+            "reason": "Tentativas do workflow não são retries do controlador."
+          },
           "subprocesses": {
             "status": "UNKNOWN",
             "reason": "o run oficial não instrumenta processos transitivos"
@@ -76,8 +79,26 @@
             "status": "UNKNOWN",
             "reason": "chamadas GitHub não são instrumentadas pelo workflow"
           },
-          "suite_errors": 0,
-          "denominator": "casos do JUnit e resumo do pytest do run exato"
+          "suite_errors": {
+            "status": "UNKNOWN",
+            "reason": "Conclusão do workflow não demonstra contagem de erros do runner."
+          },
+          "denominator": "casos do JUnit e resumo do pytest do run exato",
+          "workflow_prior_attempts": 0,
+          "denominator_identity": {
+            "run_id": 49094698008,
+            "attempt": 1,
+            "job_ids": [
+              151018907828
+            ],
+            "passed_cases": 4374,
+            "passed_subtests": 76,
+            "case_total": {
+              "status": "UNKNOWN",
+              "reason": "JUnit original não reconciliado."
+            },
+            "aggregation": "separate-no-sum"
+          }
         }
       },
       "material_inputs": [
@@ -124,20 +145,112 @@
           "name": "auditar-issue-skill-5fda9e8a2dca0024976959dcd1089128460d46d1",
           "size_in_bytes": 266847,
           "expired": false,
-          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+          "digest": "sha256:a312dd3c1698ac6ec7ceed65cfd5636b4c2a179178d54dbee5b0353c1d00c8e9",
+          "digest_status": "github-published-metadata",
+          "bytes_verification": {
+            "status": "UNKNOWN",
+            "reason": "ZIP original não inspecionado."
+          }
         },
         {
           "id": 16667598580,
           "name": "entregar-issue-skill-5fda9e8a2dca0024976959dcd1089128460d46d1",
           "size_in_bytes": 771226,
           "expired": false,
-          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+          "digest": "sha256:18f7fc45806cdbdb98c41981d28a7a150a724b7f088146f8267d4493085ffb6b",
+          "digest_status": "github-published-metadata",
+          "bytes_verification": {
+            "status": "UNKNOWN",
+            "reason": "ZIP original não inspecionado."
+          }
         }
       ],
       "mode": "fixture-versus-operation-separated",
       "provenance": "observed-original-run",
       "comparable": false,
-      "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente"
+      "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente",
+      "metric_coverage": {
+        "context_tokens": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "loaded_references": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "pytest_collection": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "junit_case_total": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "junit_setup_call_teardown": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "fixture_runtime": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "mcp_integration_cases": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "skipped_xfailed_uncollected": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "hotspot_ranking": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "workflow_overlap": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "controller_phase_cost": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "github_calls": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "subprocesses": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "operation_retries": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "material_cycles": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "resume_events": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "recoverable_failures": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "limit_consumption": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "repeated_operations": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "runner_accumulated_minutes": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        }
+      }
     },
     {
       "id": "B1",
@@ -159,9 +272,9 @@
         "conclusion": "success",
         "started_at": "2026-12-13T10:30:03Z",
         "updated_at": "2026-12-13T10:34:57Z",
-        "wall_seconds": 294.0,
+        "wall_seconds": 294,
         "created_at": "2026-12-13T10:30:03Z",
-        "queue_seconds": 0.0
+        "queue_seconds": 0
       },
       "jobs": [
         {
@@ -201,7 +314,10 @@
         "operations": {
           "runs": 1,
           "jobs": 1,
-          "retries": 0,
+          "retries": {
+            "status": "UNKNOWN",
+            "reason": "Tentativas do workflow não são retries do controlador."
+          },
           "subprocesses": {
             "status": "UNKNOWN",
             "reason": "o run oficial não instrumenta processos transitivos"
@@ -210,8 +326,26 @@
             "status": "UNKNOWN",
             "reason": "chamadas GitHub não são instrumentadas pelo workflow"
           },
-          "suite_errors": 0,
-          "denominator": "casos do JUnit e resumo do pytest do run exato"
+          "suite_errors": {
+            "status": "UNKNOWN",
+            "reason": "Conclusão do workflow não demonstra contagem de erros do runner."
+          },
+          "denominator": "casos do JUnit e resumo do pytest do run exato",
+          "workflow_prior_attempts": 0,
+          "denominator_identity": {
+            "run_id": 49098532409,
+            "attempt": 1,
+            "job_ids": [
+              151031080852
+            ],
+            "passed_cases": 4395,
+            "passed_subtests": 76,
+            "case_total": {
+              "status": "UNKNOWN",
+              "reason": "JUnit original não reconciliado."
+            },
+            "aggregation": "separate-no-sum"
+          }
         }
       },
       "material_inputs": [
@@ -258,20 +392,112 @@
           "name": "auditar-issue-skill-bb518ef9cd95ab10cd45138b38234c2a9742e7d8",
           "size_in_bytes": 266847,
           "expired": false,
-          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+          "digest": "sha256:276515e29936d7ef7442c7232de1011a2d8477f73f5c52e3ec0cd4d23931863d",
+          "digest_status": "github-published-metadata",
+          "bytes_verification": {
+            "status": "UNKNOWN",
+            "reason": "ZIP original não inspecionado."
+          }
         },
         {
           "id": 16669732766,
           "name": "entregar-issue-skill-bb518ef9cd95ab10cd45138b38234c2a9742e7d8",
           "size_in_bytes": 771226,
           "expired": false,
-          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+          "digest": "sha256:d3e7732fa1a66151b2acef493ec9e925ab10c2f46bf5698bf76109c1e22bd720",
+          "digest_status": "github-published-metadata",
+          "bytes_verification": {
+            "status": "UNKNOWN",
+            "reason": "ZIP original não inspecionado."
+          }
         }
       ],
       "mode": "fixture-versus-operation-separated",
       "provenance": "observed-original-run",
       "comparable": false,
-      "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente"
+      "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente",
+      "metric_coverage": {
+        "context_tokens": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "loaded_references": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "pytest_collection": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "junit_case_total": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "junit_setup_call_teardown": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "fixture_runtime": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "mcp_integration_cases": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "skipped_xfailed_uncollected": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "hotspot_ranking": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "workflow_overlap": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "controller_phase_cost": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "github_calls": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "subprocesses": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "operation_retries": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "material_cycles": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "resume_events": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "recoverable_failures": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "limit_consumption": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "repeated_operations": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "runner_accumulated_minutes": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        }
+      }
     },
     {
       "id": "G0",
@@ -293,9 +519,9 @@
         "conclusion": "success",
         "started_at": "2026-12-13T13:40:30Z",
         "updated_at": "2026-12-13T13:44:16Z",
-        "wall_seconds": 226.0,
+        "wall_seconds": 226,
         "created_at": "2026-12-13T13:40:30Z",
-        "queue_seconds": 0.0
+        "queue_seconds": 0
       },
       "jobs": [
         {
@@ -335,7 +561,10 @@
         "operations": {
           "runs": 1,
           "jobs": 1,
-          "retries": 0,
+          "retries": {
+            "status": "UNKNOWN",
+            "reason": "Tentativas do workflow não são retries do controlador."
+          },
           "subprocesses": {
             "status": "UNKNOWN",
             "reason": "o run oficial não instrumenta processos transitivos"
@@ -344,8 +573,26 @@
             "status": "UNKNOWN",
             "reason": "chamadas GitHub não são instrumentadas pelo workflow"
           },
-          "suite_errors": 0,
-          "denominator": "casos do JUnit e resumo do pytest do run exato"
+          "suite_errors": {
+            "status": "UNKNOWN",
+            "reason": "Conclusão do workflow não demonstra contagem de erros do runner."
+          },
+          "denominator": "casos do JUnit e resumo do pytest do run exato",
+          "workflow_prior_attempts": 0,
+          "denominator_identity": {
+            "run_id": 49116701652,
+            "attempt": 1,
+            "job_ids": [
+              151088499150
+            ],
+            "passed_cases": 4400,
+            "passed_subtests": 76,
+            "case_total": {
+              "status": "UNKNOWN",
+              "reason": "JUnit original não reconciliado."
+            },
+            "aggregation": "separate-no-sum"
+          }
         }
       },
       "material_inputs": [
@@ -392,20 +639,112 @@
           "name": "auditar-issue-skill-3d33ec49e9a9b0028831a535e22614575cbfb5a3",
           "size_in_bytes": 266847,
           "expired": false,
-          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+          "digest": "sha256:08a42372433d45fbd08060105595424c788ed7c1d3c83eccb366eb1dad539d2f",
+          "digest_status": "github-published-metadata",
+          "bytes_verification": {
+            "status": "UNKNOWN",
+            "reason": "ZIP original não inspecionado."
+          }
         },
         {
           "id": 16677635985,
           "name": "entregar-issue-skill-3d33ec49e9a9b0028831a535e22614575cbfb5a3",
           "size_in_bytes": 771226,
           "expired": false,
-          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+          "digest": "sha256:7c200ca03a99ecb42426470a17329826d108fe97cfcc9581e56a32a7c365adaf",
+          "digest_status": "github-published-metadata",
+          "bytes_verification": {
+            "status": "UNKNOWN",
+            "reason": "ZIP original não inspecionado."
+          }
         }
       ],
       "mode": "fixture-versus-operation-separated",
       "provenance": "observed-original-run",
       "comparable": false,
-      "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente"
+      "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente",
+      "metric_coverage": {
+        "context_tokens": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "loaded_references": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "pytest_collection": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "junit_case_total": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "junit_setup_call_teardown": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "fixture_runtime": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "mcp_integration_cases": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "skipped_xfailed_uncollected": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "hotspot_ranking": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "workflow_overlap": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "controller_phase_cost": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "github_calls": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "subprocesses": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "operation_retries": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "material_cycles": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "resume_events": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "recoverable_failures": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "limit_consumption": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "repeated_operations": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        },
+        "runner_accumulated_minutes": {
+          "status": "UNKNOWN",
+          "reason": "Não autenticada individualmente; ausência não equivale a zero."
+        }
+      }
     }
   ]
 }

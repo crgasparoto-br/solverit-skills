@@ -148,3 +148,50 @@ def test_trusted_review_freezes_all_snapshot_files(monkeypatch):
     assert len(frozen) == len(paths)
     for path in paths:
         assert frozen[f"head/{path}"] == (ROOT / path).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("mutation", ["blob", "base", "empty", "credit", "duplicate", "detail"])
+def test_matrix_refuses_false_credit_and_drift(mutation):
+    snapshots = baseline.load_snapshots(ROOT)
+    matrix = load("docs/governance/obligation-matrix.json")
+    row = matrix["rows"][0]
+    if mutation == "blob":
+        row["main_paths"][0]["blob_sha"] = "0" * 40
+    elif mutation == "base":
+        row["main_identity"]["head_sha"] = "0" * 40
+    elif mutation == "empty":
+        row["main_paths"] = []
+        row["main_tests"] = []
+    elif mutation == "credit":
+        row["disposition"] = "integrated-baseline"
+    elif mutation == "duplicate":
+        row["obligations"].append(row["obligations"][0])
+    else:
+        row["obligation_details"][0]["disposition"] = "accepted"
+    with pytest.raises(ValueError):
+        baseline.validate_matrix(ROOT, snapshots, matrix)
+
+
+def test_coordinated_omission_of_extracted_obligation_is_rejected():
+    snapshots = baseline.load_snapshots(ROOT)
+    snapshots["origins"][0]["obligations"].pop()
+    with pytest.raises(ValueError, match="obrigações extraídas"):
+        baseline.validate_hashes(snapshots)
+
+
+@pytest.mark.parametrize("mutation", ["job", "run", "denominator", "fixture", "metric"])
+def test_checkpoint_rejects_mixed_or_fabricated_attribution(mutation):
+    checkpoints = load("docs/governance/baseline-checkpoints.json")
+    row = checkpoints["checkpoints"][0]
+    if mutation == "job":
+        row["jobs"].append(copy.deepcopy(row["jobs"][0]))
+    elif mutation == "run":
+        row["workflow"]["run_id"] = checkpoints["checkpoints"][1]["workflow"]["run_id"]
+    elif mutation == "denominator":
+        row["attribution"]["operations"]["denominator_identity"]["passed_cases"] = -1
+    elif mutation == "fixture":
+        row["attribution"]["fixture_flows"]["not_observed_in_run"] = False
+    else:
+        row["metric_coverage"]["subprocesses"] = {"status": "observed", "value": 0}
+    with pytest.raises(ValueError):
+        baseline.validate_checkpoints(ROOT, checkpoints)

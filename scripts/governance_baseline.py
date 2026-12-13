@@ -6,6 +6,7 @@ import argparse
 import base64
 import hashlib
 import json
+import math
 import re
 import subprocess
 import sys
@@ -462,13 +463,12 @@ def evidence_rows(root: Path, owner: int, base_sha: str) -> tuple[list[dict[str,
     tests: list[dict[str, str]] = []
     for kind, paths in (("path", EVIDENCE_MAP[owner]["paths"]), ("test", EVIDENCE_MAP[owner]["tests"])):
         for relative in paths:
-            absolute = root / relative
-            if not absolute.exists():
-                continue
             try:
                 blob = git(root, "rev-parse", f"{base_sha}:{relative}")
+                if git(root, "cat-file", "-t", blob) != "blob":
+                    continue
             except RuntimeError:
-                blob = "UNKNOWN"
+                continue
             item = {
                 "path": relative,
                 "blob_sha": blob,
@@ -485,16 +485,85 @@ def evidence_rows(root: Path, owner: int, base_sha: str) -> tuple[list[dict[str,
 
 def disposition(owner: int, issue: int) -> tuple[str, str]:
     if issue == 88:
-        return "not-planned", "arquitetura VPS/orquestrador vedada; preservar decisão e escrita mínima"
+        return ("not-planned-architecture-residual-controls-open",
+                "Arquitetura VPS/orquestrador not_planned; controles residuais permanecem em análise individual.")
     if issue == 175:
         return "deferred-opt-in", "alternativa histórica opt-in fora do caminho crítico"
     if issue == 318:
         return "historical-consultation", "diagnóstico apenas consultivo, sem transferência de parecer"
     if owner == 1:
-        return "integrated-owner-scope", "material da autoridade integrado; aceite individual permanece no owner #1"
+        return ("unverified-owner-scope",
+                "Material candidato do owner; nenhuma obrigação recebe crédito sem prova discriminante.")
     if owner == 3 and issue == 245:
-        return "integrated-baseline", "controles e relatório herdados; checkpoints B0/B1/G0 são a reconciliação desta entrega"
+        return ("unverified-owner-scope",
+                "Material candidato do owner; nenhuma obrigação recebe crédito sem prova discriminante.")
     return f"residual-owner-{owner}", f"owner primário #{owner}; nenhuma aprovação da origem é transferida"
+
+
+REVIEW_REASON = "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação."
+ARCHITECTURE_OR_MIXED_88 = {3, 5, 6, 15, 16, 21, 27, 28, 29, 30, 31, 32, 33, 34, 35}
+RUN_IDS = (49094698008, 49098532409, 49116701652)
+UNKNOWN_METRICS = (
+    "context_tokens",
+    "loaded_references",
+    "pytest_collection",
+    "junit_case_total",
+    "junit_setup_call_teardown",
+    "fixture_runtime",
+    "mcp_integration_cases",
+    "skipped_xfailed_uncollected",
+    "hotspot_ranking",
+    "workflow_overlap",
+    "controller_phase_cost",
+    "github_calls",
+    "subprocesses",
+    "operation_retries",
+    "material_cycles",
+    "resume_events",
+    "recoverable_failures",
+    "limit_consumption",
+    "repeated_operations",
+    "runner_accumulated_minutes",
+)
+
+
+def unknown(reason: str) -> dict[str, str]:
+    return {"status": "UNKNOWN", "reason": reason}
+
+
+def obligation_details(source: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = []
+    for item in source["obligations"]:
+        classification = "unverified"
+        if source["number"] == 88:
+            classification = ("legacy-architecture-or-mixed"
+                              if int(item["id"].rsplit("-", 1)[1]) in ARCHITECTURE_OR_MIXED_88
+                              else "residual-write-control")
+        rows.append({"id": item["id"], "disposition": "UNKNOWN", "classification": classification,
+                     "reason": REVIEW_REASON, "main_paths": [], "main_tests": []})
+    return rows
+
+
+def denominator_identity(row: dict[str, Any]) -> dict[str, Any]:
+    workflow, metrics = row["workflow"], row["metrics"]
+    return {"run_id": workflow["run_id"], "attempt": workflow["attempt"],
+            "job_ids": [job["id"] for job in row["jobs"]],
+            "passed_cases": metrics.get("passed"), "passed_subtests": metrics.get("subtests"),
+            "case_total": unknown("JUnit original não reconciliado."), "aggregation": "separate-no-sum"}
+
+
+def metric_coverage() -> dict[str, Any]:
+    return {key: unknown("Não autenticada individualmente; ausência não equivale a zero.")
+            for key in UNKNOWN_METRICS}
+
+
+def artifact_metadata(artifact: dict[str, Any]) -> dict[str, Any]:
+    digest = artifact.get("digest")
+    if not isinstance(digest, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+        digest = "UNKNOWN"
+    return {"digest": digest,
+            "digest_status": "github-published-metadata" if digest != "UNKNOWN" else "UNKNOWN",
+            "bytes_verification": unknown("ZIP original não inspecionado.")}
 
 
 def fetch_run(repository: str, head_sha: str) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]]]:
@@ -622,7 +691,8 @@ def checkpoint_records(root: Path) -> list[dict[str, Any]]:
                 "operations": {
                     "runs": 1,
                     "jobs": len(jobs),
-                    "retries": max(0, run["run_attempt"] - 1),
+                    "workflow_prior_attempts": run["run_attempt"] - 1,
+                    "retries": unknown("Tentativas do workflow não são retries do controlador."),
                     "subprocesses": {
                         "status": "UNKNOWN",
                         "reason": "o run oficial não instrumenta processos transitivos",
@@ -631,9 +701,7 @@ def checkpoint_records(root: Path) -> list[dict[str, Any]]:
                         "status": "UNKNOWN",
                         "reason": "chamadas GitHub não são instrumentadas pelo workflow",
                     },
-                    "suite_errors": (
-                        0 if run["conclusion"] == "success" and summary["status"] == "observed" else "UNKNOWN"
-                    ),
+                    "suite_errors": unknown("Conclusão do workflow não demonstra contagem de erros do runner."),
                     "denominator": "casos do JUnit e resumo do pytest do run exato",
                 },
             },
@@ -644,7 +712,7 @@ def checkpoint_records(root: Path) -> list[dict[str, Any]]:
                     "name": artifact["name"],
                     "size_in_bytes": artifact["size_in_bytes"],
                     "expired": artifact["expired"],
-                    "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote",
+                    **artifact_metadata(artifact),
                 }
                 for artifact in artifacts
             ],
@@ -653,10 +721,15 @@ def checkpoint_records(root: Path) -> list[dict[str, Any]]:
             "comparable": False,
             "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente",
         })
+    for row in records:
+        row['attribution']['operations']['denominator_identity'] = denominator_identity(row)
+        row['metric_coverage'] = metric_coverage()
     return records
 
 
 def capture(root: Path) -> None:
+    if (root / SNAPSHOTS).exists():
+        raise ValueError("snapshot congelado: recaptura exige disposição explícita; use --verify-origins")
     origins = fetch_issues(SOURCE_REPOSITORY, ORIGINS)
     epics = fetch_issues(SOURCE_REPOSITORY, EPICS)
     destinations = fetch_issues(DESTINATION_REPOSITORY, (2, 3))
@@ -699,12 +772,13 @@ def capture(root: Path) -> None:
                 "main_paths": paths,
                 "main_tests": tests,
                 "obligations": [item["id"] for item in source["obligations"]],
+                "obligation_details": obligation_details(source),
                 "disposition": status,
                 "rationale": rationale,
                 "approval": "not-transferred",
             })
     matrix_payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "captured_at": captured_at,
         "parent": f"{DESTINATION_REPOSITORY}#2",
         "target": f"{DESTINATION_REPOSITORY}#3",
@@ -712,7 +786,7 @@ def capture(root: Path) -> None:
         "rows": matrix_rows,
     }
     checkpoint_payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "captured_at": captured_at,
         "target": f"{DESTINATION_REPOSITORY}#3",
         "historical_cohort": "skill@34cd305 / CI 46415950120",
@@ -732,9 +806,9 @@ def validate_hashes(snapshots: dict[str, Any]) -> None:
         raise ValueError("source-snapshots: origins, epics e destination_issues devem ser arrays")
     if len(origins) != 49 or {row["number"] for row in origins} != set(ORIGINS):
         raise ValueError("source-snapshots: inventário de 49 origens diverge")
-    if {row["number"] for row in epics} != set(EPICS):
+    if len(epics) != 2 or {row["number"] for row in epics} != set(EPICS):
         raise ValueError("source-snapshots: as duas épicas históricas são obrigatórias")
-    if {row["number"] for row in destinations} != {2, 3}:
+    if len(destinations) != 2 or {row["number"] for row in destinations} != {2, 3}:
         raise ValueError("source-snapshots: #2 e #3 são obrigatórias")
     for row in origins + epics + destinations:
         body = row.get("body")
@@ -745,12 +819,24 @@ def validate_hashes(snapshots: dict[str, Any]) -> None:
             raise ValueError(f"source-snapshots: hash do corpo diverge em #{row.get('number')}")
         if len(body_text.encode("utf-8")) != body.get("utf8_bytes"):
             raise ValueError(f"source-snapshots: bytes do corpo divergem em #{row.get('number')}")
-        for comment in row.get("comments", []):
+        comments = row.get("comments", [])
+        comment_ids = [comment["id"] for comment in comments]
+        if len(comment_ids) != len(set(comment_ids)):
+            raise ValueError("source-snapshots: comentário duplicado")
+        for comment in comments:
             comment_text = decoded(str(comment.get("body_base64", "")))
+            if len(comment_text.encode("utf-8")) != comment.get("utf8_bytes"):
+                raise ValueError("source-snapshots: bytes do comentário divergem")
             if sha256_text(comment_text) != comment.get("sha256"):
                 raise ValueError(
                     f"source-snapshots: hash do comentário {comment.get('id')} diverge em #{row.get('number')}"
                 )
+        extracted = extract_obligations(row["number"], body_text, [
+            {"databaseId": c["id"], "body": decoded(c["body_base64"])} for c in comments])
+        expected = [{**{k: v for k, v in item.items() if k != "text"},
+                     "text_base64": encoded(item["text"])} for item in extracted]
+        if row.get("obligations") != expected:
+            raise ValueError("source-snapshots: obrigações extraídas divergem do texto congelado")
         ids = [item.get("id") for item in row.get("obligations", [])]
         if len(ids) != len(set(ids)):
             raise ValueError(f"source-snapshots: obrigação duplicada em #{row['number']}")
@@ -766,6 +852,11 @@ def validate_matrix(root: Path, snapshots: dict[str, Any], matrix: dict[str, Any
     seen = [row.get("source_number") for row in rows]
     if len(seen) != len(set(seen)) or set(seen) != set(ORIGINS):
         raise ValueError("obligation-matrix: origem duplicada, omitida ou desconhecida")
+    if matrix.get("schema_version") != 2 or matrix.get("captured_at") != snapshots.get("captured_at"):
+        raise ValueError("obligation-matrix: versão ou corte temporal divergente")
+    base_sha = CHECKPOINTS_DEFINITION[-1][2]
+    identity = {"head_sha": base_sha, "tree_sha": git(root, "rev-parse", f"{base_sha}^{{tree}}")}
+    evidence = {owner: evidence_rows(root, owner, base_sha) for owner in OWNER_MAP}
     sources = {row["number"]: row for row in snapshots["origins"]}
     expected_owner = {number: owner for owner, numbers in OWNER_MAP.items() for number in numbers}
     for row in rows:
@@ -775,32 +866,64 @@ def validate_matrix(root: Path, snapshots: dict[str, Any], matrix: dict[str, Any
             raise ValueError(f"obligation-matrix: owner incorreto para #{number}")
         if row.get("approval") != "not-transferred":
             raise ValueError(f"obligation-matrix: aprovação histórica transferida em #{number}")
-        source_obligations = {item["id"] for item in sources[number]["obligations"]}
-        if set(row.get("obligations", [])) != source_obligations:
+        source = sources[number]
+        source_fields = {"source": f"{SOURCE_REPOSITORY}#{number}", "source_state": source["state"],
+                         "source_updated_at": source["updated_at"], "source_body_sha256": source["body"]["sha256"],
+                         "specification_version": source["specification_version"],
+                         "historical_references": source["historical_references"]}
+        if any(row.get(key) != value for key, value in source_fields.items()):
+            raise ValueError(f"obligation-matrix: origem ou snapshot divergente em #{number}")
+        if row.get("main_identity") != identity:
+            raise ValueError(f"obligation-matrix: identidade da base divergente em #{number}")
+        if row.get("obligations") != [item["id"] for item in source["obligations"]]:
             raise ValueError(f"obligation-matrix: cobertura de obrigações diverge em #{number}")
-        for item in [*row.get("main_paths", []), *row.get("main_tests", [])]:
-            relative = item.get("path")
-            if not isinstance(relative, str) or not (root / relative).exists():
-                raise ValueError(f"obligation-matrix: evidência ausente: {relative}")
+        paths, tests = evidence[owner]
+        if row.get("main_paths") != paths or row.get("main_tests") != tests:
+            raise ValueError(f"obligation-matrix: blob ou evidência da base divergente em #{number}")
+        status, rationale = disposition(owner, number)
+        if row.get("disposition") != status or row.get("rationale") != rationale:
+            raise ValueError(f"obligation-matrix: disposição não demonstrada em #{number}")
+        if row.get("obligation_details") != obligation_details(source):
+            raise ValueError(f"obligation-matrix: disposição individual divergente em #{number}")
 
 
 def validate_checkpoints(root: Path, checkpoints: dict[str, Any]) -> None:
     rows = checkpoints.get("checkpoints")
     if not isinstance(rows, list) or [row.get("id") for row in rows] != ["B0", "B1", "G0"]:
         raise ValueError("baseline-checkpoints: ordem B0/B1/G0 obrigatória")
-    for row, definition in zip(rows, CHECKPOINTS_DEFINITION, strict=True):
-        checkpoint_id, _, expected_sha = definition
+    if checkpoints.get("schema_version") != 2 or checkpoints.get("historical_comparison") != "not-automatic":
+        raise ValueError("baseline-checkpoints: versão ou comparação inválida")
+    seen_jobs: set[int] = set()
+    seen_artifacts: set[int] = set()
+    for row, definition, expected_run in zip(rows, CHECKPOINTS_DEFINITION, RUN_IDS, strict=True):
+        checkpoint_id, expected_cohort, expected_sha = definition
         identity = row.get("identity", {})
         if checkpoint_id in {"B0", "B1", "G0"} and identity.get("subject_sha") != expected_sha:
             raise ValueError(f"baseline-checkpoints: SHA divergente em {checkpoint_id}")
         if identity.get("tree_sha") != git(root, "rev-parse", f"{expected_sha}^{{tree}}"):
             raise ValueError(f"baseline-checkpoints: tree divergente em {checkpoint_id}")
-        if row.get("cohort") == checkpoints.get("historical_cohort"):
+        if row.get("cohort") != expected_cohort or row.get("cohort") == checkpoints.get("historical_cohort"):
             raise ValueError(f"baseline-checkpoints: coorte histórica misturada em {checkpoint_id}")
         if row.get("workflow", {}).get("status") != "completed":
             raise ValueError(f"baseline-checkpoints: run incompleto em {checkpoint_id}")
         if not isinstance(row.get("jobs"), list) or not row["jobs"]:
             raise ValueError(f"baseline-checkpoints: jobs ausentes em {checkpoint_id}")
+        workflow = row["workflow"]
+        if workflow.get("run_id") != expected_run or workflow.get("attempt") != 1:
+            raise ValueError("baseline-checkpoints: run ou tentativa stale")
+        for job in row["jobs"]:
+            job_id = job.get("id")
+            if type(job_id) is not int or job_id in seen_jobs:
+                raise ValueError("baseline-checkpoints: job duplicado ou inválido")
+            seen_jobs.add(job_id)
+        for artifact in row.get("artifacts", []):
+            artifact_id = artifact.get("id")
+            if type(artifact_id) is not int or artifact_id in seen_artifacts:
+                raise ValueError("baseline-checkpoints: artefato duplicado ou inválido")
+            seen_artifacts.add(artifact_id)
+            metadata = artifact_metadata(artifact)
+            if any(artifact.get(key) != value for key, value in metadata.items()):
+                raise ValueError("baseline-checkpoints: proveniência de digest inválida")
         attribution = row.get("attribution")
         if not isinstance(attribution, dict):
             raise ValueError(f"baseline-checkpoints: atribuição ausente em {checkpoint_id}")
@@ -813,15 +936,27 @@ def validate_checkpoints(root: Path, checkpoints: dict[str, Any]) -> None:
         operations = attribution.get("operations", {})
         if "denominator" not in operations or not operations.get("denominator"):
             raise ValueError(f"baseline-checkpoints: denominador ausente em {checkpoint_id}")
-        for unknown in (operations.get("subprocesses"), operations.get("github_operations")):
-            if not isinstance(unknown, dict) or unknown.get("status") != "UNKNOWN" or not unknown.get("reason"):
+        if operations.get("denominator_identity") != denominator_identity(row):
+            raise ValueError("baseline-checkpoints: identidade do denominador divergente")
+        if operations.get("runs") != 1 or operations.get("jobs") != len(row["jobs"]) or operations.get("workflow_prior_attempts") != 0:
+            raise ValueError("baseline-checkpoints: contagem de operações divergente")
+        if attribution.get("suite") != {"kind": "operation", "status": "observed", "run_id": expected_run, "attempt": 1}:
+            raise ValueError("baseline-checkpoints: atribuição stale")
+        if fixture_flows.get("not_observed_in_run") is not True:
+            raise ValueError("baseline-checkpoints: fixture misturada à operação")
+        if row.get("metric_coverage") != metric_coverage():
+            raise ValueError("baseline-checkpoints: cobertura de métricas UNKNOWN divergente")
+        for missing in (operations.get("subprocesses"), operations.get("github_operations"),
+                        operations.get("retries"), operations.get("suite_errors")):
+            if not isinstance(missing, dict) or missing.get("status") != "UNKNOWN" or not missing.get("reason"):
                 raise ValueError(f"baseline-checkpoints: indisponibilidade não justificada em {checkpoint_id}")
         if not isinstance(row.get("material_inputs"), list) or not row["material_inputs"]:
             raise ValueError(f"baseline-checkpoints: configuração ausente em {checkpoint_id}")
         metrics = row.get("metrics", {})
         if metrics.get("status") == "observed":
             required = ("passed", "subtests", "pytest_seconds")
-            if any(not isinstance(metrics.get(key), (int, float)) for key in required):
+            if any(type(metrics.get(key)) not in (int, float) or not math.isfinite(metrics[key]) or metrics[key] < 0
+                   for key in required) or any(type(metrics.get(key)) is not int for key in ("passed", "subtests")):
                 raise ValueError(f"baseline-checkpoints: métricas incompletas em {checkpoint_id}")
         elif not isinstance(metrics.get("reason"), str) or not metrics["reason"].strip():
             raise ValueError(f"baseline-checkpoints: UNKNOWN sem causa em {checkpoint_id}")
@@ -841,16 +976,34 @@ def validate(root: Path) -> None:
     )
 
 
+def verify_origins(root: Path) -> None:
+    """Read back the 53 public sources; refuse drift without rewriting snapshots."""
+    frozen = load_snapshots(root)
+    validate_hashes(frozen)
+    for key, repo, numbers, kind in (
+        ("origins", SOURCE_REPOSITORY, ORIGINS, "origin"),
+        ("epics", SOURCE_REPOSITORY, EPICS, "epic"),
+        ("destination_issues", DESTINATION_REPOSITORY, (2, 3), "destination"),
+    ):
+        live = [normalize_snapshot(issue, kind=kind) for issue in fetch_issues(repo, numbers)]
+        if live != frozen[key]:
+            raise ValueError(f"source-snapshots: drift externo em {repo}; requer disposição explícita")
+    print("governance-baseline: readback das 53 fontes sem divergência")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=str(ROOT))
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--capture", action="store_true")
     action.add_argument("--check", action="store_true")
+    action.add_argument("--verify-origins", action="store_true")
     args = parser.parse_args()
     root = Path(args.root).resolve()
     if args.capture:
         capture(root)
+    elif args.verify_origins:
+        verify_origins(root)
     else:
         validate(root)
     return 0
