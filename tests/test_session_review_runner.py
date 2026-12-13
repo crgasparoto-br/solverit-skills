@@ -1500,7 +1500,9 @@ def test_native_audit_transport_is_read_only_from_authenticated_base(
     assert seen[0][2] == identity["base_sha"]
 
 
-@pytest.mark.parametrize("changed_readback", [None, "fingerprint", "receipt-number", "check-number", "app-number"])
+@pytest.mark.parametrize("changed_readback", [
+    None, "fingerprint", "receipt-number", "check-number", "app-number",
+])
 def test_terminal_check_readback_controls_origin_record(tmp_path, monkeypatch, capsys, changed_readback):
     head = "a" * 40
     backend = EventBackend(head, {})
@@ -1549,6 +1551,59 @@ def test_terminal_check_readback_controls_origin_record(tmp_path, monkeypatch, c
     assert backend.check["external_id"] == receipt["fingerprint"]
     assert backend.check["head_sha"] == head
     assert backend.check["details_url"].endswith("/actions/runs/4321")
+
+
+def test_terminal_check_readback_requires_two_bounded_exact_observations(monkeypatch):
+    head = "a" * 40
+    receipt = {
+        "schema_version": 1,
+        "fingerprint": "f" * 64,
+        "identity": {"head_sha": head},
+    }
+    expected = runner.canonical(receipt).decode()
+    observations = [
+        {"id": 42, "app": {"id": 15368}, "name": runner.CHECK_NAME,
+         "head_sha": head, "status": "completed", "conclusion": "success",
+         "external_id": "stale", "output": {"text": "{}"}},
+        {"id": 42, "app": {"id": 15368}, "name": runner.CHECK_NAME,
+         "head_sha": head, "status": "completed", "conclusion": "success",
+         "external_id": receipt["fingerprint"], "output": {"text": expected}},
+    ]
+    calls = []
+
+    def api(path, **_kwargs):
+        calls.append(path)
+        return observations.pop(0)
+
+    monkeypatch.setattr(runner, "api", api)
+    observed, raw = runner.authenticated_terminal_check("owner/repo", 42, head, receipt)
+    assert observed["external_id"] == receipt["fingerprint"]
+    assert raw == runner.canonical(receipt)
+    assert calls == ["/repos/owner/repo/check-runs/42"] * 2
+
+
+def test_terminal_check_readback_never_accepts_two_stale_observations(monkeypatch):
+    head = "a" * 40
+    receipt = {
+        "schema_version": 1,
+        "fingerprint": "f" * 64,
+        "identity": {"head_sha": head},
+    }
+    stale = {
+        "id": 42, "app": {"id": 15368}, "name": runner.CHECK_NAME,
+        "head_sha": head, "status": "completed", "conclusion": "success",
+        "external_id": "stale", "output": {"text": "{}"},
+    }
+    calls = []
+
+    def api(path, **_kwargs):
+        calls.append(path)
+        return stale
+
+    monkeypatch.setattr(runner, "api", api)
+    with pytest.raises(ValueError, match="terminal review check could not be authenticated"):
+        runner.authenticated_terminal_check("owner/repo", 42, head, receipt)
+    assert len(calls) == 2
 
 
 @pytest.mark.parametrize("case", ["reviewed", "missing-independent-review",
