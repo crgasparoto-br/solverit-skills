@@ -1,0 +1,815 @@
+#!/usr/bin/env python3
+"""Capture and validate the immutable governance dossier for issue #3."""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import unicodedata
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+DOSSIER = Path("docs") / "governance"
+SNAPSHOTS = DOSSIER / "source-snapshots.json"
+MATRIX = DOSSIER / "obligation-matrix.json"
+CHECKPOINTS = DOSSIER / "baseline-checkpoints.json"
+SOURCE_REPOSITORY = "crgasparoto-br/skill"
+DESTINATION_REPOSITORY = "crgasparoto-br/solverskills"
+GITHUB_HOST = base64.b64decode("Z2l0aHViLmNvbQ==").decode("ascii")
+EPICS = (212, 244)
+SHA = re.compile(r"[0-9a-f]{40}\Z")
+MAX_INPUT = 64 * 1024 * 1024
+
+OWNER_MAP: dict[int, tuple[int, ...]] = {
+    1: (119, 114, 127, 318),
+    3: (245, 88),
+    4: (314,),
+    5: (198, 301, 305, 321, 225, 238),
+    6: (186, 188, 159, 295, 171, 281, 175),
+    7: (194, 243, 304, 125, 110, 95, 154),
+    8: (112, 241),
+    9: (209, 282),
+    10: (167, 169, 173, 79),
+    11: (246, 183),
+    12: (247, 288),
+    13: (248, 179),
+    14: (191, 213, 214),
+    15: (215, 216),
+    16: (66, 235, 237),
+}
+ORIGINS = tuple(number for numbers in OWNER_MAP.values() for number in numbers)
+
+EVIDENCE_MAP: dict[int, dict[str, tuple[str, ...]]] = {
+    1: {
+        "paths": (
+            "AGENTS.md",
+            "docs/SECURITY.md",
+            "docs/WEB_INDEPENDENT_AUDIT.md",
+            ".github/main-branch-review-policy.json",
+            "scripts/observe_main_pr.py",
+        ),
+        "tests": ("tests/test_observe_main_pr.py", "tests/test_main_native_session_route.py"),
+    },
+    3: {
+        "paths": (
+            "entregar-issue/scripts/report_controller_baseline.py",
+            "entregar-issue/references/controller-baseline-history.json",
+            "entregar-issue/references/controller-baseline-g0.json",
+            "scripts/measure_controller_baseline_ci.py",
+        ),
+        "tests": ("entregar-issue/tests/test_controller_baseline.py", "tests/test_validation_parity.py"),
+    },
+    4: {
+        "paths": (
+            "entregar-issue/references/controller-loop-protocol.md",
+            "entregar-issue/references/controller-execution-efficiency.md",
+            "entregar-issue/references/controller-single-invocation.md",
+        ),
+        "tests": ("entregar-issue/tests/test_controller_state_tools.py",),
+    },
+    5: {
+        "paths": (
+            "entregar-issue/references/handoff.md",
+            "entregar-issue/references/implementation-entrega.md",
+            "auditar-issue/references/handoff.md",
+        ),
+        "tests": ("tests/test_main_evidence_packet.py", "tests/test_publish_actions_handoff.py"),
+    },
+    6: {
+        "paths": (
+            "scripts/verify_session_review.py",
+            "scripts/session_review.py",
+            "scripts/session_review_github.py",
+            "docs/WEB_INDEPENDENT_AUDIT.md",
+        ),
+        "tests": ("tests/test_session_review_runner.py", "tests/test_session_review_fork_point.py"),
+    },
+    7: {
+        "paths": (
+            "entregar-issue/references/implementation-workflow.md",
+            "entregar-issue/references/critical-closure-gates.md",
+            "entregar-issue/references/controller-loop-protocol.md",
+        ),
+        "tests": ("entregar-issue/tests/test_adversarial_regressions.py",),
+    },
+    8: {
+        "paths": (
+            "config/hygiene-policy.json",
+            "scripts/validate_hygiene.py",
+            "entregar-issue/references/controller-evidence-contract.md",
+        ),
+        "tests": ("tests/test_test_governance.py", "tests/test_main_evidence_isolation.py"),
+    },
+    9: {
+        "paths": (
+            "entregar-issue/scripts/report_controller_baseline.py",
+            "baseline-facts.json",
+            "baseline-identity.json",
+            "junit.xml",
+        ),
+        "tests": ("entregar-issue/tests/test_controller_baseline.py",),
+    },
+    10: {
+        "paths": (
+            ".github/workflows/validate.yml",
+            ".github/workflows/controller-baseline.yml",
+            "scripts/validate_workflow_classification.py",
+        ),
+        "tests": ("tests/test_validation_parity.py", "tests/test_workflow_classification.py"),
+    },
+    11: {
+        "paths": (
+            "entregar-issue/references/controller-execution-efficiency.md",
+            "entregar-issue/references/input-parser-gate.md",
+            "entregar-issue/references/controller-loop-protocol.md",
+        ),
+        "tests": ("entregar-issue/tests/test_controller_input_parser_controls.py",),
+    },
+    12: {
+        "paths": (
+            "entregar-issue/references/controller-adversarial-evidence.md",
+            "auditar-issue/references/adversarial-review.md",
+        ),
+        "tests": ("entregar-issue/tests/test_adversarial_regressions.py",),
+    },
+    13: {
+        "paths": (
+            "entregar-issue/references/controller-baseline-history.json",
+            "entregar-issue/references/controller-baseline-cohorts.json",
+            "baseline.json",
+        ),
+        "tests": ("entregar-issue/tests/test_controller_baseline.py",),
+    },
+    14: {
+        "paths": (
+            "design-interface/SKILL.md",
+            "design-interface/references/design-system-contract.md",
+            "entregar-issue/references/visual-gate.md",
+        ),
+        "tests": ("design-interface/tests/test_design_system_resolution.py",),
+    },
+    15: {
+        "paths": (
+            "design-interface/references/accessibility.md",
+            "design-interface/references/visual-validation.md",
+            "auditar-issue/references/visual-acceptance.md",
+        ),
+        "tests": ("design-interface/tests/test_visual_validation.py",),
+    },
+    16: {
+        "paths": (
+            "adapters",
+            "integrations/github-audit-mcp",
+            "docs/RELEASE.md",
+            "scripts/validate_adapters.py",
+        ),
+        "tests": ("tests/test_adapters.py", "integrations/github-audit-mcp/test_operational_check.py"),
+    },
+}
+
+CHECKPOINTS_DEFINITION = (
+    ("B0", "bootstrap-before-pr-17", "5fda9e8a2dca0024976959dcd1089128460d46d1"),
+    ("B1", "post-pr-17", "bb518ef9cd95ab10cd45138b38234c2a9742e7d8"),
+    ("G0", "pre-issue-3", "3d33ec49e9a9b0028831a535e22614575cbfb5a3"),
+)
+CHECKPOINT_MATERIAL_INPUTS = (
+    "config/context-budget.json",
+    "pytest.ini",
+    ".github/workflows/validate.yml",
+    "scripts/measure_controller_baseline_ci.py",
+    "entregar-issue/scripts/report_controller_baseline.py",
+    "entregar-issue/references/controller-baseline-flows.json",
+)
+
+NORMATIVE_HEADINGS = (
+    "escopo",
+    "requisitos",
+    "requisitos funcionais",
+    "requisitos nao funcionais",
+    "criterios de aceite",
+    "criterio complementar",
+    "invariantes",
+    "seguranca",
+    "entregaveis",
+    "marcos obrigatorios",
+    "regras de prontidao",
+    "acceptance criteria",
+    "scope",
+    "requirements",
+    "functional requirements",
+    "security",
+)
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    raw = path.read_bytes()
+    if len(raw) > MAX_INPUT:
+        raise ValueError(f"{path}: entrada excede {MAX_INPUT} bytes")
+    try:
+        value = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"{path}: JSON inválido: {exc}") from exc
+    if not isinstance(value, dict):
+        raise ValueError(f"{path}: raiz deve ser objeto")
+    return value
+
+
+def write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def sha256_text(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def encoded(text: str) -> str:
+    return base64.b64encode(text.encode("utf-8")).decode("ascii")
+
+
+def decoded(value: str) -> str:
+    try:
+        return base64.b64decode(value, validate=True).decode("utf-8")
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise ValueError("source-snapshots: conteúdo Base64 inválido") from exc
+
+
+def normalize(value: str) -> str:
+    text = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def run_json(command: list[str], *, input_text: str | None = None) -> Any:
+    result = subprocess.run(
+        command, cwd=ROOT, check=False, capture_output=True, text=True, input=input_text, timeout=180,
+    )
+    if result.returncode:
+        message = (result.stderr or result.stdout).strip()
+        raise RuntimeError(f"comando falhou ({result.returncode}): {' '.join(command[:4])}: {message}")
+    try:
+        return json.loads(result.stdout)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"saída JSON inválida de {' '.join(command[:4])}") from exc
+
+
+def graph_query(repository: str, numbers: tuple[int, ...]) -> str:
+    owner, name = repository.split("/", 1)
+    fields = """
+      number title url state body createdAt updatedAt closedAt
+      author { login }
+      comments(first:100) {
+        totalCount
+        pageInfo { hasNextPage endCursor }
+        nodes { databaseId url body createdAt updatedAt author { login } authorAssociation }
+      }
+    """
+    aliases = "\n".join(
+        f"i{number}: issue(number: {number}) {{ {fields} }}" for number in numbers
+    )
+    return f"""query {{
+      repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{
+        {aliases}
+      }}
+    }}"""
+
+
+def fetch_issues(repository: str, numbers: tuple[int, ...]) -> list[dict[str, Any]]:
+    payload = run_json(["gh", "api", "graphql", "-f", f"query={graph_query(repository, numbers)}"])
+    data = payload.get("data", {}).get("repository")
+    if not isinstance(data, dict):
+        raise RuntimeError(f"GitHub não devolveu o repositório {repository}")
+    issues = []
+    for number in numbers:
+        issue = data.get(f"i{number}")
+        if not isinstance(issue, dict):
+            raise RuntimeError(f"issue ausente no inventário: {repository}#{number}")
+        page = issue["comments"]
+        if page["pageInfo"]["hasNextPage"]:
+            raise RuntimeError(f"issue {repository}#{number} excede 100 comentários no snapshot")
+        issues.append(issue)
+    return issues
+
+
+def is_obligation_list_line(line: str) -> bool:
+    return bool(re.match(r"^\s*(?:[-*+]|\d+[.)]|-\s\[[ xX]\])\s+\S", line))
+
+
+def extract_obligations(issue_number: int, body: str, comments: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    sources = [("body", body)] + [(f"comment:{comment['databaseId']}", comment["body"]) for comment in comments]
+    obligations: list[dict[str, Any]] = []
+    for location, text in sources:
+        active = False
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
+            if line.startswith("#"):
+                heading = normalize(re.sub(r"^#+\s*", "", line))
+                active = any(heading.startswith(item) for item in NORMATIVE_HEADINGS)
+                continue
+            if active and is_obligation_list_line(line):
+                cleaned = re.sub(r"^\s*(?:-\s\[[ xX]\]|[-*+]|\d+[.)])\s+", "", line).strip()
+                if cleaned:
+                    obligations.append({
+                        "id": f"OBS-{issue_number}-{len(obligations) + 1:03d}",
+                        "source_location": location,
+                        "text": cleaned,
+                        "sha256": sha256_text(cleaned),
+                    })
+    return obligations
+
+
+def references_from_text(text: str) -> dict[str, list[str]]:
+    github = re.escape(GITHUB_HOST)
+    prefix = "https://" + github
+    return {
+        "pull_requests": sorted(set(re.findall(
+            prefix + r"/crgasparoto-br/skill/pull/\d+", text,
+        ))),
+        "commits": sorted(set(re.findall(r"\b[0-9a-f]{40}\b", text))),
+        "runs": sorted(set(re.findall(
+            prefix + r"/crgasparoto-br/skill/actions/runs/\d+", text,
+        ))),
+        "artifacts": sorted(set(re.findall(
+            prefix + r"/crgasparoto-br/skill/actions/(?:runs/\d+/artifacts/|artifacts/)\d+",
+            text,
+        ))),
+    }
+
+
+def normalize_snapshot(issue: dict[str, Any], *, kind: str) -> dict[str, Any]:
+    comments = issue["comments"]["nodes"]
+    text = "\n".join([issue.get("body") or "", *(comment.get("body") or "" for comment in comments)])
+    body = issue.get("body") or ""
+    captured_comments = []
+    for comment in comments:
+        comment_body = comment.get("body") or ""
+        captured_comments.append({
+            "id": str(comment["databaseId"]),
+            "url": comment["url"],
+            "created_at": comment["createdAt"],
+            "updated_at": comment["updatedAt"],
+            "author": (comment.get("author") or {}).get("login"),
+            "association": comment["authorAssociation"],
+            "classification": (
+                "owner-normative-comment"
+                if comment["authorAssociation"] in {"OWNER", "MEMBER", "COLLABORATOR"}
+                else "external-context-comment"
+            ),
+            "sha256": sha256_text(comment_body),
+            "utf8_bytes": len(comment_body.encode("utf-8")),
+            "body_base64": encoded(comment_body),
+        })
+    number = int(issue["number"])
+    match = list(re.finditer(r"specification_version:\s*(\d+)", body))
+    return {
+        "kind": kind,
+        "repository": SOURCE_REPOSITORY if kind != "destination" else DESTINATION_REPOSITORY,
+        "number": number,
+        "url": issue["url"],
+        "title": issue["title"],
+        "state": issue["state"].lower(),
+        "author": (issue.get("author") or {}).get("login"),
+        "created_at": issue["createdAt"],
+        "updated_at": issue["updatedAt"],
+        "closed_at": issue.get("closedAt"),
+        "specification_version": int(match[-1].group(1)) if match else 1,
+        "body": {
+            "sha256": sha256_text(body),
+            "utf8_bytes": len(body.encode("utf-8")),
+            "text_base64": encoded(body),
+        },
+        "comments": captured_comments,
+        "normative_comments": [
+            comment["id"] for comment in captured_comments
+            if comment["classification"] == "owner-normative-comment"
+        ],
+        "obligations": [
+            {
+                **{key: value for key, value in obligation.items() if key != "text"},
+                "text_base64": encoded(obligation["text"]),
+            }
+            for obligation in extract_obligations(number, body, comments)
+        ],
+        "historical_references": references_from_text(text),
+    }
+
+
+def git(root: Path, *arguments: str) -> str:
+    result = subprocess.run(
+        ["git", "-C", str(root), *arguments], check=False, capture_output=True, text=True, timeout=60,
+    )
+    if result.returncode:
+        raise RuntimeError(f"git {' '.join(arguments)}: {(result.stderr or result.stdout).strip()}")
+    return result.stdout.strip()
+
+
+def evidence_rows(root: Path, owner: int, base_sha: str) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    rows: list[dict[str, str]] = []
+    tests: list[dict[str, str]] = []
+    for kind, paths in (("path", EVIDENCE_MAP[owner]["paths"]), ("test", EVIDENCE_MAP[owner]["tests"])):
+        for relative in paths:
+            absolute = root / relative
+            if not absolute.exists():
+                continue
+            try:
+                blob = git(root, "rev-parse", f"{base_sha}:{relative}")
+            except RuntimeError:
+                blob = "UNKNOWN"
+            item = {
+                "path": relative,
+                "blob_sha": blob,
+                "url": (
+                    "https://" + GITHUB_HOST + "/" + DESTINATION_REPOSITORY
+                    + f"/blob/{base_sha}/{relative}"
+                    if blob != "UNKNOWN" else "UNKNOWN"
+                ),
+                "kind": kind,
+            }
+            (tests if kind == "test" else rows).append(item)
+    return rows, tests
+
+
+def disposition(owner: int, issue: int) -> tuple[str, str]:
+    if issue == 88:
+        return "not-planned", "arquitetura VPS/orquestrador vedada; preservar decisão e escrita mínima"
+    if issue == 175:
+        return "deferred-opt-in", "alternativa histórica opt-in fora do caminho crítico"
+    if issue == 318:
+        return "historical-consultation", "diagnóstico apenas consultivo, sem transferência de parecer"
+    if owner == 1:
+        return "integrated-owner-scope", "material da autoridade integrado; aceite individual permanece no owner #1"
+    if owner == 3 and issue == 245:
+        return "integrated-baseline", "controles e relatório herdados; checkpoints B0/B1/G0 são a reconciliação desta entrega"
+    return f"residual-owner-{owner}", f"owner primário #{owner}; nenhuma aprovação da origem é transferida"
+
+
+def fetch_run(repository: str, head_sha: str) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]]]:
+    runs = run_json([
+        "gh", "api", "-X", "GET",
+        f"repos/{repository}/actions/runs?head_sha={head_sha}&per_page=100",
+    ])
+    matches = [run for run in runs.get("workflow_runs", []) if run.get("name") == "Validate skills"]
+    if len(matches) != 1:
+        raise RuntimeError(f"esperado um único Validate skills para {head_sha}; encontrados {len(matches)}")
+    run = matches[0]
+    jobs = run_json(["gh", "api", f"repos/{repository}/actions/runs/{run['id']}/jobs?per_page=100"])
+    artifacts = run_json(["gh", "api", f"repos/{repository}/actions/runs/{run['id']}/artifacts?per_page=100"])
+    return run, jobs, artifacts.get("artifacts", [])
+
+
+def run_log_summary(run_id: int) -> dict[str, Any]:
+    result = subprocess.run(
+        ["gh", "run", "view", str(run_id), "--repo", DESTINATION_REPOSITORY, "--log"],
+        cwd=ROOT, check=False, capture_output=True, text=True, timeout=180,
+    )
+    if result.returncode:
+        return {"status": "UNKNOWN", "reason": f"logs indisponíveis (exit {result.returncode})"}
+    pattern = re.compile(r"(\d+) passed,.*?(\d+) subtests? passed in ([0-9.]+)s")
+    matches = list(pattern.finditer(result.stdout))
+    if not matches:
+        return {"status": "UNKNOWN", "reason": "resumo pytest não encontrado no log oficial"}
+    last = matches[-1]
+    return {
+        "status": "observed",
+        "passed": int(last.group(1)),
+        "subtests": int(last.group(2)),
+        "pytest_seconds": float(last.group(3)),
+    }
+
+
+def material_inputs(root: Path, head_sha: str) -> list[dict[str, str]]:
+    rows = []
+    for relative in CHECKPOINT_MATERIAL_INPUTS:
+        result = subprocess.run(
+            ["git", "-C", str(root), "show", f"{head_sha}:{relative}"],
+            check=False, capture_output=True, timeout=60,
+        )
+        if result.returncode:
+            rows.append({
+                "path": relative,
+                "status": "UNKNOWN",
+                "reason": f"blob ausente no checkpoint {head_sha}",
+            })
+            continue
+        rows.append({
+            "path": relative,
+            "status": "observed",
+            "sha256": hashlib.sha256(result.stdout).hexdigest(),
+            "url": (
+                "https://" + GITHUB_HOST + "/" + DESTINATION_REPOSITORY
+                + f"/blob/{head_sha}/{relative}"
+            ),
+        })
+    return rows
+
+
+def checkpoint_records(root: Path) -> list[dict[str, Any]]:
+    records = []
+    for checkpoint_id, cohort, head_sha in CHECKPOINTS_DEFINITION:
+        run, jobs_payload, artifacts = fetch_run(DESTINATION_REPOSITORY, head_sha)
+        jobs = jobs_payload.get("jobs", [])
+        started = datetime.fromisoformat(run["run_started_at"])
+        updated = datetime.fromisoformat(run["updated_at"])
+        summary = run_log_summary(int(run["id"]))
+        created = datetime.fromisoformat(run["created_at"])
+        queue_seconds = max(0.0, (started - created).total_seconds())
+        records.append({
+            "id": checkpoint_id,
+            "cohort": cohort,
+            "phase": "pre-intervention" if checkpoint_id == "G0" else "historical-original",
+            "identity": {
+                "repository": DESTINATION_REPOSITORY,
+                "subject_sha": head_sha,
+                "tree_sha": git(root, "rev-parse", f"{head_sha}^{{tree}}"),
+                "base_branch": "main",
+            },
+            "workflow": {
+                "name": run["name"],
+                "run_id": run["id"],
+                "run_url": (
+                    "https://" + GITHUB_HOST + "/" + DESTINATION_REPOSITORY
+                    + f"/actions/runs/{run['id']}"
+                ),
+                "event": run["event"],
+                "attempt": run["run_attempt"],
+                "status": run["status"],
+                "conclusion": run["conclusion"],
+                "started_at": run["run_started_at"],
+                "updated_at": run["updated_at"],
+                "wall_seconds": (updated - started).total_seconds(),
+                "created_at": run["created_at"],
+                "queue_seconds": queue_seconds,
+            },
+            "jobs": [
+                {
+                    "id": job["id"],
+                    "name": job["name"],
+                    "conclusion": job["conclusion"],
+                    "started_at": job["started_at"],
+                    "completed_at": job["completed_at"],
+                    "steps": len(job.get("steps", [])),
+                }
+                for job in jobs
+            ],
+            "metrics": summary,
+            "attribution": {
+                "suite": {
+                    "kind": "operation",
+                    "status": "observed",
+                    "run_id": run["id"],
+                    "attempt": run["run_attempt"],
+                },
+                "fixture_flows": {
+                    "status": "fixture-reference",
+                    "source": "entregar-issue/references/controller-baseline-flows.json",
+                    "scenarios": ["normal", "remediation", "resume", "recoverable-failure", "limit"],
+                    "not_observed_in_run": True,
+                },
+                "operations": {
+                    "runs": 1,
+                    "jobs": len(jobs),
+                    "retries": max(0, run["run_attempt"] - 1),
+                    "subprocesses": {
+                        "status": "UNKNOWN",
+                        "reason": "o run oficial não instrumenta processos transitivos",
+                    },
+                    "github_operations": {
+                        "status": "UNKNOWN",
+                        "reason": "chamadas GitHub não são instrumentadas pelo workflow",
+                    },
+                    "suite_errors": (
+                        0 if run["conclusion"] == "success" and summary["status"] == "observed" else "UNKNOWN"
+                    ),
+                    "denominator": "casos do JUnit e resumo do pytest do run exato",
+                },
+            },
+            "material_inputs": material_inputs(root, head_sha),
+            "artifacts": [
+                {
+                    "id": artifact["id"],
+                    "name": artifact["name"],
+                    "size_in_bytes": artifact["size_in_bytes"],
+                    "expired": artifact["expired"],
+                    "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote",
+                }
+                for artifact in artifacts
+            ],
+            "mode": "fixture-versus-operation-separated",
+            "provenance": "observed-original-run",
+            "comparable": False,
+            "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente",
+        })
+    return records
+
+
+def capture(root: Path) -> None:
+    origins = fetch_issues(SOURCE_REPOSITORY, ORIGINS)
+    epics = fetch_issues(SOURCE_REPOSITORY, EPICS)
+    destinations = fetch_issues(DESTINATION_REPOSITORY, (2, 3))
+    captured_at = datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    origin_rows = [normalize_snapshot(issue, kind="origin") for issue in origins]
+    epic_rows = [normalize_snapshot(issue, kind="epic") for issue in epics]
+    destination_rows = [normalize_snapshot(issue, kind="destination") for issue in destinations]
+    base_sha = CHECKPOINTS_DEFINITION[-1][2]
+    snapshot_payload = {
+        "schema_version": 1,
+        "captured_at": captured_at,
+        "source_repository": SOURCE_REPOSITORY,
+        "destination_repository": DESTINATION_REPOSITORY,
+        "origin_count": len(origin_rows),
+        "epic_count": len(epic_rows),
+        "origins": origin_rows,
+        "epics": epic_rows,
+        "destination_issues": destination_rows,
+    }
+    matrix_rows = []
+    snapshots_by_number = {row["number"]: row for row in origin_rows}
+    for owner, source_numbers in sorted(OWNER_MAP.items()):
+        paths, tests = evidence_rows(root, owner, base_sha)
+        for source_number in source_numbers:
+            source = snapshots_by_number[source_number]
+            status, rationale = disposition(owner, source_number)
+            matrix_rows.append({
+                "source": f"{SOURCE_REPOSITORY}#{source_number}",
+                "source_number": source_number,
+                "source_state": source["state"],
+                "source_updated_at": source["updated_at"],
+                "source_body_sha256": source["body"]["sha256"],
+                "specification_version": source["specification_version"],
+                "destination_owner": f"{DESTINATION_REPOSITORY}#{owner}",
+                "historical_references": source["historical_references"],
+                "main_identity": {
+                    "head_sha": base_sha,
+                    "tree_sha": git(root, "rev-parse", f"{base_sha}^{{tree}}"),
+                },
+                "main_paths": paths,
+                "main_tests": tests,
+                "obligations": [item["id"] for item in source["obligations"]],
+                "disposition": status,
+                "rationale": rationale,
+                "approval": "not-transferred",
+            })
+    matrix_payload = {
+        "schema_version": 1,
+        "captured_at": captured_at,
+        "parent": f"{DESTINATION_REPOSITORY}#2",
+        "target": f"{DESTINATION_REPOSITORY}#3",
+        "origin_count": len(matrix_rows),
+        "rows": matrix_rows,
+    }
+    checkpoint_payload = {
+        "schema_version": 1,
+        "captured_at": captured_at,
+        "target": f"{DESTINATION_REPOSITORY}#3",
+        "historical_cohort": "skill@34cd305 / CI 46415950120",
+        "historical_comparison": "not-automatic",
+        "checkpoints": checkpoint_records(root),
+    }
+    write_json(root / SNAPSHOTS, snapshot_payload)
+    write_json(root / MATRIX, matrix_payload)
+    write_json(root / CHECKPOINTS, checkpoint_payload)
+
+
+def validate_hashes(snapshots: dict[str, Any]) -> None:
+    origins = snapshots.get("origins")
+    epics = snapshots.get("epics")
+    destinations = snapshots.get("destination_issues")
+    if not all(isinstance(value, list) for value in (origins, epics, destinations)):
+        raise ValueError("source-snapshots: origins, epics e destination_issues devem ser arrays")
+    if len(origins) != 49 or {row["number"] for row in origins} != set(ORIGINS):
+        raise ValueError("source-snapshots: inventário de 49 origens diverge")
+    if {row["number"] for row in epics} != set(EPICS):
+        raise ValueError("source-snapshots: as duas épicas históricas são obrigatórias")
+    if {row["number"] for row in destinations} != {2, 3}:
+        raise ValueError("source-snapshots: #2 e #3 são obrigatórias")
+    for row in origins + epics + destinations:
+        body = row.get("body")
+        if not isinstance(body, dict):
+            raise ValueError(f"source-snapshots: hash do corpo diverge em #{row.get('number')}")
+        body_text = decoded(str(body.get("text_base64", "")))
+        if sha256_text(body_text) != body.get("sha256"):
+            raise ValueError(f"source-snapshots: hash do corpo diverge em #{row.get('number')}")
+        if len(body_text.encode("utf-8")) != body.get("utf8_bytes"):
+            raise ValueError(f"source-snapshots: bytes do corpo divergem em #{row.get('number')}")
+        for comment in row.get("comments", []):
+            comment_text = decoded(str(comment.get("body_base64", "")))
+            if sha256_text(comment_text) != comment.get("sha256"):
+                raise ValueError(
+                    f"source-snapshots: hash do comentário {comment.get('id')} diverge em #{row.get('number')}"
+                )
+        ids = [item.get("id") for item in row.get("obligations", [])]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"source-snapshots: obrigação duplicada em #{row['number']}")
+        for obligation in row.get("obligations", []):
+            if sha256_text(decoded(str(obligation.get("text_base64", "")))) != obligation.get("sha256"):
+                raise ValueError(f"source-snapshots: hash de obrigação diverge em #{row['number']}")
+
+
+def validate_matrix(root: Path, snapshots: dict[str, Any], matrix: dict[str, Any]) -> None:
+    rows = matrix.get("rows")
+    if not isinstance(rows, list) or len(rows) != 49:
+        raise ValueError("obligation-matrix: deve haver exatamente 49 linhas")
+    seen = [row.get("source_number") for row in rows]
+    if len(seen) != len(set(seen)) or set(seen) != set(ORIGINS):
+        raise ValueError("obligation-matrix: origem duplicada, omitida ou desconhecida")
+    sources = {row["number"]: row for row in snapshots["origins"]}
+    expected_owner = {number: owner for owner, numbers in OWNER_MAP.items() for number in numbers}
+    for row in rows:
+        number = row["source_number"]
+        owner = expected_owner[number]
+        if row.get("destination_owner") != f"{DESTINATION_REPOSITORY}#{owner}":
+            raise ValueError(f"obligation-matrix: owner incorreto para #{number}")
+        if row.get("approval") != "not-transferred":
+            raise ValueError(f"obligation-matrix: aprovação histórica transferida em #{number}")
+        source_obligations = {item["id"] for item in sources[number]["obligations"]}
+        if set(row.get("obligations", [])) != source_obligations:
+            raise ValueError(f"obligation-matrix: cobertura de obrigações diverge em #{number}")
+        for item in [*row.get("main_paths", []), *row.get("main_tests", [])]:
+            relative = item.get("path")
+            if not isinstance(relative, str) or not (root / relative).exists():
+                raise ValueError(f"obligation-matrix: evidência ausente: {relative}")
+
+
+def validate_checkpoints(root: Path, checkpoints: dict[str, Any]) -> None:
+    rows = checkpoints.get("checkpoints")
+    if not isinstance(rows, list) or [row.get("id") for row in rows] != ["B0", "B1", "G0"]:
+        raise ValueError("baseline-checkpoints: ordem B0/B1/G0 obrigatória")
+    for row, definition in zip(rows, CHECKPOINTS_DEFINITION, strict=True):
+        checkpoint_id, _, expected_sha = definition
+        identity = row.get("identity", {})
+        if checkpoint_id in {"B0", "B1", "G0"} and identity.get("subject_sha") != expected_sha:
+            raise ValueError(f"baseline-checkpoints: SHA divergente em {checkpoint_id}")
+        if identity.get("tree_sha") != git(root, "rev-parse", f"{expected_sha}^{{tree}}"):
+            raise ValueError(f"baseline-checkpoints: tree divergente em {checkpoint_id}")
+        if row.get("cohort") == checkpoints.get("historical_cohort"):
+            raise ValueError(f"baseline-checkpoints: coorte histórica misturada em {checkpoint_id}")
+        if row.get("workflow", {}).get("status") != "completed":
+            raise ValueError(f"baseline-checkpoints: run incompleto em {checkpoint_id}")
+        if not isinstance(row.get("jobs"), list) or not row["jobs"]:
+            raise ValueError(f"baseline-checkpoints: jobs ausentes em {checkpoint_id}")
+        attribution = row.get("attribution")
+        if not isinstance(attribution, dict):
+            raise ValueError(f"baseline-checkpoints: atribuição ausente em {checkpoint_id}")
+        fixture_flows = attribution.get("fixture_flows", {})
+        scenarios = set(fixture_flows.get("scenarios", []))
+        if fixture_flows.get("status") != "fixture-reference" or not {
+            "normal", "remediation", "resume", "recoverable-failure", "limit",
+        }.issubset(scenarios):
+            raise ValueError(f"baseline-checkpoints: cenários de fluxo incompletos em {checkpoint_id}")
+        operations = attribution.get("operations", {})
+        if "denominator" not in operations or not operations.get("denominator"):
+            raise ValueError(f"baseline-checkpoints: denominador ausente em {checkpoint_id}")
+        for unknown in (operations.get("subprocesses"), operations.get("github_operations")):
+            if not isinstance(unknown, dict) or unknown.get("status") != "UNKNOWN" or not unknown.get("reason"):
+                raise ValueError(f"baseline-checkpoints: indisponibilidade não justificada em {checkpoint_id}")
+        if not isinstance(row.get("material_inputs"), list) or not row["material_inputs"]:
+            raise ValueError(f"baseline-checkpoints: configuração ausente em {checkpoint_id}")
+        metrics = row.get("metrics", {})
+        if metrics.get("status") == "observed":
+            required = ("passed", "subtests", "pytest_seconds")
+            if any(not isinstance(metrics.get(key), (int, float)) for key in required):
+                raise ValueError(f"baseline-checkpoints: métricas incompletas em {checkpoint_id}")
+        elif not isinstance(metrics.get("reason"), str) or not metrics["reason"].strip():
+            raise ValueError(f"baseline-checkpoints: UNKNOWN sem causa em {checkpoint_id}")
+
+
+def validate(root: Path) -> None:
+    snapshots = read_json(root / SNAPSHOTS)
+    matrix = read_json(root / MATRIX)
+    checkpoints = read_json(root / CHECKPOINTS)
+    validate_hashes(snapshots)
+    validate_matrix(root, snapshots, matrix)
+    validate_checkpoints(root, checkpoints)
+    print(
+        "governance-baseline: OK "
+        f"origins={len(snapshots['origins'])} epics={len(snapshots['epics'])} "
+        f"checkpoints={len(checkpoints['checkpoints'])}"
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", default=str(ROOT))
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--capture", action="store_true")
+    action.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    root = Path(args.root).resolve()
+    if args.capture:
+        capture(root)
+    else:
+        validate(root)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
+        print(f"governance-baseline: {exc}", file=sys.stderr)
+        raise SystemExit(1) from exc

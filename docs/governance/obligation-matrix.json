@@ -1,0 +1,4137 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-13T14:10:37Z",
+  "parent": "crgasparoto-br/solverskills#2",
+  "target": "crgasparoto-br/solverskills#3",
+  "origin_count": 49,
+  "rows": [
+    {
+      "source": "crgasparoto-br/skill#119",
+      "source_number": 119,
+      "source_state": "open",
+      "source_updated_at": "2026-12-11T23:14:27Z",
+      "source_body_sha256": "ffc65b4ba81926687c7fb45942ccefed14451323fcbfa0e4fe7738eec4354ea6",
+      "specification_version": 5,
+      "destination_owner": "crgasparoto-br/solverskills#1",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/118",
+          "https://github.com/crgasparoto-br/skill/pull/120",
+          "https://github.com/crgasparoto-br/skill/pull/123",
+          "https://github.com/crgasparoto-br/skill/pull/155",
+          "https://github.com/crgasparoto-br/skill/pull/170",
+          "https://github.com/crgasparoto-br/skill/pull/192",
+          "https://github.com/crgasparoto-br/skill/pull/193",
+          "https://github.com/crgasparoto-br/skill/pull/200",
+          "https://github.com/crgasparoto-br/skill/pull/204",
+          "https://github.com/crgasparoto-br/skill/pull/210",
+          "https://github.com/crgasparoto-br/skill/pull/211",
+          "https://github.com/crgasparoto-br/skill/pull/220",
+          "https://github.com/crgasparoto-br/skill/pull/221",
+          "https://github.com/crgasparoto-br/skill/pull/224",
+          "https://github.com/crgasparoto-br/skill/pull/226",
+          "https://github.com/crgasparoto-br/skill/pull/227",
+          "https://github.com/crgasparoto-br/skill/pull/228",
+          "https://github.com/crgasparoto-br/skill/pull/229",
+          "https://github.com/crgasparoto-br/skill/pull/230",
+          "https://github.com/crgasparoto-br/skill/pull/232",
+          "https://github.com/crgasparoto-br/skill/pull/233",
+          "https://github.com/crgasparoto-br/skill/pull/234",
+          "https://github.com/crgasparoto-br/skill/pull/236",
+          "https://github.com/crgasparoto-br/skill/pull/239",
+          "https://github.com/crgasparoto-br/skill/pull/240",
+          "https://github.com/crgasparoto-br/skill/pull/242",
+          "https://github.com/crgasparoto-br/skill/pull/249",
+          "https://github.com/crgasparoto-br/skill/pull/251",
+          "https://github.com/crgasparoto-br/skill/pull/320",
+          "https://github.com/crgasparoto-br/skill/pull/322",
+          "https://github.com/crgasparoto-br/skill/pull/325"
+        ],
+        "commits": [
+          "0130507714b25d0495747581a1ac68497662f518",
+          "025e7e64f852802675b7fcb3c38eb90ae783245c",
+          "04140f144e2b7cb2f0348d658dd2b0abbdb0b6ae",
+          "05c09fc431caee96dc1dab130786896b2dc34f32",
+          "0761fa0f3fda81bec1f14a3e357f0af3eb4d6dfb",
+          "07e298fa8cbbe753366d8e554f9e4d0ad10f93d5",
+          "088acf9725ef238a40ecca001dad705597d32dda",
+          "09871f60e3af435556281906d6f08144f5519d2d",
+          "09b76a754e98b7f0f9d5e50849590df8613d3c63",
+          "0cb5cbe77219ed5c817fcc1ed1202c40202a7c68",
+          "0d5cde421834c14e19a49ce7663b9933e0dc926f",
+          "0e7ad534729598ed0df6bc5163ccb626669feae3",
+          "105c5d3ff0593fb4da6e9316f533e746624c008e",
+          "1124edbc243752e3b8c06fc64222d4198af243ee",
+          "136a9743f98f2a154daa6e7cb6ae8342ac55a6f6",
+          "138175df8fdd968db3ef5c5589ff95dc28cb464c",
+          "13915a03386854421450cd9804f4723e609db526",
+          "1391f49468ac72d260d753fe4f73f9a3f89531ce",
+          "14059d763d114d709432336a6a1155c850730532",
+          "15069fd625b93efe8e3e04817dbd4258daab5eff",
+          "17e3c8eb1a8db6dabfef82d74d5ce799ddcae883",
+          "18919f88427477740f9060d97127f6f8391b0650",
+          "1fa2141344ff35ccfff4080a01ff56f4fb7e0fbb",
+          "219279807befaa35b35b9cdd47a1266f81d80ca6",
+          "22895dc108150e0674d61b6af5da99a0d147bdc0",
+          "2366dd6da7ac9d8c5defe9b40f53dd3c4a0c650f",
+          "240f7beab4bb37d9c34d1b57f98027051d919deb",
+          "24d674f76cce7442ce72bfba6e9fd835503b2316",
+          "274448b31c52a7014ccb6217181558e35adf866f",
+          "2813df8758773e882c5c2e9e6849a80af8138d00",
+          "285ecef2c43d0544575707869da23d3454b4cd84",
+          "28f676c71f66f0fd5a172236475617cd85cdd53a",
+          "29b95ff4f3fbf6505015344b4221fc170a834d92",
+          "2b4e13b317936e78b516ef5ea1b4c37bfecce6e8",
+          "2b93611605dd1b9e905f9eda949333ed22e79cf9",
+          "2ba3cb7a5ae30a55b6a08895801642abb90a5e83",
+          "2e1340257133032ade445f853bbb3501fa5b66e6",
+          "2ed92440133c81c194c3e0366a03eb14089882fc",
+          "2ee50f7897b52de61558eb64416403f1bcbdd9f6",
+          "3023406ec091ca03897e9ec545d90eda93ac7d7d",
+          "3189dbe5f407d7eeac7fa6966bf0e6680fc8e6f6",
+          "31e873e60b9c9e639002b1723c385ed5eeddba0b",
+          "32590cfe6c40955ca984ee57f6ffc4e01c0720ae",
+          "3331c04e46dd25cfa8847da2f3745f56f3c0dc05",
+          "34cd305bec95ff6de2065aa127550796dce22906",
+          "3550273f29075e11b38035ab67d04a730cd3a391",
+          "3620cafe8b8468e6496213a11dc2d49c695ca901",
+          "36a2477c6b07e97e4e6098e03373e3103da2b57c",
+          "39c9cd409a9005144fe6ea5e78981ae78c57cb42",
+          "39d103226bbcf1961b1a2ac247ffae494e1dd279",
+          "3a31f15a6b8fb158ac155105bfade2a46ab68073",
+          "3b8361a3735a1f7e1c22e1e8df9d6d48a49b3c83",
+          "3c49e6d82c23f0d8cf7bee8560330c7a3fbd92c0",
+          "3cd63136fb2ca0e8d294e31361a4a42523a3d912",
+          "3dbdf259dea5a21e27843bd1e39cb5abb3544403",
+          "4013c55aa55ec70dc197e9b8d983b4d5d55d4e54",
+          "40bb54dd257b8f3732b4e252e57d46875491790e",
+          "416653ea7372b7b1e467a84acb77a62a584275ca",
+          "418e5fcc312d90911fd8ec66e2e036b7bebdee43",
+          "41bed16c943627ea398724e282ab0d387c2f619f",
+          "420735df303f68084b654782cfefa533ed4c035c",
+          "4318ffef7fff12d764d6a99f357414344d66622c",
+          "43b2be62658c7908d2253cc6eb73f62abfe8ec3c",
+          "43ba1125cb99d5b3d5227e30109538cc8b4f41c7",
+          "45a12ee7f5c3dc4ea9e9336edeea888b36b8ee80",
+          "45c966223fbd0786af913496bc8c0cc2ef7241ae",
+          "4817bbaa42b103424a077d3721695fa37a8cf790",
+          "4a066eabac5afe16dfcaf540f68f949100f2d8f2",
+          "4a7189455c3722eea09e585bb31b17a7b38469fc",
+          "4a71adfb58712e9eb4b15bfbab7a7e5dbb767254",
+          "4aae2d2b05d75dd50228be673b4985f7d7059138",
+          "4c7b6bfbe57cebf4622f6365b63d52f79387037c",
+          "4db1cbc930ed8a660788cf1c09e0c4750e32d5c9",
+          "4dedfbe6dd45ec49f0343b678953d4667f884e50",
+          "4e570eb168beedcd3c915847e35223b9fae802d2",
+          "520d52d943eb049f04573013c7201073e9dd0e69",
+          "528008f9b366fe81105e0e80745ba22afd495f72",
+          "532a0c011c44a70a92a86d91cd8328386d1d197e",
+          "565611a46ca0336a85634c6d57ecc46d23b56261",
+          "56ea646974fc873f075d58f83cb6467d8ac6b3a3",
+          "579bb1852758ca40beb360af1febf71460e89bf1",
+          "580aec22cd1aabfd71c8c74b9fa9dab7dfd04f66",
+          "5854574382f8820c678874fe4d40f0b94f44e69d",
+          "585662cc1d30a1a16413b6bde5e20e8aa1b92b93",
+          "59406d68c1a6a1def9cb4d4b9998e9d2fe6fcfd6",
+          "5969ddf4651337ef06d62951e79dbf88bd0da69c",
+          "59f213312b6f04ec5d459e8b241ecda64e8fdfe2",
+          "5a348ae4ed5055b5a3f24fd632fc62405e12ace0",
+          "5ac5387e034caaba47c878a65ff7dccf4e115a2e",
+          "5b051684935bd3af410a07f691ccb15a9106ee9c",
+          "5b8bda48a484793aa2ef370c540b338a622987a6",
+          "5e06cc1f115057633b1f82655134ea79ccdabc58",
+          "5e94ce016c85035e86bcfb5988a6e3ff914eb0cc",
+          "5eaf03fc6bb7c87626e7f957e0a5b499e3f0bfdf",
+          "600ee8c821e20a3467cc2f049cf101dd66f835a8",
+          "64060f1cf0ced8fc75327889a7457ec6b345b688",
+          "647104f922ad5747b7c53f5bc762d966b4dd0ad8",
+          "64d518700fb87551d649a3ec3a53bbfde33613f1",
+          "674884cd63dec963d75880b7f184d912d955d3d3",
+          "67afccfe511ce3e968a6e03dc83b244264ddc7da",
+          "67b2a5690dc28e12a1a0b30e8468b05ceda594cd",
+          "68e4dd60d07dcf89d8db1b4649a2434998f3a55d",
+          "68e5bdde1ffdeb8a25bc968699ae2471d56d4c42",
+          "6ab20e4a06572d79ede366ad7201ef720db668e0",
+          "6cdef497d9b36ef00d51e2f7c275007d02e32013",
+          "6db6795e24c7107ed66bb908810b486fca307634",
+          "6e54b1bfac64c9911a27d1bd59af7a61689d9934",
+          "6f212d61bc677210d22f3d72b63bdfd5a9927c2d",
+          "703a07e7845047394b2f6c40b17e593f99a14861",
+          "70b5dfa3cbcdaf45329f6586f30a0d0ff2e3d49d",
+          "7186b5af8625497a962cf4a0eecd12403afe69d5",
+          "72afe24bd8da628850f8b8f5311d554182a8cd86",
+          "72ba6d079838b2d4d6bcd9035049239f32759eb7",
+          "7362c19add2f528cfe956cde3aae73502149ac1b",
+          "73b44b3726d694169d82e4df3c3500243bf6ab1a",
+          "7453a4f6e94e1b44ec4e92ebbd8b08e422820145",
+          "74650685722c884fc24f3b9d3400da1a50177b1f",
+          "7512ab6d5aba1010499fdcb22661acef0290e67b",
+          "7515597753fbae8831b3db8bf33e8b18b51c8123",
+          "754eefc9ea2d8524935a34a4f95f6fbc5e498818",
+          "7809065c0ede54583509208bcadc8b01c6ca5990",
+          "795b349f421d9e296471b1fe5baaab77a4d3381b",
+          "7a73b868cfbc2d059f52d2da0848eab2020aed35",
+          "7d607056ccebb1a31d13743952a9d04b86e06aac",
+          "7d9e0a4bf87133458a67c1e339bf62ef5ad5dffe",
+          "7e67cd72d7e7ee684feefd3817544fd0f62ae38e",
+          "7f26a8d44a204a6eb552f038672396440c55497e",
+          "7fddac59b6a72f93238d28f289dad60814d2cee3",
+          "802510e0dd1387345f32574bc41b0e1aaddff502",
+          "80ab470e1e744fa1f478f372ea4466c3eb579f84",
+          "80d890f5a6a37a3f2f053d018ee183f964e691a5",
+          "8116930d12235af2b3cb354b0d78c1ecadb1b3a0",
+          "81174fd668200d21d708706c9293af1f43fb701e",
+          "81b063617d0f4bfa6a755b963fe4089f65b5ff3e",
+          "842ec7341c10d32629741d9bed6de9a42969cf70",
+          "8474f80d073e9852cfd5e2b112c2f186d4c583e3",
+          "858c248a97225c8942b3512b81db3f6675b4ac9f",
+          "872bec9b2b7153889f5f0501eaaa5449b35981ef",
+          "89af1c05f59be8266dca1339586d857a2ad979f1",
+          "8a567b39195ad350b1b9e82e69c10b0586a6ca5b",
+          "8b97904adc1d8c48888feafe267852cffed7294f",
+          "8c9f8b6e6b8f898c8c7ee2d19307499b67a75cac",
+          "8e869ebbdfcb026aa4d7df5fdbe287785f7d9394",
+          "8f2385927f45182a2f6e7df64b7d7fdeee2b61de",
+          "92f6f02ea396cd66d3310b30cbcc06084413d3d9",
+          "934990da6947db3375a1dcdc364d60ddfec8effc",
+          "93cf58bf3b461654c91184b758cbb0d66b1b7736",
+          "94e552c77a0b8db5ea7ff27e0af2085ae7fe7752",
+          "96255ebce1d342fd68cb18b373187a3d031150d5",
+          "9632a45247f33607addb6da4f7028d2692721a96",
+          "96a4531534a2e0323c286dd1124fc214b09bda43",
+          "97ce50803ab8c0e3db8eabe179d3bd418338238c",
+          "98274a1ee9b8b375c4c5f12c3bfb191697870691",
+          "98cef3fcbf40a1359f77327212e3fe1a3d6c002a",
+          "98db6896e941e213629839b56f3842afb4b3673d",
+          "99c72a7ea69a1f866545de74b9d56048e787b7d8",
+          "9aad9b489eb403a4dd271bd937e0e4ffde7270a5",
+          "9ae3c805ea999594cb2a88813b0decce538fa848",
+          "9b7e3831de65e3c11a45dcf55e191aa6288a30ac",
+          "9ce386192e0829da73237606da6ebd0c874e6689",
+          "9d3b2f0c6afc2b1c8df605d184dbe2ddd0bbf9f5",
+          "9d60afd42ef7231bb552118834aa97c90c467907",
+          "9de50516ea16e56e774e390faa6770826623b3e2",
+          "a0ae50d1d40731f2cf8db4d0871a4d4751f4de7f",
+          "a31b102af20f21f1befdaee2afa07b48000eeb59",
+          "a3baed4f83bab19f8fd756b3a59f3fae3640f5ed",
+          "a515f00a57c20f50f90cf29b6bfdf4ecfff06eea",
+          "a6ad0a77ed5280f4690f134407581f3336c03e2d",
+          "a844e25e551a3019e35e2ed66134ff02638a40f8",
+          "a94e5380acae2486129bde6569dc8d343fe1c6fe",
+          "a9e0ffe42f2611aaee967e023c569d7c008d3d69",
+          "ade349711e1f04d85095966d2020e8759c44c154",
+          "ae51117e76998ee79315a2b70cd7b404b5a56b60",
+          "ae5ffcc52c06b24320561315dd0b71e4b8a154b6",
+          "ae8cfc775b54757840e660535162008e885f311f",
+          "af1589b8ac3ac5da7fb658120f3abd2a666aff25",
+          "aff9cc24ddfa3a5d1b0055257300038b5dc63192",
+          "b2259f82ff2834d20ae5c4c81826793b6932fa85",
+          "b31ea5ed089a34d2568ab3fce5e4160ea710e5e8",
+          "b37dd1b0951b3c698c4cdd6d397d06c0539b8604",
+          "b5fbeb4ea2a479030ff0145addb8c420b5b126f0",
+          "b60b049a477ef0696b9e9ab149985af913d2f350",
+          "b67d29fefbc950bf9eff7ac6bfa3fb9566e7aecb",
+          "b6b11d3242ec35dfec0573acfa1329642f90dc33",
+          "b6d78fb9b0b700b344947a70bc267406787ff3dc",
+          "b8361f7efec28c2370d3fda9a9a8d2e1cef96270",
+          "ba967aeeba10b3e95b0117515a3abd714bdeb6f7",
+          "baf5c9bc258014a4cba7720b771d50778ec37e54",
+          "bb6186dd56611dfa82ffb36d150959c525c45eca",
+          "bd3f6b78d55d1d0e40765266072646b8399a5db3",
+          "bef792ec963c548e124b218decce726cb258f5bd",
+          "bf46fd18e369ed8fa3f99008c52629bbe58f0e76",
+          "bf8d50b11a9820a781fe29b460af7550c1506f6a",
+          "bfd9e309cb907ef71375cd07ec812141ecd8c495",
+          "c239bcc899f8b240097421f601db17bcb861a6f3",
+          "c25835928ea7c91abf19425925fd16902b2c072e",
+          "c281562b98696b03cc344e88a5b46bf964c21826",
+          "c2a560da70357868700ddd7e73069ec293566fec",
+          "c38d717df8fd631a01ad1cabe0b89d34c11fb991",
+          "c49ddc12bcd8a6317f00cf590634cf93765701b9",
+          "c54ed2c50103b76f9b233967ef9d66b27e736549",
+          "c7b2e5b99c48be53c4425bbbdc07dde2bc55a6f6",
+          "c86934198526ea55d25f76f2ce64045a42aeb687",
+          "c88cc476c82527ca6fd272203a986ce0ab4b506d",
+          "c9618e5271bc3c40c1ea9f82c86ae8b857984a30",
+          "ca31a351ee561386b4d57ec34f51cb78e8870b62",
+          "cdac1b9129afb697bf52982e6f2101f0b092cee2",
+          "d0127f46e5aea2754761b065926227bc5a229ee7",
+          "d0de43218ad2b4ccc44b4a2069d1a5e8304b1f27",
+          "d1b934d04dc250bb86042d5663f0b49457aa82dc",
+          "d1c90d205c0ae4ec1377381517fbf324a6e3fb68",
+          "d40ac13df9dc6ce58d6e52ae0f40e5e3cf2f354d",
+          "d526b95e3bfc4a4aa2a18eb176f3f103ec909a42",
+          "d5f2ab1ae83d183e0cf9208218f872c8cd0e92d3",
+          "d60c4bd09204b84026a38ac137ed098f01b3e770",
+          "d676c8f596f2b48c4536276b2c9c9add83fdb701",
+          "d782b54ac221df046307f1c5b683445a6df8eda6",
+          "d97306f8863225375b866855387f7978f9acd9e2",
+          "d9ac74caee2dfffb569ecd46c1b6914c0da307d1",
+          "dbab734ce4af9fca5ee605f03d81e2f0923ee3a1",
+          "dd85310e1948b2364236c63e5ba937a4a1daf27a",
+          "de41923e49e0cc099447a5b3cd69382dc5682bc6",
+          "df148cb374b6cf17f3ff23037eb41dc4e0578b67",
+          "df36feeef41e2c461c8c68103ef7b8b59662ae2d",
+          "e0b097e30a9abb47c10c4132a4e092586ac4932f",
+          "e31a931c14dcad6f0ffdc023cd0902000b381444",
+          "e3c6c1f36b8ed80a27346f9c98bf92d4fea417fb",
+          "e6604e022e9bc1feeac1b8bfda6d29cb244a9507",
+          "e6c025e5770c861782facea19f732a73ced61e30",
+          "e7d5759016df1527b707d482f27bfffb787255ee",
+          "e85eb4905c88749bc2a376fb3762eb54eb6ff19e",
+          "e8e9421b6d5e456dc89514ff94f203917cc1096f",
+          "e99245167d7c7891947103e7cc078a4110884aa0",
+          "e9dff358b84ed02cec76674efa298349cd72184c",
+          "ea4777c2a52472cb294d683a815ab7588be82c1d",
+          "ebf39fa8078ff4d04d6a2b5c57a360cee90e4757",
+          "ec80fe5265f0791d117bc1b713157bacb462023c",
+          "ed3818bdc6163dad29f44cb5da3dff4175a20074",
+          "ef9387d9c86f9c725f8bb94d00425db8ea9a3b85",
+          "f1563f22ee2a2fe9631f6dc5d37cb3c42cbb59c5",
+          "f1dc9d7c50b8371d47a8266e3ad5104c71144883",
+          "f40a5b275718cf4796d571415b06db9227be906f",
+          "f4a2c8d73b4cca2910232e05e094bd84318cfa6f",
+          "f58c9452fc9f9a3ed06d01955ac0c709e9fac9d7",
+          "f5dd4fec41cf3c497851fc6431e1eabaf915904e",
+          "f67074ddc433001e641dfa7aefdf245028eef59e",
+          "f6a178b88a7d146767bf83ccdb25468a4817b81d",
+          "f82553d7d09b661c51165ea627996f7bda362012",
+          "f959173a425a550bef658289ec8e2b47db619c60",
+          "faf3dafebf40a6b776688849c6b44ef6b13f403d",
+          "fb6a4918fd3d8a9636b2b814c7357088fcc1bedb",
+          "fb6d0e7c2cb354578e25fc2ccd7be06b4f0b5888",
+          "fb71aed75bc432f529e6511ec17399f4747a6f98",
+          "fd2fee643a504dfbb389795052c297b479bd1fb9",
+          "fd9162777a708d9481693eb903c73ecd4ad55fe3",
+          "fe33e6f5da07b0aa2f53b9edd58c371d9e823508",
+          "ff8a0a26f879512b48a4cd19079a4c73a995b387",
+          "ff90fa8d4273736d890977f881ed17a59666f5d5",
+          "fff41b694e6c69f10a72f833b1ac5dadc7ff672a"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/39961079004",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39977743316",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40926794561",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40926794583",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40926794629",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40926794782",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41050967550",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41071819698",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41093390112",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41093390118",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41445483217",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46248334011",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46461532321",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46528622498",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46573414906",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46573415274",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48214027785",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48214027809",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48214034403",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48214034415",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48526896764",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48625892217",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48630327095",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48630327157",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48630327217"
+        ],
+        "artifacts": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/46573414906/artifacts/15451562283",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46573415274/artifacts/15451562283"
+        ]
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "AGENTS.md",
+          "blob_sha": "a996ac3b2b5319c14bdc3828791a01b54fe50078",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/AGENTS.md",
+          "kind": "path"
+        },
+        {
+          "path": "docs/SECURITY.md",
+          "blob_sha": "f8021825a1260bd0343f42a63b8f670ac59e7e79",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/SECURITY.md",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        },
+        {
+          "path": ".github/main-branch-review-policy.json",
+          "blob_sha": "ebc6a05531bfb0d6ff7bd18e0541e62d594848fb",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/main-branch-review-policy.json",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/observe_main_pr.py",
+          "blob_sha": "cb10b916c088b7af22c2983e1cbc3e4da8478194",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/observe_main_pr.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_observe_main_pr.py",
+          "blob_sha": "c597117cd0d7ac864173f550ee260669746edcae",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_observe_main_pr.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_main_native_session_route.py",
+          "blob_sha": "3e6f15fff24a97bb73413e2db7c14ae10bf7526f",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_main_native_session_route.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-119-001",
+        "OBS-119-002",
+        "OBS-119-003",
+        "OBS-119-004",
+        "OBS-119-005",
+        "OBS-119-006",
+        "OBS-119-007",
+        "OBS-119-008",
+        "OBS-119-009",
+        "OBS-119-010",
+        "OBS-119-011",
+        "OBS-119-012",
+        "OBS-119-013",
+        "OBS-119-014",
+        "OBS-119-015",
+        "OBS-119-016",
+        "OBS-119-017",
+        "OBS-119-018",
+        "OBS-119-019",
+        "OBS-119-020",
+        "OBS-119-021",
+        "OBS-119-022",
+        "OBS-119-023",
+        "OBS-119-024",
+        "OBS-119-025",
+        "OBS-119-026",
+        "OBS-119-027",
+        "OBS-119-028",
+        "OBS-119-029",
+        "OBS-119-030",
+        "OBS-119-031",
+        "OBS-119-032",
+        "OBS-119-033",
+        "OBS-119-034",
+        "OBS-119-035",
+        "OBS-119-036",
+        "OBS-119-037",
+        "OBS-119-038",
+        "OBS-119-039"
+      ],
+      "disposition": "integrated-owner-scope",
+      "rationale": "material da autoridade integrado; aceite individual permanece no owner #1",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#114",
+      "source_number": 114,
+      "source_state": "open",
+      "source_updated_at": "2026-10-23T12:47:42Z",
+      "source_body_sha256": "654fb9e1ff8230332d9021feaff80be239dc40289d0cc40f199b08cd5f1cb208",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#1",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "AGENTS.md",
+          "blob_sha": "a996ac3b2b5319c14bdc3828791a01b54fe50078",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/AGENTS.md",
+          "kind": "path"
+        },
+        {
+          "path": "docs/SECURITY.md",
+          "blob_sha": "f8021825a1260bd0343f42a63b8f670ac59e7e79",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/SECURITY.md",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        },
+        {
+          "path": ".github/main-branch-review-policy.json",
+          "blob_sha": "ebc6a05531bfb0d6ff7bd18e0541e62d594848fb",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/main-branch-review-policy.json",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/observe_main_pr.py",
+          "blob_sha": "cb10b916c088b7af22c2983e1cbc3e4da8478194",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/observe_main_pr.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_observe_main_pr.py",
+          "blob_sha": "c597117cd0d7ac864173f550ee260669746edcae",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_observe_main_pr.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_main_native_session_route.py",
+          "blob_sha": "3e6f15fff24a97bb73413e2db7c14ae10bf7526f",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_main_native_session_route.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-114-001",
+        "OBS-114-002",
+        "OBS-114-003",
+        "OBS-114-004",
+        "OBS-114-005",
+        "OBS-114-006",
+        "OBS-114-007",
+        "OBS-114-008",
+        "OBS-114-009",
+        "OBS-114-010",
+        "OBS-114-011",
+        "OBS-114-012",
+        "OBS-114-013",
+        "OBS-114-014",
+        "OBS-114-015",
+        "OBS-114-016",
+        "OBS-114-017",
+        "OBS-114-018",
+        "OBS-114-019"
+      ],
+      "disposition": "integrated-owner-scope",
+      "rationale": "material da autoridade integrado; aceite individual permanece no owner #1",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#127",
+      "source_number": 127,
+      "source_state": "open",
+      "source_updated_at": "2026-12-03T01:50:57Z",
+      "source_body_sha256": "62ea4192b3dc89948457a461552e86a7676dca41c15c42c54316aad8420b0c07",
+      "specification_version": 4,
+      "destination_owner": "crgasparoto-br/solverskills#1",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/141",
+          "https://github.com/crgasparoto-br/skill/pull/145",
+          "https://github.com/crgasparoto-br/skill/pull/146",
+          "https://github.com/crgasparoto-br/skill/pull/147",
+          "https://github.com/crgasparoto-br/skill/pull/148",
+          "https://github.com/crgasparoto-br/skill/pull/170"
+        ],
+        "commits": [
+          "11b3e7cdf1a294d6c993e3cd41c35d6a189ee2fd",
+          "15211f62e3ba311e89be92256e2b744a88bdd663",
+          "164f8a43ada901b26742972bcbcbeada1da33272",
+          "23a94549cdf01d07a992b76eb0f18b8c465eda55",
+          "294efb6be474dc304a1bbb146211650dcb268b23",
+          "2ee50f7897b52de61558eb64416403f1bcbdd9f6",
+          "31a7e5b8881d609188ed41c0ddfbde0f7fc9e0dd",
+          "331534706060edb3aea64c8769798a39639d3cac",
+          "3550273f29075e11b38035ab67d04a730cd3a391",
+          "3b311f646619d7fa9b62c6212772d8327dccb9df",
+          "404efb60fdc369a2387e398bf82da0c54079e9b6",
+          "5d6af65fdc36f59786abf823520f1b5eedf6e92e",
+          "6ecde80ef02dc68d5d3e94a639ec37bd74fb193f",
+          "725ce9c2f009607caca2ab01603af853bb0a119d",
+          "7db0dd8fa80ae1a78e2ee811c75335e25e2a7be0",
+          "853dd124645f5a74f973ef5201704db527b5a1d0",
+          "8d27ddd4c022edd487e81d8a4569b51160447059",
+          "a41916485a007fa8a271a274b91bc3c8882f3782",
+          "b0a322ba479d713b28f12b5d1bb274078fbaf826",
+          "b64dbcf4a685e5f5bb73ea81c2b36d510ac1ef7b",
+          "b97ebf7cb130a561a0c56dff533b5d2e93e3c7c1",
+          "bb21afb76aaff88064b2fa19377f2039f2cfdf8c",
+          "bde6d53656f136793d729b490322c8a879530ecf",
+          "cced9aac754acaf51f16c2f54a1b32e76d64a553",
+          "cddadea4db2f4f07b2aff11758b0d92c64c55d82",
+          "d5dd7c911d613e4e8189b3ec8d78c11c0b61edec",
+          "db69f3bfde3b15b4c036d536468fc779cf263455",
+          "dc4546be45737c428ae93b1cd24f71b720f29b43",
+          "dfc4c79334f85b8fe2acc302f9ad8865997a10ad",
+          "e19c481b2a91b4844811ae64bc08c6b56ab425ba",
+          "fd5ff5ab21ea7778413b5d4b4a113ffdd4a07457"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/40567303586",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40567303639",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40567475053",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40567475449",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40567489718",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40568427078",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40568427097",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40568427142",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40577831025",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40578894100",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40578894174",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40732972198",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40732972228",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40732972502",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40759806929",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40760256119",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40760256202",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40760256237",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40761522502",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40761522508",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40761522637",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40761522722",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40762787565",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40762787660",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40762788079",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40769984344",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40769984347",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40769984478",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40771004468",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40771004501",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40771004563",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40774006594",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40774006628",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40774006794",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40776233632",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40776233816",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40777171322",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40810737250",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40810737251"
+        ],
+        "artifacts": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/40777171322/artifacts/12854659001"
+        ]
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "AGENTS.md",
+          "blob_sha": "a996ac3b2b5319c14bdc3828791a01b54fe50078",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/AGENTS.md",
+          "kind": "path"
+        },
+        {
+          "path": "docs/SECURITY.md",
+          "blob_sha": "f8021825a1260bd0343f42a63b8f670ac59e7e79",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/SECURITY.md",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        },
+        {
+          "path": ".github/main-branch-review-policy.json",
+          "blob_sha": "ebc6a05531bfb0d6ff7bd18e0541e62d594848fb",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/main-branch-review-policy.json",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/observe_main_pr.py",
+          "blob_sha": "cb10b916c088b7af22c2983e1cbc3e4da8478194",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/observe_main_pr.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_observe_main_pr.py",
+          "blob_sha": "c597117cd0d7ac864173f550ee260669746edcae",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_observe_main_pr.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_main_native_session_route.py",
+          "blob_sha": "3e6f15fff24a97bb73413e2db7c14ae10bf7526f",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_main_native_session_route.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-127-001",
+        "OBS-127-002",
+        "OBS-127-003",
+        "OBS-127-004",
+        "OBS-127-005",
+        "OBS-127-006",
+        "OBS-127-007",
+        "OBS-127-008",
+        "OBS-127-009",
+        "OBS-127-010",
+        "OBS-127-011",
+        "OBS-127-012",
+        "OBS-127-013",
+        "OBS-127-014",
+        "OBS-127-015",
+        "OBS-127-016",
+        "OBS-127-017",
+        "OBS-127-018",
+        "OBS-127-019",
+        "OBS-127-020",
+        "OBS-127-021",
+        "OBS-127-022"
+      ],
+      "disposition": "integrated-owner-scope",
+      "rationale": "material da autoridade integrado; aceite individual permanece no owner #1",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#318",
+      "source_number": 318,
+      "source_state": "closed",
+      "source_updated_at": "2026-12-10T01:10:30Z",
+      "source_body_sha256": "a8bdbd97d1089741719a942491d36351cbb1aa849fb75282e5c3c47b334eb4d1",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#1",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "AGENTS.md",
+          "blob_sha": "a996ac3b2b5319c14bdc3828791a01b54fe50078",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/AGENTS.md",
+          "kind": "path"
+        },
+        {
+          "path": "docs/SECURITY.md",
+          "blob_sha": "f8021825a1260bd0343f42a63b8f670ac59e7e79",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/SECURITY.md",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        },
+        {
+          "path": ".github/main-branch-review-policy.json",
+          "blob_sha": "ebc6a05531bfb0d6ff7bd18e0541e62d594848fb",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/main-branch-review-policy.json",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/observe_main_pr.py",
+          "blob_sha": "cb10b916c088b7af22c2983e1cbc3e4da8478194",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/observe_main_pr.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_observe_main_pr.py",
+          "blob_sha": "c597117cd0d7ac864173f550ee260669746edcae",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_observe_main_pr.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_main_native_session_route.py",
+          "blob_sha": "3e6f15fff24a97bb73413e2db7c14ae10bf7526f",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_main_native_session_route.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-318-001",
+        "OBS-318-002"
+      ],
+      "disposition": "historical-consultation",
+      "rationale": "diagnóstico apenas consultivo, sem transferência de parecer",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#245",
+      "source_number": 245,
+      "source_state": "open",
+      "source_updated_at": "2026-12-05T02:42:47Z",
+      "source_body_sha256": "966b9542d55a9b60f63034a861196aee08e615b5fc7c6ee3880f4ba243c48ed8",
+      "specification_version": 6,
+      "destination_owner": "crgasparoto-br/solverskills#3",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "0d5cde421834c14e19a49ce7663b9933e0dc926f",
+          "151ac82867dcbe652cb179de97f1a933df3fe3e3",
+          "1dddc79dd7c60289f1bd26065a50bf5e6e20eb65",
+          "22f0b463e7a5e579904dd6211a520321035526f7",
+          "34cd305bec95ff6de2065aa127550796dce22906",
+          "40bb54dd257b8f3732b4e252e57d46875491790e",
+          "520d52d943eb049f04573013c7201073e9dd0e69",
+          "55109d288d75f10f953846369fdf18212f19a570",
+          "585662cc1d30a1a16413b6bde5e20e8aa1b92b93",
+          "647104f922ad5747b7c53f5bc762d966b4dd0ad8",
+          "64d518700fb87551d649a3ec3a53bbfde33613f1",
+          "674884cd63dec963d75880b7f184d912d955d3d3",
+          "8ccc151e5af90f82b405f88d1ac3161e4d562f0d",
+          "934990da6947db3375a1dcdc364d60ddfec8effc",
+          "a24e4208c3cdd2cf1ea452b020cdc52a80e792be",
+          "a2c2a1f4f4fd4d4abcf96737344849f856a1855c",
+          "a515f00a57c20f50f90cf29b6bfdf4ecfff06eea",
+          "ad12fb42b4254ce7c09ca97d7aa05bebff6621c5",
+          "ade349711e1f04d85095966d2020e8759c44c154",
+          "ae5ffcc52c06b24320561315dd0b71e4b8a154b6",
+          "b37dd1b0951b3c698c4cdd6d397d06c0539b8604",
+          "bb6186dd56611dfa82ffb36d150959c525c45eca",
+          "c54ed2c50103b76f9b233967ef9d66b27e736549",
+          "c88cc476c82527ca6fd272203a986ce0ab4b506d",
+          "d1b934d04dc250bb86042d5663f0b49457aa82dc",
+          "de9132227900fcf497df97aec5d0efcac05ad619",
+          "e31a931c14dcad6f0ffdc023cd0902000b381444",
+          "ead8b814f22d9014581c8de40be8b175426d5e86",
+          "ff90fa8d4273736d890977f881ed17a59666f5d5"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/44647861622",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45883338605",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45883338699",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45918292520",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45918292625",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45928825000",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45929850728",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46252397976",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46339077927",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46350020426",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46350020564",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46411288673",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46415950120",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46461532321",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46461532365"
+        ],
+        "artifacts": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/45883338699/artifacts/15148887412",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45918292625/artifacts/15162794336",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45929850728/artifacts/15168806118",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46350020426/artifacts/15346350189",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46411288673/artifacts/15375211195",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46415950120/artifacts/15377237087",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46415950120/artifacts/15377346857",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46461532321/artifacts/15397954053"
+        ]
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/scripts/report_controller_baseline.py",
+          "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/scripts/report_controller_baseline.py",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-baseline-history.json",
+          "blob_sha": "9f0992dbb6bb8cf64a81a2057bff15bca0b0567e",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-baseline-history.json",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-baseline-g0.json",
+          "blob_sha": "5c48cac391a5bff0a4f0a4b2215b77eca3a36f74",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-baseline-g0.json",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/measure_controller_baseline_ci.py",
+          "blob_sha": "d5ec082641f18410b6815d43ecf960eb6e3f4ea9",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/measure_controller_baseline_ci.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "entregar-issue/tests/test_controller_baseline.py",
+          "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/tests/test_controller_baseline.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_validation_parity.py",
+          "blob_sha": "76212a8b846cb32b3e91323e2f2ca866714bf0b0",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_validation_parity.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-245-001",
+        "OBS-245-002",
+        "OBS-245-003",
+        "OBS-245-004",
+        "OBS-245-005",
+        "OBS-245-006",
+        "OBS-245-007",
+        "OBS-245-008",
+        "OBS-245-009",
+        "OBS-245-010",
+        "OBS-245-011",
+        "OBS-245-012",
+        "OBS-245-013",
+        "OBS-245-014",
+        "OBS-245-015",
+        "OBS-245-016",
+        "OBS-245-017",
+        "OBS-245-018",
+        "OBS-245-019",
+        "OBS-245-020",
+        "OBS-245-021",
+        "OBS-245-022",
+        "OBS-245-023",
+        "OBS-245-024",
+        "OBS-245-025",
+        "OBS-245-026",
+        "OBS-245-027",
+        "OBS-245-028",
+        "OBS-245-029",
+        "OBS-245-030",
+        "OBS-245-031",
+        "OBS-245-032",
+        "OBS-245-033",
+        "OBS-245-034",
+        "OBS-245-035"
+      ],
+      "disposition": "integrated-baseline",
+      "rationale": "controles e relatório herdados; checkpoints B0/B1/G0 são a reconciliação desta entrega",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#88",
+      "source_number": 88,
+      "source_state": "closed",
+      "source_updated_at": "2026-11-30T13:17:28Z",
+      "source_body_sha256": "ed8349aae768609400bb0d544c93c453185ce0cfad3d552d5e15277603ef4806",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#3",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/89"
+        ],
+        "commits": [
+          "05c25db925e3ef2038e989c3d40a82b79e8b2e4b",
+          "43237b55c32a2b3d4e31fcef391bf78927897a79",
+          "482f841b090b50237fa6ba02a35cde0015f3dbd3",
+          "4c0f85fe64de237872a64038afc7d13ccffa80e0",
+          "689592cd14b7c60ce4f63ff758d2dffd5ea7bf5a",
+          "8a24494b0d00095eca9552af3997481eb627a716",
+          "8e2f2cce61f2f591f7854aab51bd985d1d17406d"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/scripts/report_controller_baseline.py",
+          "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/scripts/report_controller_baseline.py",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-baseline-history.json",
+          "blob_sha": "9f0992dbb6bb8cf64a81a2057bff15bca0b0567e",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-baseline-history.json",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-baseline-g0.json",
+          "blob_sha": "5c48cac391a5bff0a4f0a4b2215b77eca3a36f74",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-baseline-g0.json",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/measure_controller_baseline_ci.py",
+          "blob_sha": "d5ec082641f18410b6815d43ecf960eb6e3f4ea9",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/measure_controller_baseline_ci.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "entregar-issue/tests/test_controller_baseline.py",
+          "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/tests/test_controller_baseline.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_validation_parity.py",
+          "blob_sha": "76212a8b846cb32b3e91323e2f2ca866714bf0b0",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_validation_parity.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-88-001",
+        "OBS-88-002",
+        "OBS-88-003",
+        "OBS-88-004",
+        "OBS-88-005",
+        "OBS-88-006",
+        "OBS-88-007",
+        "OBS-88-008",
+        "OBS-88-009",
+        "OBS-88-010",
+        "OBS-88-011",
+        "OBS-88-012",
+        "OBS-88-013",
+        "OBS-88-014",
+        "OBS-88-015",
+        "OBS-88-016",
+        "OBS-88-017",
+        "OBS-88-018",
+        "OBS-88-019",
+        "OBS-88-020",
+        "OBS-88-021",
+        "OBS-88-022",
+        "OBS-88-023",
+        "OBS-88-024",
+        "OBS-88-025",
+        "OBS-88-026",
+        "OBS-88-027",
+        "OBS-88-028",
+        "OBS-88-029",
+        "OBS-88-030",
+        "OBS-88-031",
+        "OBS-88-032",
+        "OBS-88-033",
+        "OBS-88-034",
+        "OBS-88-035"
+      ],
+      "disposition": "not-planned",
+      "rationale": "arquitetura VPS/orquestrador vedada; preservar decisão e escrita mínima",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#314",
+      "source_number": 314,
+      "source_state": "open",
+      "source_updated_at": "2026-12-10T19:28:38Z",
+      "source_body_sha256": "0daf6e457e8fda0bd12ad9a201963b2341e762c6509b1251ee57622931f2af4c",
+      "specification_version": 4,
+      "destination_owner": "crgasparoto-br/solverskills#4",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/322"
+        ],
+        "commits": [
+          "36a2477c6b07e97e4e6098e03373e3103da2b57c",
+          "c281562b98696b03cc344e88a5b46bf964c21826"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/48625892217"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/controller-loop-protocol.md",
+          "blob_sha": "95f973da89f70ef000f6d44bb376ca914208edc5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-loop-protocol.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-execution-efficiency.md",
+          "blob_sha": "7f9713ab1b8ce4d81a06776703dd24182c366372",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-execution-efficiency.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-single-invocation.md",
+          "blob_sha": "9f3fce4b8f16a1742c3627392dfce8a4602b7e6b",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-single-invocation.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-314-001",
+        "OBS-314-002",
+        "OBS-314-003",
+        "OBS-314-004",
+        "OBS-314-005",
+        "OBS-314-006",
+        "OBS-314-007",
+        "OBS-314-008",
+        "OBS-314-009",
+        "OBS-314-010",
+        "OBS-314-011",
+        "OBS-314-012",
+        "OBS-314-013",
+        "OBS-314-014",
+        "OBS-314-015",
+        "OBS-314-016",
+        "OBS-314-017",
+        "OBS-314-018",
+        "OBS-314-019",
+        "OBS-314-020",
+        "OBS-314-021",
+        "OBS-314-022",
+        "OBS-314-023",
+        "OBS-314-024",
+        "OBS-314-025",
+        "OBS-314-026",
+        "OBS-314-027",
+        "OBS-314-028",
+        "OBS-314-029",
+        "OBS-314-030",
+        "OBS-314-031",
+        "OBS-314-032",
+        "OBS-314-033",
+        "OBS-314-034",
+        "OBS-314-035",
+        "OBS-314-036",
+        "OBS-314-037",
+        "OBS-314-038",
+        "OBS-314-039",
+        "OBS-314-040",
+        "OBS-314-041",
+        "OBS-314-042",
+        "OBS-314-043",
+        "OBS-314-044",
+        "OBS-314-045",
+        "OBS-314-046",
+        "OBS-314-047",
+        "OBS-314-048"
+      ],
+      "disposition": "residual-owner-4",
+      "rationale": "owner primário #4; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#198",
+      "source_number": 198,
+      "source_state": "open",
+      "source_updated_at": "2026-11-30T21:25:50Z",
+      "source_body_sha256": "6af99afd0c7820f47fee5164f6e031ddfcd89b529cedf052f7b959764ab29065",
+      "specification_version": 4,
+      "destination_owner": "crgasparoto-br/solverskills#5",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/201",
+          "https://github.com/crgasparoto-br/skill/pull/202",
+          "https://github.com/crgasparoto-br/skill/pull/227"
+        ],
+        "commits": [
+          "05b43a4782dca5bb3e98e1314b81609ce89213c9",
+          "05c09fc431caee96dc1dab130786896b2dc34f32",
+          "240f7beab4bb37d9c34d1b57f98027051d919deb",
+          "2b93611605dd1b9e905f9eda949333ed22e79cf9",
+          "2ba3cb7a5ae30a55b6a08895801642abb90a5e83",
+          "3c49e6d82c23f0d8cf7bee8560330c7a3fbd92c0",
+          "49527239de006022371f5ca7044dd1c4d40e87b8",
+          "4afdabed7a2415fae109dd1a50d24267614db4e5",
+          "4c7b6bfbe57cebf4622f6365b63d52f79387037c",
+          "6d16c529a7c266fd36523315ec788fc63c58af53",
+          "7e67cd72d7e7ee684feefd3817544fd0f62ae38e",
+          "92f6f02ea396cd66d3310b30cbcc06084413d3d9",
+          "934990da6947db3375a1dcdc364d60ddfec8effc",
+          "a16af9761e9919ce5569378166ad9ac6474b3adb",
+          "b67d29fefbc950bf9eff7ac6bfa3fb9566e7aecb",
+          "c7b2e5b99c48be53c4425bbbdc07dde2bc55a6f6",
+          "fb71aed75bc432f529e6511ec17399f4747a6f98"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/44599278143",
+          "https://github.com/crgasparoto-br/skill/actions/runs/44600864741",
+          "https://github.com/crgasparoto-br/skill/actions/runs/44612455309",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45415783649",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45415805136",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45415805254",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45415805787",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45447119180",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45447119360",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45818110408",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45822487101",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45824993348",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45824993373",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46461532321"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [],
+      "main_tests": [],
+      "obligations": [
+        "OBS-198-001",
+        "OBS-198-002",
+        "OBS-198-003",
+        "OBS-198-004",
+        "OBS-198-005",
+        "OBS-198-006",
+        "OBS-198-007",
+        "OBS-198-008",
+        "OBS-198-009",
+        "OBS-198-010",
+        "OBS-198-011",
+        "OBS-198-012",
+        "OBS-198-013",
+        "OBS-198-014",
+        "OBS-198-015",
+        "OBS-198-016",
+        "OBS-198-017",
+        "OBS-198-018",
+        "OBS-198-019",
+        "OBS-198-020",
+        "OBS-198-021",
+        "OBS-198-022",
+        "OBS-198-023",
+        "OBS-198-024",
+        "OBS-198-025",
+        "OBS-198-026",
+        "OBS-198-027",
+        "OBS-198-028",
+        "OBS-198-029",
+        "OBS-198-030",
+        "OBS-198-031",
+        "OBS-198-032"
+      ],
+      "disposition": "residual-owner-5",
+      "rationale": "owner primário #5; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#301",
+      "source_number": 301,
+      "source_state": "open",
+      "source_updated_at": "2026-12-07T19:09:47Z",
+      "source_body_sha256": "62b4e74c3e5a78a6189919b75b60aa426c3f11c14dfc0c0a134f713cabaaf56b",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#5",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/300"
+        ],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [],
+      "main_tests": [],
+      "obligations": [
+        "OBS-301-001",
+        "OBS-301-002",
+        "OBS-301-003",
+        "OBS-301-004",
+        "OBS-301-005",
+        "OBS-301-006",
+        "OBS-301-007",
+        "OBS-301-008",
+        "OBS-301-009",
+        "OBS-301-010",
+        "OBS-301-011",
+        "OBS-301-012",
+        "OBS-301-013"
+      ],
+      "disposition": "residual-owner-5",
+      "rationale": "owner primário #5; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#305",
+      "source_number": 305,
+      "source_state": "open",
+      "source_updated_at": "2026-12-08T17:20:45Z",
+      "source_body_sha256": "e6c0a0c7347e3f4fad8cb44f7c08a6b4e881ccc0f9bafb356e36c1c8e1c0d87e",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#5",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "e80b64aa02d1e732e4c1979d87cbe6d758f81d4f"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/48102956197",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48104623277",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48104623446"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [],
+      "main_tests": [],
+      "obligations": [],
+      "disposition": "residual-owner-5",
+      "rationale": "owner primário #5; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#321",
+      "source_number": 321,
+      "source_state": "open",
+      "source_updated_at": "2026-12-10T13:56:42Z",
+      "source_body_sha256": "6e6c1c29b5ae7e2144cd3c5402527e6d4105877ef7034776aae78826d23de912",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#5",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [],
+      "main_tests": [],
+      "obligations": [
+        "OBS-321-001",
+        "OBS-321-002",
+        "OBS-321-003",
+        "OBS-321-004",
+        "OBS-321-005",
+        "OBS-321-006",
+        "OBS-321-007",
+        "OBS-321-008"
+      ],
+      "disposition": "residual-owner-5",
+      "rationale": "owner primário #5; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#225",
+      "source_number": 225,
+      "source_state": "closed",
+      "source_updated_at": "2026-12-01T10:18:03Z",
+      "source_body_sha256": "62f7692ead3661dce1c7baac678df88dd1ae6a6d50b71d9c70c9224dd7dab9cf",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#5",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/233",
+          "https://github.com/crgasparoto-br/skill/pull/249"
+        ],
+        "commits": [
+          "1fa2141344ff35ccfff4080a01ff56f4fb7e0fbb",
+          "520d52d943eb049f04573013c7201073e9dd0e69",
+          "5e94ce016c85035e86bcfb5988a6e3ff914eb0cc",
+          "c88cc476c82527ca6fd272203a986ce0ab4b506d",
+          "e31a931c14dcad6f0ffdc023cd0902000b381444"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [],
+      "main_tests": [],
+      "obligations": [
+        "OBS-225-001",
+        "OBS-225-002",
+        "OBS-225-003",
+        "OBS-225-004",
+        "OBS-225-005",
+        "OBS-225-006",
+        "OBS-225-007",
+        "OBS-225-008",
+        "OBS-225-009",
+        "OBS-225-010",
+        "OBS-225-011",
+        "OBS-225-012"
+      ],
+      "disposition": "residual-owner-5",
+      "rationale": "owner primário #5; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#238",
+      "source_number": 238,
+      "source_state": "closed",
+      "source_updated_at": "2026-12-01T10:07:05Z",
+      "source_body_sha256": "b3f6d3a9e1b96dc261962ebd8d5b34ee716a0bccec576e874f1cd50cc82459c4",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#5",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/251"
+        ],
+        "commits": [
+          "59406d68c1a6a1def9cb4d4b9998e9d2fe6fcfd6",
+          "6e54b1bfac64c9911a27d1bd59af7a61689d9934",
+          "96255ebce1d342fd68cb18b373187a3d031150d5",
+          "9aad9b489eb403a4dd271bd937e0e4ffde7270a5",
+          "c88cc476c82527ca6fd272203a986ce0ab4b506d",
+          "e31a931c14dcad6f0ffdc023cd0902000b381444"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/46621601823",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46621601832"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [],
+      "main_tests": [],
+      "obligations": [
+        "OBS-238-001",
+        "OBS-238-002",
+        "OBS-238-003",
+        "OBS-238-004",
+        "OBS-238-005"
+      ],
+      "disposition": "residual-owner-5",
+      "rationale": "owner primário #5; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#186",
+      "source_number": 186,
+      "source_state": "open",
+      "source_updated_at": "2026-11-09T20:20:32Z",
+      "source_body_sha256": "d8d639da4ca1e4f445c74650bcfbb1348904f315bb73fa5b374faf454f44c1e7",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#6",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/193"
+        ],
+        "commits": [
+          "0e7ad534729598ed0df6bc5163ccb626669feae3",
+          "ff8a0a26f879512b48a4cd19079a4c73a995b387"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/42690644235",
+          "https://github.com/crgasparoto-br/skill/actions/runs/42690644299",
+          "https://github.com/crgasparoto-br/skill/actions/runs/42690644366"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "scripts/verify_session_review.py",
+          "blob_sha": "b64a5bd345f6cab0895e7d3f31854cad378c3606",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/verify_session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review.py",
+          "blob_sha": "a34eae7036caa7f93452ea2478509f7b38f0b5b8",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review_github.py",
+          "blob_sha": "ae44e6e5332fc2a9e78e3944d3938e480389ffe4",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review_github.py",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_session_review_runner.py",
+          "blob_sha": "40a4ad86b8691441f8b0a8be9cd6f17cea325b10",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_runner.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_session_review_fork_point.py",
+          "blob_sha": "1021c506f7be8340d776f4320b4c50f0b486facf",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_fork_point.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-186-001",
+        "OBS-186-002",
+        "OBS-186-003",
+        "OBS-186-004",
+        "OBS-186-005",
+        "OBS-186-006",
+        "OBS-186-007",
+        "OBS-186-008",
+        "OBS-186-009",
+        "OBS-186-010",
+        "OBS-186-011",
+        "OBS-186-012",
+        "OBS-186-013",
+        "OBS-186-014",
+        "OBS-186-015",
+        "OBS-186-016",
+        "OBS-186-017",
+        "OBS-186-018",
+        "OBS-186-019"
+      ],
+      "disposition": "residual-owner-6",
+      "rationale": "owner primário #6; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#188",
+      "source_number": 188,
+      "source_state": "open",
+      "source_updated_at": "2026-11-09T11:01:57Z",
+      "source_body_sha256": "8f97982240b5d4c7f05faac0f0447276dd483fc15e631b2d9807c6a94a25d413",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#6",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "scripts/verify_session_review.py",
+          "blob_sha": "b64a5bd345f6cab0895e7d3f31854cad378c3606",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/verify_session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review.py",
+          "blob_sha": "a34eae7036caa7f93452ea2478509f7b38f0b5b8",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review_github.py",
+          "blob_sha": "ae44e6e5332fc2a9e78e3944d3938e480389ffe4",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review_github.py",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_session_review_runner.py",
+          "blob_sha": "40a4ad86b8691441f8b0a8be9cd6f17cea325b10",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_runner.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_session_review_fork_point.py",
+          "blob_sha": "1021c506f7be8340d776f4320b4c50f0b486facf",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_fork_point.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-188-001",
+        "OBS-188-002",
+        "OBS-188-003",
+        "OBS-188-004",
+        "OBS-188-005",
+        "OBS-188-006",
+        "OBS-188-007",
+        "OBS-188-008",
+        "OBS-188-009",
+        "OBS-188-010",
+        "OBS-188-011",
+        "OBS-188-012",
+        "OBS-188-013",
+        "OBS-188-014",
+        "OBS-188-015",
+        "OBS-188-016",
+        "OBS-188-017"
+      ],
+      "disposition": "residual-owner-6",
+      "rationale": "owner primário #6; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#159",
+      "source_number": 159,
+      "source_state": "open",
+      "source_updated_at": "2026-12-02T22:21:18Z",
+      "source_body_sha256": "02fd63756d83a1131e979f537c1e1e97e632fbbb126d03e825c6f33f1d7e5a10",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#6",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/155",
+          "https://github.com/crgasparoto-br/skill/pull/160"
+        ],
+        "commits": [
+          "157732f968e2752bd0753fb06516721f12b64bb0",
+          "285ecef2c43d0544575707869da23d3454b4cd84",
+          "2ee50f7897b52de61558eb64416403f1bcbdd9f6",
+          "3cd4b81e41fa8f726e7b3567a18c0f96c1fca741",
+          "5c1ea05465e1ea10cc45375202574f96efad922b",
+          "600ee8c821e20a3467cc2f049cf101dd66f835a8",
+          "67b2a5690dc28e12a1a0b30e8468b05ceda594cd",
+          "72240106dd351c5fe4bb049dec733660c25368cd",
+          "89af1c05f59be8266dca1339586d857a2ad979f1",
+          "c9618e5271bc3c40c1ea9f82c86ae8b857984a30",
+          "d882779f51d1d21e09f9ab93d0db64265a8b5cb0"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/41071819698",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41093151612",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41093276894",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41093390112",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41093390116",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41093390118",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41093390438",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41094757870",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41094773471",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41094795403"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "scripts/verify_session_review.py",
+          "blob_sha": "b64a5bd345f6cab0895e7d3f31854cad378c3606",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/verify_session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review.py",
+          "blob_sha": "a34eae7036caa7f93452ea2478509f7b38f0b5b8",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review_github.py",
+          "blob_sha": "ae44e6e5332fc2a9e78e3944d3938e480389ffe4",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review_github.py",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_session_review_runner.py",
+          "blob_sha": "40a4ad86b8691441f8b0a8be9cd6f17cea325b10",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_runner.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_session_review_fork_point.py",
+          "blob_sha": "1021c506f7be8340d776f4320b4c50f0b486facf",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_fork_point.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-159-001",
+        "OBS-159-002",
+        "OBS-159-003",
+        "OBS-159-004",
+        "OBS-159-005"
+      ],
+      "disposition": "residual-owner-6",
+      "rationale": "owner primário #6; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#295",
+      "source_number": 295,
+      "source_state": "open",
+      "source_updated_at": "2026-12-06T15:40:43Z",
+      "source_body_sha256": "22d4c6be7874b7f11db722c804d569f037b22f730d30bd3b9cdeb8a117763433",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#6",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "ce27bd59a8f6f2252ad48ae12998860132a82b08"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "scripts/verify_session_review.py",
+          "blob_sha": "b64a5bd345f6cab0895e7d3f31854cad378c3606",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/verify_session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review.py",
+          "blob_sha": "a34eae7036caa7f93452ea2478509f7b38f0b5b8",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review_github.py",
+          "blob_sha": "ae44e6e5332fc2a9e78e3944d3938e480389ffe4",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review_github.py",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_session_review_runner.py",
+          "blob_sha": "40a4ad86b8691441f8b0a8be9cd6f17cea325b10",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_runner.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_session_review_fork_point.py",
+          "blob_sha": "1021c506f7be8340d776f4320b4c50f0b486facf",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_fork_point.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [],
+      "disposition": "residual-owner-6",
+      "rationale": "owner primário #6; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#171",
+      "source_number": 171,
+      "source_state": "open",
+      "source_updated_at": "2026-11-03T12:33:34Z",
+      "source_body_sha256": "3eaf919d8cb3fc8f90c443707380b0c08e41676edb9b3241ac84f9d37b88e91b",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#6",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/170"
+        ],
+        "commits": [
+          "2ee50f7897b52de61558eb64416403f1bcbdd9f6",
+          "5011a7c4fe56d9e66a8df98ebddeff727e4577f5",
+          "69dba1f0e1725e697b01778517f881ec98014376",
+          "cddadea4db2f4f07b2aff11758b0d92c64c55d82",
+          "de400e0c8dcc32b130b415a2a900355dc5743fc4",
+          "e2167aec658735d5273e496ca73478499f7e868b"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/41445483321",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41446424150",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41580579105"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "scripts/verify_session_review.py",
+          "blob_sha": "b64a5bd345f6cab0895e7d3f31854cad378c3606",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/verify_session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review.py",
+          "blob_sha": "a34eae7036caa7f93452ea2478509f7b38f0b5b8",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review_github.py",
+          "blob_sha": "ae44e6e5332fc2a9e78e3944d3938e480389ffe4",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review_github.py",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_session_review_runner.py",
+          "blob_sha": "40a4ad86b8691441f8b0a8be9cd6f17cea325b10",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_runner.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_session_review_fork_point.py",
+          "blob_sha": "1021c506f7be8340d776f4320b4c50f0b486facf",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_fork_point.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-171-001",
+        "OBS-171-002",
+        "OBS-171-003",
+        "OBS-171-004",
+        "OBS-171-005",
+        "OBS-171-006",
+        "OBS-171-007",
+        "OBS-171-008",
+        "OBS-171-009",
+        "OBS-171-010",
+        "OBS-171-011",
+        "OBS-171-012",
+        "OBS-171-013",
+        "OBS-171-014",
+        "OBS-171-015",
+        "OBS-171-016",
+        "OBS-171-017",
+        "OBS-171-018",
+        "OBS-171-019",
+        "OBS-171-020",
+        "OBS-171-021",
+        "OBS-171-022",
+        "OBS-171-023",
+        "OBS-171-024",
+        "OBS-171-025",
+        "OBS-171-026",
+        "OBS-171-027"
+      ],
+      "disposition": "residual-owner-6",
+      "rationale": "owner primário #6; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#281",
+      "source_number": 281,
+      "source_state": "open",
+      "source_updated_at": "2026-12-04T17:02:26Z",
+      "source_body_sha256": "90e39069e013442dbb6cd4165d78f3a30ab8c4191f65ef40e41993507ff905a2",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#6",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/46963633583",
+          "https://github.com/crgasparoto-br/skill/actions/runs/47005757434",
+          "https://github.com/crgasparoto-br/skill/actions/runs/47369128282",
+          "https://github.com/crgasparoto-br/skill/actions/runs/47369128479"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "scripts/verify_session_review.py",
+          "blob_sha": "b64a5bd345f6cab0895e7d3f31854cad378c3606",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/verify_session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review.py",
+          "blob_sha": "a34eae7036caa7f93452ea2478509f7b38f0b5b8",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review_github.py",
+          "blob_sha": "ae44e6e5332fc2a9e78e3944d3938e480389ffe4",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review_github.py",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_session_review_runner.py",
+          "blob_sha": "40a4ad86b8691441f8b0a8be9cd6f17cea325b10",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_runner.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_session_review_fork_point.py",
+          "blob_sha": "1021c506f7be8340d776f4320b4c50f0b486facf",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_fork_point.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-281-001",
+        "OBS-281-002",
+        "OBS-281-003",
+        "OBS-281-004",
+        "OBS-281-005",
+        "OBS-281-006",
+        "OBS-281-007",
+        "OBS-281-008",
+        "OBS-281-009",
+        "OBS-281-010",
+        "OBS-281-011"
+      ],
+      "disposition": "residual-owner-6",
+      "rationale": "owner primário #6; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#175",
+      "source_number": 175,
+      "source_state": "open",
+      "source_updated_at": "2026-11-30T21:27:08Z",
+      "source_body_sha256": "21813d4173e2713dd0e94048266c0cee937ff96947a0153c0e99aca58116968c",
+      "specification_version": 2,
+      "destination_owner": "crgasparoto-br/solverskills#6",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "scripts/verify_session_review.py",
+          "blob_sha": "b64a5bd345f6cab0895e7d3f31854cad378c3606",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/verify_session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review.py",
+          "blob_sha": "a34eae7036caa7f93452ea2478509f7b38f0b5b8",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review.py",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/session_review_github.py",
+          "blob_sha": "ae44e6e5332fc2a9e78e3944d3938e480389ffe4",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/session_review_github.py",
+          "kind": "path"
+        },
+        {
+          "path": "docs/WEB_INDEPENDENT_AUDIT.md",
+          "blob_sha": "fb617eceecf56882ec5d872e320ceb68a8634404",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/WEB_INDEPENDENT_AUDIT.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_session_review_runner.py",
+          "blob_sha": "40a4ad86b8691441f8b0a8be9cd6f17cea325b10",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_runner.py",
+          "kind": "test"
+        },
+        {
+          "path": "tests/test_session_review_fork_point.py",
+          "blob_sha": "1021c506f7be8340d776f4320b4c50f0b486facf",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_session_review_fork_point.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-175-001",
+        "OBS-175-002",
+        "OBS-175-003",
+        "OBS-175-004",
+        "OBS-175-005",
+        "OBS-175-006",
+        "OBS-175-007",
+        "OBS-175-008",
+        "OBS-175-009",
+        "OBS-175-010",
+        "OBS-175-011",
+        "OBS-175-012",
+        "OBS-175-013",
+        "OBS-175-014",
+        "OBS-175-015",
+        "OBS-175-016",
+        "OBS-175-017",
+        "OBS-175-018",
+        "OBS-175-019",
+        "OBS-175-020",
+        "OBS-175-021",
+        "OBS-175-022",
+        "OBS-175-023",
+        "OBS-175-024",
+        "OBS-175-025",
+        "OBS-175-026",
+        "OBS-175-027",
+        "OBS-175-028",
+        "OBS-175-029",
+        "OBS-175-030",
+        "OBS-175-031",
+        "OBS-175-032",
+        "OBS-175-033",
+        "OBS-175-034",
+        "OBS-175-035",
+        "OBS-175-036",
+        "OBS-175-037",
+        "OBS-175-038",
+        "OBS-175-039",
+        "OBS-175-040",
+        "OBS-175-041",
+        "OBS-175-042",
+        "OBS-175-043",
+        "OBS-175-044",
+        "OBS-175-045",
+        "OBS-175-046",
+        "OBS-175-047",
+        "OBS-175-048",
+        "OBS-175-049",
+        "OBS-175-050",
+        "OBS-175-051",
+        "OBS-175-052",
+        "OBS-175-053"
+      ],
+      "disposition": "deferred-opt-in",
+      "rationale": "alternativa histórica opt-in fora do caminho crítico",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#194",
+      "source_number": 194,
+      "source_state": "open",
+      "source_updated_at": "2026-11-29T08:57:52Z",
+      "source_body_sha256": "9fc25688db422364dd031b45420843cab081cca092f00732b7b28dd718f41d47",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#7",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/240"
+        ],
+        "commits": [
+          "08baf2d131ab29e75b127cd180892e3b2df5f5d2",
+          "109fda7d41c1eaf6ea821d6704972766cb714a61",
+          "13915a03386854421450cd9804f4723e609db526",
+          "7d42d5a6ab91d637f5f688e2b644015a535ba948",
+          "9a58cbb62efcb2bec374ed824571e6eebcb128bb"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/46146101723"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/implementation-workflow.md",
+          "blob_sha": "ab5437bcaee92895028df22c5bbe8429f1e7282a",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/implementation-workflow.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/critical-closure-gates.md",
+          "blob_sha": "9aa57dc3a671b47544af0e4571ec53698b211353",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/critical-closure-gates.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-loop-protocol.md",
+          "blob_sha": "95f973da89f70ef000f6d44bb376ca914208edc5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-loop-protocol.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-194-001",
+        "OBS-194-002",
+        "OBS-194-003",
+        "OBS-194-004",
+        "OBS-194-005",
+        "OBS-194-006",
+        "OBS-194-007",
+        "OBS-194-008",
+        "OBS-194-009",
+        "OBS-194-010",
+        "OBS-194-011",
+        "OBS-194-012",
+        "OBS-194-013",
+        "OBS-194-014",
+        "OBS-194-015",
+        "OBS-194-016",
+        "OBS-194-017",
+        "OBS-194-018"
+      ],
+      "disposition": "residual-owner-7",
+      "rationale": "owner primário #7; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#243",
+      "source_number": 243,
+      "source_state": "open",
+      "source_updated_at": "2026-12-04T22:02:09Z",
+      "source_body_sha256": "a20f5b7f74586bf6bccd6c3ae996512b334bcff83e3671bac27a483c31fef405",
+      "specification_version": 3,
+      "destination_owner": "crgasparoto-br/solverskills#7",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "22f0b463e7a5e579904dd6211a520321035526f7",
+          "b2032923d679b6bdd4d298d2ed2b088eec2421fb",
+          "ead8b814f22d9014581c8de40be8b175426d5e86"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/implementation-workflow.md",
+          "blob_sha": "ab5437bcaee92895028df22c5bbe8429f1e7282a",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/implementation-workflow.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/critical-closure-gates.md",
+          "blob_sha": "9aa57dc3a671b47544af0e4571ec53698b211353",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/critical-closure-gates.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-loop-protocol.md",
+          "blob_sha": "95f973da89f70ef000f6d44bb376ca914208edc5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-loop-protocol.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-243-001",
+        "OBS-243-002",
+        "OBS-243-003",
+        "OBS-243-004",
+        "OBS-243-005",
+        "OBS-243-006",
+        "OBS-243-007",
+        "OBS-243-008",
+        "OBS-243-009",
+        "OBS-243-010",
+        "OBS-243-011",
+        "OBS-243-012"
+      ],
+      "disposition": "residual-owner-7",
+      "rationale": "owner primário #7; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#304",
+      "source_number": 304,
+      "source_state": "open",
+      "source_updated_at": "2026-12-10T10:13:23Z",
+      "source_body_sha256": "faebea66062d1941f6ba5b5f5fbea52ea08aff8b2ba7c659c14829ca83c8c44e",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#7",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/implementation-workflow.md",
+          "blob_sha": "ab5437bcaee92895028df22c5bbe8429f1e7282a",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/implementation-workflow.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/critical-closure-gates.md",
+          "blob_sha": "9aa57dc3a671b47544af0e4571ec53698b211353",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/critical-closure-gates.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-loop-protocol.md",
+          "blob_sha": "95f973da89f70ef000f6d44bb376ca914208edc5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-loop-protocol.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-304-001",
+        "OBS-304-002",
+        "OBS-304-003",
+        "OBS-304-004",
+        "OBS-304-005",
+        "OBS-304-006",
+        "OBS-304-007",
+        "OBS-304-008",
+        "OBS-304-009",
+        "OBS-304-010",
+        "OBS-304-011"
+      ],
+      "disposition": "residual-owner-7",
+      "rationale": "owner primário #7; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#125",
+      "source_number": 125,
+      "source_state": "open",
+      "source_updated_at": "2026-10-26T10:45:56Z",
+      "source_body_sha256": "60e53e24bcb36b84512f982c4d2301b53e8884076058a0dafe64556bd7322a3c",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#7",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/implementation-workflow.md",
+          "blob_sha": "ab5437bcaee92895028df22c5bbe8429f1e7282a",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/implementation-workflow.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/critical-closure-gates.md",
+          "blob_sha": "9aa57dc3a671b47544af0e4571ec53698b211353",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/critical-closure-gates.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-loop-protocol.md",
+          "blob_sha": "95f973da89f70ef000f6d44bb376ca914208edc5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-loop-protocol.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [],
+      "disposition": "residual-owner-7",
+      "rationale": "owner primário #7; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#110",
+      "source_number": 110,
+      "source_state": "open",
+      "source_updated_at": "2026-10-23T01:37:18Z",
+      "source_body_sha256": "efc2df2526f054dd0c2a2354caa339be3a0a32d8a8733ed86e99628450d3f60e",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#7",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/111"
+        ],
+        "commits": [
+          "1566fe6ef0622fe84f292f05350d1f2f7310233b",
+          "3a04b2cf6572dc37cbc3d8499d8c335ce9d9d38e",
+          "3d1280bf442c0cd24ac654c5614b58a0b6134975",
+          "58f2e793e0b70ac06f4eacabc6d8a6efb0b633e1",
+          "819aab1ac271d6329f1374a12db130d869c5898b",
+          "828445a8ab5fd3bb47406b278246c7c4291fc805",
+          "ab5014d24843cbb9d820b0e609dcf34d1385b9b2",
+          "d055f3fe762330f17592d93df6d41bc787e75fe8",
+          "d8f2bda80f1139895407b8e23d9307405cf94363",
+          "fc10c8c02cf9f0ac76257ea8197c3543d70eab2a"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/39777067113",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39777067473",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39802655582",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39802655738",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39802655936",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39825069119",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39825069172",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39825069316",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39843843736",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39843851069",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39843851171",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39843851194",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39848737120",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39848737138",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39848737156",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39863173396",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39863179900",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39863179966",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39863180219",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39877377659",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39877377746",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39877377757",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39880425850",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39880425889",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39880425976",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39884456972",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39884462549",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39884462551",
+          "https://github.com/crgasparoto-br/skill/actions/runs/39884462571"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/implementation-workflow.md",
+          "blob_sha": "ab5437bcaee92895028df22c5bbe8429f1e7282a",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/implementation-workflow.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/critical-closure-gates.md",
+          "blob_sha": "9aa57dc3a671b47544af0e4571ec53698b211353",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/critical-closure-gates.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-loop-protocol.md",
+          "blob_sha": "95f973da89f70ef000f6d44bb376ca914208edc5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-loop-protocol.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-110-001",
+        "OBS-110-002",
+        "OBS-110-003",
+        "OBS-110-004",
+        "OBS-110-005",
+        "OBS-110-006",
+        "OBS-110-007",
+        "OBS-110-008",
+        "OBS-110-009",
+        "OBS-110-010",
+        "OBS-110-011",
+        "OBS-110-012",
+        "OBS-110-013",
+        "OBS-110-014",
+        "OBS-110-015",
+        "OBS-110-016",
+        "OBS-110-017",
+        "OBS-110-018",
+        "OBS-110-019",
+        "OBS-110-020",
+        "OBS-110-021",
+        "OBS-110-022",
+        "OBS-110-023",
+        "OBS-110-024",
+        "OBS-110-025",
+        "OBS-110-026",
+        "OBS-110-027",
+        "OBS-110-028",
+        "OBS-110-029"
+      ],
+      "disposition": "residual-owner-7",
+      "rationale": "owner primário #7; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#95",
+      "source_number": 95,
+      "source_state": "open",
+      "source_updated_at": "2026-10-15T16:47:47Z",
+      "source_body_sha256": "66e298bd494c6cbf3624e8699f48a6673bfbbb0ea40329a74a378eeb09205f63",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#7",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/implementation-workflow.md",
+          "blob_sha": "ab5437bcaee92895028df22c5bbe8429f1e7282a",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/implementation-workflow.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/critical-closure-gates.md",
+          "blob_sha": "9aa57dc3a671b47544af0e4571ec53698b211353",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/critical-closure-gates.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-loop-protocol.md",
+          "blob_sha": "95f973da89f70ef000f6d44bb376ca914208edc5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-loop-protocol.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-95-001",
+        "OBS-95-002",
+        "OBS-95-003",
+        "OBS-95-004",
+        "OBS-95-005",
+        "OBS-95-006",
+        "OBS-95-007",
+        "OBS-95-008",
+        "OBS-95-009",
+        "OBS-95-010",
+        "OBS-95-011",
+        "OBS-95-012",
+        "OBS-95-013",
+        "OBS-95-014",
+        "OBS-95-015",
+        "OBS-95-016",
+        "OBS-95-017",
+        "OBS-95-018",
+        "OBS-95-019"
+      ],
+      "disposition": "residual-owner-7",
+      "rationale": "owner primário #7; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#154",
+      "source_number": 154,
+      "source_state": "open",
+      "source_updated_at": "2026-10-30T17:01:09Z",
+      "source_body_sha256": "258c7541c04c24cbbef12e4028e7ea49c632beccfba5a634c6dd4e0de780c71b",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#7",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "89af1c05f59be8266dca1339586d857a2ad979f1",
+          "c9618e5271bc3c40c1ea9f82c86ae8b857984a30"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/implementation-workflow.md",
+          "blob_sha": "ab5437bcaee92895028df22c5bbe8429f1e7282a",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/implementation-workflow.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/critical-closure-gates.md",
+          "blob_sha": "9aa57dc3a671b47544af0e4571ec53698b211353",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/critical-closure-gates.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-loop-protocol.md",
+          "blob_sha": "95f973da89f70ef000f6d44bb376ca914208edc5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-loop-protocol.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-154-001",
+        "OBS-154-002",
+        "OBS-154-003",
+        "OBS-154-004"
+      ],
+      "disposition": "residual-owner-7",
+      "rationale": "owner primário #7; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#112",
+      "source_number": 112,
+      "source_state": "open",
+      "source_updated_at": "2026-11-30T21:26:22Z",
+      "source_body_sha256": "4c82884cde976e8a33819b9411c4e744ac989aff82c73bf4d134b09fd4c07d75",
+      "specification_version": 5,
+      "destination_owner": "crgasparoto-br/solverskills#8",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/118",
+          "https://github.com/crgasparoto-br/skill/pull/121",
+          "https://github.com/crgasparoto-br/skill/pull/123"
+        ],
+        "commits": [
+          "09e31e9ac0a47af9ee333508ce493c639378b70a",
+          "18919f88427477740f9060d97127f6f8391b0650",
+          "1a2957ad92cebd7cb7256dc4e9abaad69785c433",
+          "22f0b463e7a5e579904dd6211a520321035526f7",
+          "3189dbe5f407d7eeac7fa6966bf0e6680fc8e6f6",
+          "34cd305bec95ff6de2065aa127550796dce22906",
+          "5e06cc1f115057633b1f82655134ea79ccdabc58",
+          "6accc033dc08f8f853f2c389ad5752ea55d33749",
+          "702ecb01ebfa16e7d6e9b644305996b32f5925f7",
+          "7186b5af8625497a962cf4a0eecd12403afe69d5",
+          "e89d16e6bb067c65f38b48ca8b194e746de5e70f"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/39961079004",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40005531566",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40025643753",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40025711359",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40025711377",
+          "https://github.com/crgasparoto-br/skill/actions/runs/40025711412",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46415950120"
+        ],
+        "artifacts": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/40005531566/artifacts/12523633201"
+        ]
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "config/hygiene-policy.json",
+          "blob_sha": "2f814ed109135c0f1e854e957c22620f24b14c41",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/config/hygiene-policy.json",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_main_evidence_isolation.py",
+          "blob_sha": "6f8ff9d70900c1439c5890444c8b8a1e1eea5d16",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_main_evidence_isolation.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-112-001",
+        "OBS-112-002",
+        "OBS-112-003",
+        "OBS-112-004",
+        "OBS-112-005",
+        "OBS-112-006",
+        "OBS-112-007",
+        "OBS-112-008",
+        "OBS-112-009",
+        "OBS-112-010",
+        "OBS-112-011",
+        "OBS-112-012",
+        "OBS-112-013",
+        "OBS-112-014",
+        "OBS-112-015",
+        "OBS-112-016",
+        "OBS-112-017",
+        "OBS-112-018",
+        "OBS-112-019",
+        "OBS-112-020",
+        "OBS-112-021",
+        "OBS-112-022",
+        "OBS-112-023",
+        "OBS-112-024",
+        "OBS-112-025",
+        "OBS-112-026",
+        "OBS-112-027",
+        "OBS-112-028",
+        "OBS-112-029",
+        "OBS-112-030",
+        "OBS-112-031",
+        "OBS-112-032",
+        "OBS-112-033",
+        "OBS-112-034",
+        "OBS-112-035",
+        "OBS-112-036",
+        "OBS-112-037",
+        "OBS-112-038",
+        "OBS-112-039",
+        "OBS-112-040",
+        "OBS-112-041",
+        "OBS-112-042",
+        "OBS-112-043",
+        "OBS-112-044",
+        "OBS-112-045",
+        "OBS-112-046",
+        "OBS-112-047",
+        "OBS-112-048",
+        "OBS-112-049",
+        "OBS-112-050",
+        "OBS-112-051",
+        "OBS-112-052",
+        "OBS-112-053",
+        "OBS-112-054",
+        "OBS-112-055",
+        "OBS-112-056",
+        "OBS-112-057",
+        "OBS-112-058"
+      ],
+      "disposition": "residual-owner-8",
+      "rationale": "owner primário #8; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#241",
+      "source_number": 241,
+      "source_state": "open",
+      "source_updated_at": "2026-12-03T00:50:21Z",
+      "source_body_sha256": "f2bed992e93a63ff906db0adcbc48f402d9d09311bae1221d60aabe24f677a69",
+      "specification_version": 3,
+      "destination_owner": "crgasparoto-br/solverskills#8",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "22f0b463e7a5e579904dd6211a520321035526f7"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "config/hygiene-policy.json",
+          "blob_sha": "2f814ed109135c0f1e854e957c22620f24b14c41",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/config/hygiene-policy.json",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_main_evidence_isolation.py",
+          "blob_sha": "6f8ff9d70900c1439c5890444c8b8a1e1eea5d16",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_main_evidence_isolation.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-241-001",
+        "OBS-241-002",
+        "OBS-241-003",
+        "OBS-241-004",
+        "OBS-241-005",
+        "OBS-241-006",
+        "OBS-241-007",
+        "OBS-241-008",
+        "OBS-241-009"
+      ],
+      "disposition": "residual-owner-8",
+      "rationale": "owner primário #8; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#209",
+      "source_number": 209,
+      "source_state": "open",
+      "source_updated_at": "2026-12-04T17:33:01Z",
+      "source_body_sha256": "cf9e7c620cb75a2935412f5c42065fa135b4bb4d674d1a8b60c430952ab9733f",
+      "specification_version": 2,
+      "destination_owner": "crgasparoto-br/solverskills#9",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "2ef9bca8345e387c5321e30da1d6b884beb9ad66",
+          "71217ab40be73f64180f253816d7b5214cb23100",
+          "d677ea1fb900147a54c17904f6e4941956a383a2"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/scripts/report_controller_baseline.py",
+          "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/scripts/report_controller_baseline.py",
+          "kind": "path"
+        },
+        {
+          "path": "baseline-facts.json",
+          "blob_sha": "8e5cd35b310b41d5f7319774310ea46e2591bfeb",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/baseline-facts.json",
+          "kind": "path"
+        },
+        {
+          "path": "baseline-identity.json",
+          "blob_sha": "d962fc84a65c07475d9882d83c755b8e722aee87",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/baseline-identity.json",
+          "kind": "path"
+        },
+        {
+          "path": "junit.xml",
+          "blob_sha": "75d114cbfee1868728f8b0a9891999dc3fadbaf1",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/junit.xml",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "entregar-issue/tests/test_controller_baseline.py",
+          "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/tests/test_controller_baseline.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-209-001",
+        "OBS-209-002",
+        "OBS-209-003",
+        "OBS-209-004",
+        "OBS-209-005",
+        "OBS-209-006",
+        "OBS-209-007",
+        "OBS-209-008"
+      ],
+      "disposition": "residual-owner-9",
+      "rationale": "owner primário #9; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#282",
+      "source_number": 282,
+      "source_state": "open",
+      "source_updated_at": "2026-12-04T17:32:59Z",
+      "source_body_sha256": "4888ff6f598f91dc4e00a5f8bd1a87dc0395e84163b8e4c03e1bc2393f65f94e",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#9",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/284"
+        ],
+        "commits": [
+          "d677ea1fb900147a54c17904f6e4941956a383a2"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/scripts/report_controller_baseline.py",
+          "blob_sha": "e11c641ccb935c7744752ba80b6c9d529af591db",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/scripts/report_controller_baseline.py",
+          "kind": "path"
+        },
+        {
+          "path": "baseline-facts.json",
+          "blob_sha": "8e5cd35b310b41d5f7319774310ea46e2591bfeb",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/baseline-facts.json",
+          "kind": "path"
+        },
+        {
+          "path": "baseline-identity.json",
+          "blob_sha": "d962fc84a65c07475d9882d83c755b8e722aee87",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/baseline-identity.json",
+          "kind": "path"
+        },
+        {
+          "path": "junit.xml",
+          "blob_sha": "75d114cbfee1868728f8b0a9891999dc3fadbaf1",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/junit.xml",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "entregar-issue/tests/test_controller_baseline.py",
+          "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/tests/test_controller_baseline.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [],
+      "disposition": "residual-owner-9",
+      "rationale": "owner primário #9; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#167",
+      "source_number": 167,
+      "source_state": "open",
+      "source_updated_at": "2026-11-01T23:10:54Z",
+      "source_body_sha256": "c82a54e3c651de1cabf9889471db59bd71085a83db5b18411dc5d3454e7ff1c6",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#10",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": ".github/workflows/validate.yml",
+          "blob_sha": "ecaac40eb340fa4d6536a015cad71573133ca138",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/workflows/validate.yml",
+          "kind": "path"
+        },
+        {
+          "path": ".github/workflows/controller-baseline.yml",
+          "blob_sha": "91dfc5e1207c8e495ab6f4815b90857af225c646",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/workflows/controller-baseline.yml",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/validate_workflow_classification.py",
+          "blob_sha": "0cb9964d88ac48a2c1c741d04986e3aff7ddd2a6",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/validate_workflow_classification.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_validation_parity.py",
+          "blob_sha": "76212a8b846cb32b3e91323e2f2ca866714bf0b0",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_validation_parity.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-167-001",
+        "OBS-167-002",
+        "OBS-167-003",
+        "OBS-167-004",
+        "OBS-167-005",
+        "OBS-167-006",
+        "OBS-167-007",
+        "OBS-167-008",
+        "OBS-167-009",
+        "OBS-167-010",
+        "OBS-167-011",
+        "OBS-167-012",
+        "OBS-167-013",
+        "OBS-167-014",
+        "OBS-167-015",
+        "OBS-167-016"
+      ],
+      "disposition": "residual-owner-10",
+      "rationale": "owner primário #10; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#169",
+      "source_number": 169,
+      "source_state": "open",
+      "source_updated_at": "2026-11-02T02:53:36Z",
+      "source_body_sha256": "96c702897161722554604a105565e1501b3b30e6f8bcef479ce1f0297113f06f",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#10",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": ".github/workflows/validate.yml",
+          "blob_sha": "ecaac40eb340fa4d6536a015cad71573133ca138",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/workflows/validate.yml",
+          "kind": "path"
+        },
+        {
+          "path": ".github/workflows/controller-baseline.yml",
+          "blob_sha": "91dfc5e1207c8e495ab6f4815b90857af225c646",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/workflows/controller-baseline.yml",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/validate_workflow_classification.py",
+          "blob_sha": "0cb9964d88ac48a2c1c741d04986e3aff7ddd2a6",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/validate_workflow_classification.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_validation_parity.py",
+          "blob_sha": "76212a8b846cb32b3e91323e2f2ca866714bf0b0",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_validation_parity.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-169-001",
+        "OBS-169-002",
+        "OBS-169-003",
+        "OBS-169-004",
+        "OBS-169-005",
+        "OBS-169-006",
+        "OBS-169-007",
+        "OBS-169-008",
+        "OBS-169-009",
+        "OBS-169-010",
+        "OBS-169-011",
+        "OBS-169-012",
+        "OBS-169-013",
+        "OBS-169-014",
+        "OBS-169-015",
+        "OBS-169-016",
+        "OBS-169-017",
+        "OBS-169-018",
+        "OBS-169-019"
+      ],
+      "disposition": "residual-owner-10",
+      "rationale": "owner primário #10; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#173",
+      "source_number": 173,
+      "source_state": "open",
+      "source_updated_at": "2026-11-03T17:25:57Z",
+      "source_body_sha256": "5284634a9e0f8436eb3e62ec73c8dd0f6493d5899f62adf0f92b755742e24ca7",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#10",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": ".github/workflows/validate.yml",
+          "blob_sha": "ecaac40eb340fa4d6536a015cad71573133ca138",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/workflows/validate.yml",
+          "kind": "path"
+        },
+        {
+          "path": ".github/workflows/controller-baseline.yml",
+          "blob_sha": "91dfc5e1207c8e495ab6f4815b90857af225c646",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/workflows/controller-baseline.yml",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/validate_workflow_classification.py",
+          "blob_sha": "0cb9964d88ac48a2c1c741d04986e3aff7ddd2a6",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/validate_workflow_classification.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_validation_parity.py",
+          "blob_sha": "76212a8b846cb32b3e91323e2f2ca866714bf0b0",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_validation_parity.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-173-001",
+        "OBS-173-002",
+        "OBS-173-003",
+        "OBS-173-004",
+        "OBS-173-005",
+        "OBS-173-006",
+        "OBS-173-007",
+        "OBS-173-008",
+        "OBS-173-009",
+        "OBS-173-010",
+        "OBS-173-011",
+        "OBS-173-012",
+        "OBS-173-013",
+        "OBS-173-014",
+        "OBS-173-015",
+        "OBS-173-016",
+        "OBS-173-017",
+        "OBS-173-018",
+        "OBS-173-019",
+        "OBS-173-020",
+        "OBS-173-021"
+      ],
+      "disposition": "residual-owner-10",
+      "rationale": "owner primário #10; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#79",
+      "source_number": 79,
+      "source_state": "open",
+      "source_updated_at": "2026-11-30T14:40:53Z",
+      "source_body_sha256": "d0464a128534c2fe341bb148d6860b4eab8a15f8b723824442f91b3f788ab702",
+      "specification_version": 2,
+      "destination_owner": "crgasparoto-br/solverskills#10",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": ".github/workflows/validate.yml",
+          "blob_sha": "ecaac40eb340fa4d6536a015cad71573133ca138",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/workflows/validate.yml",
+          "kind": "path"
+        },
+        {
+          "path": ".github/workflows/controller-baseline.yml",
+          "blob_sha": "91dfc5e1207c8e495ab6f4815b90857af225c646",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/workflows/controller-baseline.yml",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/validate_workflow_classification.py",
+          "blob_sha": "0cb9964d88ac48a2c1c741d04986e3aff7ddd2a6",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/validate_workflow_classification.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "tests/test_validation_parity.py",
+          "blob_sha": "76212a8b846cb32b3e91323e2f2ca866714bf0b0",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/tests/test_validation_parity.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-79-001",
+        "OBS-79-002",
+        "OBS-79-003",
+        "OBS-79-004",
+        "OBS-79-005",
+        "OBS-79-006",
+        "OBS-79-007",
+        "OBS-79-008",
+        "OBS-79-009",
+        "OBS-79-010",
+        "OBS-79-011",
+        "OBS-79-012",
+        "OBS-79-013"
+      ],
+      "disposition": "residual-owner-10",
+      "rationale": "owner primário #10; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#246",
+      "source_number": 246,
+      "source_state": "open",
+      "source_updated_at": "2026-12-09T02:46:53Z",
+      "source_body_sha256": "dd02c7ae9daa596a0b61389b6e745127ec55e5917989345e33d24e2b81921424",
+      "specification_version": 3,
+      "destination_owner": "crgasparoto-br/solverskills#11",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "22f0b463e7a5e579904dd6211a520321035526f7",
+          "2e0e269abe1fa7e7c902fff4098ed2790bc23c66",
+          "40abae0e8e322998b63f4fb20297ec71a25125ef",
+          "43ba1125cb99d5b3d5227e30109538cc8b4f41c7",
+          "ead8b814f22d9014581c8de40be8b175426d5e86"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/48214027785",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48214027809",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48214034403",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48214034415",
+          "https://github.com/crgasparoto-br/skill/actions/runs/48214419756"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/controller-execution-efficiency.md",
+          "blob_sha": "7f9713ab1b8ce4d81a06776703dd24182c366372",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-execution-efficiency.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/input-parser-gate.md",
+          "blob_sha": "95868da853a953895d26c8f29bc20ff293a6c8ba",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/input-parser-gate.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-loop-protocol.md",
+          "blob_sha": "95f973da89f70ef000f6d44bb376ca914208edc5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-loop-protocol.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-246-001",
+        "OBS-246-002",
+        "OBS-246-003",
+        "OBS-246-004",
+        "OBS-246-005",
+        "OBS-246-006",
+        "OBS-246-007",
+        "OBS-246-008",
+        "OBS-246-009",
+        "OBS-246-010",
+        "OBS-246-011",
+        "OBS-246-012",
+        "OBS-246-013",
+        "OBS-246-014",
+        "OBS-246-015",
+        "OBS-246-016",
+        "OBS-246-017",
+        "OBS-246-018",
+        "OBS-246-019",
+        "OBS-246-020",
+        "OBS-246-021",
+        "OBS-246-022",
+        "OBS-246-023",
+        "OBS-246-024",
+        "OBS-246-025",
+        "OBS-246-026",
+        "OBS-246-027",
+        "OBS-246-028",
+        "OBS-246-029",
+        "OBS-246-030",
+        "OBS-246-031",
+        "OBS-246-032",
+        "OBS-246-033",
+        "OBS-246-034",
+        "OBS-246-035",
+        "OBS-246-036",
+        "OBS-246-037",
+        "OBS-246-038",
+        "OBS-246-039",
+        "OBS-246-040"
+      ],
+      "disposition": "residual-owner-11",
+      "rationale": "owner primário #11; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#183",
+      "source_number": 183,
+      "source_state": "open",
+      "source_updated_at": "2026-11-08T04:13:32Z",
+      "source_body_sha256": "d3f29e9a4d9e4b980957c7043e62c810d04aa5646cca82b95d9562e7e8e566d0",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#11",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/controller-execution-efficiency.md",
+          "blob_sha": "7f9713ab1b8ce4d81a06776703dd24182c366372",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-execution-efficiency.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/input-parser-gate.md",
+          "blob_sha": "95868da853a953895d26c8f29bc20ff293a6c8ba",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/input-parser-gate.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-loop-protocol.md",
+          "blob_sha": "95f973da89f70ef000f6d44bb376ca914208edc5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-loop-protocol.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-183-001",
+        "OBS-183-002",
+        "OBS-183-003",
+        "OBS-183-004",
+        "OBS-183-005",
+        "OBS-183-006",
+        "OBS-183-007",
+        "OBS-183-008",
+        "OBS-183-009",
+        "OBS-183-010",
+        "OBS-183-011",
+        "OBS-183-012",
+        "OBS-183-013",
+        "OBS-183-014",
+        "OBS-183-015",
+        "OBS-183-016",
+        "OBS-183-017",
+        "OBS-183-018"
+      ],
+      "disposition": "residual-owner-11",
+      "rationale": "owner primário #11; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#247",
+      "source_number": 247,
+      "source_state": "open",
+      "source_updated_at": "2026-11-30T21:26:28Z",
+      "source_body_sha256": "5da43c229df34a0245b99859211c13cf384959497ee79927fe0893c5402ba48a",
+      "specification_version": 7,
+      "destination_owner": "crgasparoto-br/solverskills#12",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "22f0b463e7a5e579904dd6211a520321035526f7",
+          "34cd305bec95ff6de2065aa127550796dce22906",
+          "ead8b814f22d9014581c8de40be8b175426d5e86"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/46411288673",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46415950120"
+        ],
+        "artifacts": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/46411288673/artifacts/15375211195"
+        ]
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/controller-adversarial-evidence.md",
+          "blob_sha": "d3433ae4a65725633483275ce61ebf5a12b3cc79",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-adversarial-evidence.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-247-001",
+        "OBS-247-002",
+        "OBS-247-003",
+        "OBS-247-004",
+        "OBS-247-005",
+        "OBS-247-006",
+        "OBS-247-007",
+        "OBS-247-008",
+        "OBS-247-009",
+        "OBS-247-010",
+        "OBS-247-011",
+        "OBS-247-012",
+        "OBS-247-013",
+        "OBS-247-014",
+        "OBS-247-015",
+        "OBS-247-016",
+        "OBS-247-017",
+        "OBS-247-018",
+        "OBS-247-019",
+        "OBS-247-020",
+        "OBS-247-021",
+        "OBS-247-022",
+        "OBS-247-023",
+        "OBS-247-024",
+        "OBS-247-025",
+        "OBS-247-026",
+        "OBS-247-027",
+        "OBS-247-028",
+        "OBS-247-029",
+        "OBS-247-030",
+        "OBS-247-031",
+        "OBS-247-032",
+        "OBS-247-033",
+        "OBS-247-034",
+        "OBS-247-035",
+        "OBS-247-036",
+        "OBS-247-037",
+        "OBS-247-038",
+        "OBS-247-039",
+        "OBS-247-040",
+        "OBS-247-041",
+        "OBS-247-042",
+        "OBS-247-043",
+        "OBS-247-044",
+        "OBS-247-045",
+        "OBS-247-046",
+        "OBS-247-047",
+        "OBS-247-048",
+        "OBS-247-049",
+        "OBS-247-050",
+        "OBS-247-051",
+        "OBS-247-052",
+        "OBS-247-053",
+        "OBS-247-054",
+        "OBS-247-055",
+        "OBS-247-056"
+      ],
+      "disposition": "residual-owner-12",
+      "rationale": "owner primário #12; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#288",
+      "source_number": 288,
+      "source_state": "open",
+      "source_updated_at": "2026-12-05T18:47:46Z",
+      "source_body_sha256": "59abd52f72077c0baf3f9918883d64a78c22be352ca8ee874ff99da9e2c3f65e",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#12",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/controller-adversarial-evidence.md",
+          "blob_sha": "d3433ae4a65725633483275ce61ebf5a12b3cc79",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-adversarial-evidence.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [],
+      "obligations": [
+        "OBS-288-001",
+        "OBS-288-002",
+        "OBS-288-003",
+        "OBS-288-004"
+      ],
+      "disposition": "residual-owner-12",
+      "rationale": "owner primário #12; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#248",
+      "source_number": 248,
+      "source_state": "closed",
+      "source_updated_at": "2026-12-05T22:28:13Z",
+      "source_body_sha256": "e5bab0ba1e51e365b26241100590ccb81a17b075b796bc09843f6cd929436129",
+      "specification_version": 7,
+      "destination_owner": "crgasparoto-br/solverskills#13",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "22f0b463e7a5e579904dd6211a520321035526f7",
+          "ead8b814f22d9014581c8de40be8b175426d5e86"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/46415950120"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/controller-baseline-history.json",
+          "blob_sha": "9f0992dbb6bb8cf64a81a2057bff15bca0b0567e",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-baseline-history.json",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-baseline-cohorts.json",
+          "blob_sha": "8c41cc48264d04b880ed8da1d431cdaca75ce112",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-baseline-cohorts.json",
+          "kind": "path"
+        },
+        {
+          "path": "baseline.json",
+          "blob_sha": "ec17eeae1394f754fa5e25839f8d67ff70e06b73",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/baseline.json",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "entregar-issue/tests/test_controller_baseline.py",
+          "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/tests/test_controller_baseline.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-248-001",
+        "OBS-248-002",
+        "OBS-248-003",
+        "OBS-248-004",
+        "OBS-248-005",
+        "OBS-248-006",
+        "OBS-248-007",
+        "OBS-248-008",
+        "OBS-248-009",
+        "OBS-248-010",
+        "OBS-248-011",
+        "OBS-248-012",
+        "OBS-248-013",
+        "OBS-248-014",
+        "OBS-248-015",
+        "OBS-248-016",
+        "OBS-248-017",
+        "OBS-248-018",
+        "OBS-248-019",
+        "OBS-248-020",
+        "OBS-248-021",
+        "OBS-248-022",
+        "OBS-248-023",
+        "OBS-248-024",
+        "OBS-248-025",
+        "OBS-248-026",
+        "OBS-248-027",
+        "OBS-248-028",
+        "OBS-248-029",
+        "OBS-248-030",
+        "OBS-248-031",
+        "OBS-248-032",
+        "OBS-248-033",
+        "OBS-248-034",
+        "OBS-248-035",
+        "OBS-248-036",
+        "OBS-248-037",
+        "OBS-248-038",
+        "OBS-248-039",
+        "OBS-248-040"
+      ],
+      "disposition": "residual-owner-13",
+      "rationale": "owner primário #13; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#179",
+      "source_number": 179,
+      "source_state": "open",
+      "source_updated_at": "2026-11-04T19:50:40Z",
+      "source_body_sha256": "dbb4997fe445e068a9d4e8a8b4958921f45e25d4956dca67d984c50e355f2239",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#13",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "7935e8fea6d9bb55a5b2d513e775168fb498ce89",
+          "8eb5deaa4fcfec803b4c8f0eff206e76f6d274f3",
+          "b84b40e600fb647fe0dc015f25e403005e6e83e5"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/41897168001",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41900701676",
+          "https://github.com/crgasparoto-br/skill/actions/runs/41900701793"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "entregar-issue/references/controller-baseline-history.json",
+          "blob_sha": "9f0992dbb6bb8cf64a81a2057bff15bca0b0567e",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-baseline-history.json",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/controller-baseline-cohorts.json",
+          "blob_sha": "8c41cc48264d04b880ed8da1d431cdaca75ce112",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-baseline-cohorts.json",
+          "kind": "path"
+        },
+        {
+          "path": "baseline.json",
+          "blob_sha": "ec17eeae1394f754fa5e25839f8d67ff70e06b73",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/baseline.json",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "entregar-issue/tests/test_controller_baseline.py",
+          "blob_sha": "b7e6a175ff947c9482f74d98419d45006d41919b",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/tests/test_controller_baseline.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [],
+      "disposition": "residual-owner-13",
+      "rationale": "owner primário #13; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#191",
+      "source_number": 191,
+      "source_state": "open",
+      "source_updated_at": "2026-11-09T17:50:52Z",
+      "source_body_sha256": "988860aaeed303eb47bb74f3a0470ecef4dab800df27fe58f5e3fdab196c746b",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#14",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "design-interface/SKILL.md",
+          "blob_sha": "64060f1cf0ced8fc75327889a7457ec6b345b688",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/design-interface/SKILL.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/visual-gate.md",
+          "blob_sha": "c51ad8acfc65e920290e1431289c160270e2ab51",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/visual-gate.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "design-interface/tests/test_design_system_resolution.py",
+          "blob_sha": "e9dff358b84ed02cec76674efa298349cd72184c",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/design-interface/tests/test_design_system_resolution.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-191-001",
+        "OBS-191-002",
+        "OBS-191-003",
+        "OBS-191-004",
+        "OBS-191-005",
+        "OBS-191-006",
+        "OBS-191-007",
+        "OBS-191-008",
+        "OBS-191-009",
+        "OBS-191-010",
+        "OBS-191-011",
+        "OBS-191-012",
+        "OBS-191-013",
+        "OBS-191-014",
+        "OBS-191-015",
+        "OBS-191-016",
+        "OBS-191-017",
+        "OBS-191-018",
+        "OBS-191-019",
+        "OBS-191-020",
+        "OBS-191-021",
+        "OBS-191-022",
+        "OBS-191-023",
+        "OBS-191-024"
+      ],
+      "disposition": "residual-owner-14",
+      "rationale": "owner primário #14; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#213",
+      "source_number": 213,
+      "source_state": "closed",
+      "source_updated_at": "2026-11-27T02:37:41Z",
+      "source_body_sha256": "693cb059546e8d6b53a3eb1caa2c546142ba885b5ca606bb138a352c15b31a3e",
+      "specification_version": 2,
+      "destination_owner": "crgasparoto-br/solverskills#14",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/228"
+        ],
+        "commits": [
+          "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+          "3b8361a3735a1f7e1c22e1e8df9d6d48a49b3c83",
+          "fd2fee643a504dfbb389795052c297b479bd1fb9"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/45830101459",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45830101470",
+          "https://github.com/crgasparoto-br/skill/actions/runs/45830101499"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "design-interface/SKILL.md",
+          "blob_sha": "64060f1cf0ced8fc75327889a7457ec6b345b688",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/design-interface/SKILL.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/visual-gate.md",
+          "blob_sha": "c51ad8acfc65e920290e1431289c160270e2ab51",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/visual-gate.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "design-interface/tests/test_design_system_resolution.py",
+          "blob_sha": "e9dff358b84ed02cec76674efa298349cd72184c",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/design-interface/tests/test_design_system_resolution.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-213-001",
+        "OBS-213-002",
+        "OBS-213-003",
+        "OBS-213-004",
+        "OBS-213-005",
+        "OBS-213-006",
+        "OBS-213-007",
+        "OBS-213-008",
+        "OBS-213-009",
+        "OBS-213-010",
+        "OBS-213-011",
+        "OBS-213-012",
+        "OBS-213-013",
+        "OBS-213-014",
+        "OBS-213-015",
+        "OBS-213-016",
+        "OBS-213-017"
+      ],
+      "disposition": "residual-owner-14",
+      "rationale": "owner primário #14; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#214",
+      "source_number": 214,
+      "source_state": "open",
+      "source_updated_at": "2026-11-24T17:14:14Z",
+      "source_body_sha256": "dc83913d99e6649eef5b5e6f5cc65f6aaf74041b4cf93db26098b2b2b5d93008",
+      "specification_version": 2,
+      "destination_owner": "crgasparoto-br/solverskills#14",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "design-interface/SKILL.md",
+          "blob_sha": "64060f1cf0ced8fc75327889a7457ec6b345b688",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/design-interface/SKILL.md",
+          "kind": "path"
+        },
+        {
+          "path": "entregar-issue/references/visual-gate.md",
+          "blob_sha": "c51ad8acfc65e920290e1431289c160270e2ab51",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/visual-gate.md",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "design-interface/tests/test_design_system_resolution.py",
+          "blob_sha": "e9dff358b84ed02cec76674efa298349cd72184c",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/design-interface/tests/test_design_system_resolution.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-214-001",
+        "OBS-214-002",
+        "OBS-214-003",
+        "OBS-214-004",
+        "OBS-214-005",
+        "OBS-214-006",
+        "OBS-214-007",
+        "OBS-214-008",
+        "OBS-214-009",
+        "OBS-214-010",
+        "OBS-214-011",
+        "OBS-214-012",
+        "OBS-214-013",
+        "OBS-214-014",
+        "OBS-214-015",
+        "OBS-214-016",
+        "OBS-214-017",
+        "OBS-214-018"
+      ],
+      "disposition": "residual-owner-14",
+      "rationale": "owner primário #14; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#215",
+      "source_number": 215,
+      "source_state": "open",
+      "source_updated_at": "2026-11-30T13:41:04Z",
+      "source_body_sha256": "fb693ddcffe37c8830479ee83763696539a79a27a2dfcb2403c84b0b40e04d0b",
+      "specification_version": 3,
+      "destination_owner": "crgasparoto-br/solverskills#15",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+          "89dd7ea1627fa5a68fc528212293fa9e46ee8972"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [],
+      "main_tests": [],
+      "obligations": [
+        "OBS-215-001",
+        "OBS-215-002",
+        "OBS-215-003",
+        "OBS-215-004",
+        "OBS-215-005",
+        "OBS-215-006",
+        "OBS-215-007",
+        "OBS-215-008",
+        "OBS-215-009",
+        "OBS-215-010",
+        "OBS-215-011",
+        "OBS-215-012",
+        "OBS-215-013",
+        "OBS-215-014",
+        "OBS-215-015",
+        "OBS-215-016",
+        "OBS-215-017",
+        "OBS-215-018",
+        "OBS-215-019",
+        "OBS-215-020",
+        "OBS-215-021",
+        "OBS-215-022",
+        "OBS-215-023",
+        "OBS-215-024",
+        "OBS-215-025",
+        "OBS-215-026",
+        "OBS-215-027",
+        "OBS-215-028",
+        "OBS-215-029"
+      ],
+      "disposition": "residual-owner-15",
+      "rationale": "owner primário #15; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#216",
+      "source_number": 216,
+      "source_state": "open",
+      "source_updated_at": "2026-11-30T13:41:07Z",
+      "source_body_sha256": "003540150049843fb588f6e01556bd469baca279ddae375fd6b547bec7b4bc27",
+      "specification_version": 3,
+      "destination_owner": "crgasparoto-br/solverskills#15",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [
+          "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+          "89dd7ea1627fa5a68fc528212293fa9e46ee8972"
+        ],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [],
+      "main_tests": [],
+      "obligations": [
+        "OBS-216-001",
+        "OBS-216-002",
+        "OBS-216-003",
+        "OBS-216-004",
+        "OBS-216-005",
+        "OBS-216-006",
+        "OBS-216-007",
+        "OBS-216-008",
+        "OBS-216-009",
+        "OBS-216-010",
+        "OBS-216-011",
+        "OBS-216-012",
+        "OBS-216-013",
+        "OBS-216-014",
+        "OBS-216-015",
+        "OBS-216-016",
+        "OBS-216-017",
+        "OBS-216-018",
+        "OBS-216-019",
+        "OBS-216-020",
+        "OBS-216-021",
+        "OBS-216-022",
+        "OBS-216-023",
+        "OBS-216-024",
+        "OBS-216-025",
+        "OBS-216-026",
+        "OBS-216-027",
+        "OBS-216-028",
+        "OBS-216-029",
+        "OBS-216-030",
+        "OBS-216-031",
+        "OBS-216-032",
+        "OBS-216-033"
+      ],
+      "disposition": "residual-owner-15",
+      "rationale": "owner primário #15; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#66",
+      "source_number": 66,
+      "source_state": "open",
+      "source_updated_at": "2026-10-09T13:17:38Z",
+      "source_body_sha256": "ec9398d14bb58327f59207dd330f94f0c14d9b94a331f05cd98ce7e6a289624e",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#16",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "adapters",
+          "blob_sha": "d17c3651b01a4b7ae94d8b74197793f8f32f50f7",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/adapters",
+          "kind": "path"
+        },
+        {
+          "path": "integrations/github-audit-mcp",
+          "blob_sha": "d8a0459b5ef01d310475d45436faf0aeaaceabab",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/integrations/github-audit-mcp",
+          "kind": "path"
+        },
+        {
+          "path": "docs/RELEASE.md",
+          "blob_sha": "b6f7171814fdab01ec35f9850c1485dde2b19ab1",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/RELEASE.md",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/validate_adapters.py",
+          "blob_sha": "f4f3b44a107534edb7166bd8169bbf9ca1476201",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/validate_adapters.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "integrations/github-audit-mcp/test_operational_check.py",
+          "blob_sha": "415890e89d166667d9a9bd5851b29bec991606b5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/integrations/github-audit-mcp/test_operational_check.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-66-001",
+        "OBS-66-002",
+        "OBS-66-003",
+        "OBS-66-004",
+        "OBS-66-005",
+        "OBS-66-006",
+        "OBS-66-007",
+        "OBS-66-008",
+        "OBS-66-009"
+      ],
+      "disposition": "residual-owner-16",
+      "rationale": "owner primário #16; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#235",
+      "source_number": 235,
+      "source_state": "closed",
+      "source_updated_at": "2026-11-30T21:31:07Z",
+      "source_body_sha256": "1551cdf10d925112aa3cae93a6fafd5c7774d6286057b946c0ce1331b4b00b47",
+      "specification_version": 1,
+      "destination_owner": "crgasparoto-br/solverskills#16",
+      "historical_references": {
+        "pull_requests": [
+          "https://github.com/crgasparoto-br/skill/pull/236"
+        ],
+        "commits": [
+          "089a7f1eeb31806bb3f6483af3415b735d3ef55e",
+          "32590cfe6c40955ca984ee57f6ffc4e01c0720ae",
+          "34cd305bec95ff6de2065aa127550796dce22906",
+          "64d518700fb87551d649a3ec3a53bbfde33613f1",
+          "c54ed2c50103b76f9b233967ef9d66b27e736549",
+          "c88cc476c82527ca6fd272203a986ce0ab4b506d"
+        ],
+        "runs": [
+          "https://github.com/crgasparoto-br/skill/actions/runs/46461532321",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46461532365",
+          "https://github.com/crgasparoto-br/skill/actions/runs/46467632994"
+        ],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "adapters",
+          "blob_sha": "d17c3651b01a4b7ae94d8b74197793f8f32f50f7",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/adapters",
+          "kind": "path"
+        },
+        {
+          "path": "integrations/github-audit-mcp",
+          "blob_sha": "d8a0459b5ef01d310475d45436faf0aeaaceabab",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/integrations/github-audit-mcp",
+          "kind": "path"
+        },
+        {
+          "path": "docs/RELEASE.md",
+          "blob_sha": "b6f7171814fdab01ec35f9850c1485dde2b19ab1",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/RELEASE.md",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/validate_adapters.py",
+          "blob_sha": "f4f3b44a107534edb7166bd8169bbf9ca1476201",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/validate_adapters.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "integrations/github-audit-mcp/test_operational_check.py",
+          "blob_sha": "415890e89d166667d9a9bd5851b29bec991606b5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/integrations/github-audit-mcp/test_operational_check.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-235-001",
+        "OBS-235-002",
+        "OBS-235-003",
+        "OBS-235-004",
+        "OBS-235-005",
+        "OBS-235-006",
+        "OBS-235-007",
+        "OBS-235-008",
+        "OBS-235-009",
+        "OBS-235-010",
+        "OBS-235-011",
+        "OBS-235-012",
+        "OBS-235-013",
+        "OBS-235-014",
+        "OBS-235-015",
+        "OBS-235-016",
+        "OBS-235-017",
+        "OBS-235-018"
+      ],
+      "disposition": "residual-owner-16",
+      "rationale": "owner primário #16; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    },
+    {
+      "source": "crgasparoto-br/skill#237",
+      "source_number": 237,
+      "source_state": "open",
+      "source_updated_at": "2026-11-30T21:25:57Z",
+      "source_body_sha256": "07c8cd1205942de88221777ba866f2ac36f3a0ea8ed7cfcf07fbf9d612718a5c",
+      "specification_version": 3,
+      "destination_owner": "crgasparoto-br/solverskills#16",
+      "historical_references": {
+        "pull_requests": [],
+        "commits": [],
+        "runs": [],
+        "artifacts": []
+      },
+      "main_identity": {
+        "head_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f"
+      },
+      "main_paths": [
+        {
+          "path": "adapters",
+          "blob_sha": "d17c3651b01a4b7ae94d8b74197793f8f32f50f7",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/adapters",
+          "kind": "path"
+        },
+        {
+          "path": "integrations/github-audit-mcp",
+          "blob_sha": "d8a0459b5ef01d310475d45436faf0aeaaceabab",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/integrations/github-audit-mcp",
+          "kind": "path"
+        },
+        {
+          "path": "docs/RELEASE.md",
+          "blob_sha": "b6f7171814fdab01ec35f9850c1485dde2b19ab1",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/docs/RELEASE.md",
+          "kind": "path"
+        },
+        {
+          "path": "scripts/validate_adapters.py",
+          "blob_sha": "f4f3b44a107534edb7166bd8169bbf9ca1476201",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/validate_adapters.py",
+          "kind": "path"
+        }
+      ],
+      "main_tests": [
+        {
+          "path": "integrations/github-audit-mcp/test_operational_check.py",
+          "blob_sha": "415890e89d166667d9a9bd5851b29bec991606b5",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/integrations/github-audit-mcp/test_operational_check.py",
+          "kind": "test"
+        }
+      ],
+      "obligations": [
+        "OBS-237-001",
+        "OBS-237-002",
+        "OBS-237-003",
+        "OBS-237-004",
+        "OBS-237-005",
+        "OBS-237-006",
+        "OBS-237-007",
+        "OBS-237-008",
+        "OBS-237-009",
+        "OBS-237-010",
+        "OBS-237-011",
+        "OBS-237-012",
+        "OBS-237-013",
+        "OBS-237-014",
+        "OBS-237-015",
+        "OBS-237-016",
+        "OBS-237-017",
+        "OBS-237-018",
+        "OBS-237-019",
+        "OBS-237-020",
+        "OBS-237-021",
+        "OBS-237-022",
+        "OBS-237-023",
+        "OBS-237-024",
+        "OBS-237-025",
+        "OBS-237-026"
+      ],
+      "disposition": "residual-owner-16",
+      "rationale": "owner primário #16; nenhuma aprovação da origem é transferida",
+      "approval": "not-transferred"
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-13T14:10:37Z",
+  "target": "crgasparoto-br/solverskills#3",
+  "historical_cohort": "skill@34cd305 / CI 46415950120",
+  "historical_comparison": "not-automatic",
+  "checkpoints": [
+    {
+      "id": "B0",
+      "cohort": "bootstrap-before-pr-17",
+      "phase": "historical-original",
+      "identity": {
+        "repository": "crgasparoto-br/solverskills",
+        "subject_sha": "5fda9e8a2dca0024976959dcd1089128460d46d1",
+        "tree_sha": "fa8f17dd86ae2055eeb80fea890282dc6c3d0c4b",
+        "base_branch": "main"
+      },
+      "workflow": {
+        "name": "Validate skills",
+        "run_id": 49094698008,
+        "run_url": "https://github.com/crgasparoto-br/solverskills/actions/runs/49094698008",
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-13T09:48:36Z",
+        "updated_at": "2026-12-13T09:52:20Z",
+        "wall_seconds": 224.0,
+        "created_at": "2026-12-13T09:48:36Z",
+        "queue_seconds": 0.0
+      },
+      "jobs": [
+        {
+          "id": 151018907828,
+          "name": "Structure and tests",
+          "conclusion": "success",
+          "started_at": "2026-12-13T09:48:39Z",
+          "completed_at": "2026-12-13T09:52:19Z",
+          "steps": 32
+        }
+      ],
+      "metrics": {
+        "status": "observed",
+        "passed": 4374,
+        "subtests": 76,
+        "pytest_seconds": 143.47
+      },
+      "attribution": {
+        "suite": {
+          "kind": "operation",
+          "status": "observed",
+          "run_id": 49094698008,
+          "attempt": 1
+        },
+        "fixture_flows": {
+          "status": "fixture-reference",
+          "source": "entregar-issue/references/controller-baseline-flows.json",
+          "scenarios": [
+            "normal",
+            "remediation",
+            "resume",
+            "recoverable-failure",
+            "limit"
+          ],
+          "not_observed_in_run": true
+        },
+        "operations": {
+          "runs": 1,
+          "jobs": 1,
+          "retries": 0,
+          "subprocesses": {
+            "status": "UNKNOWN",
+            "reason": "o run oficial não instrumenta processos transitivos"
+          },
+          "github_operations": {
+            "status": "UNKNOWN",
+            "reason": "chamadas GitHub não são instrumentadas pelo workflow"
+          },
+          "suite_errors": 0,
+          "denominator": "casos do JUnit e resumo do pytest do run exato"
+        }
+      },
+      "material_inputs": [
+        {
+          "path": "config/context-budget.json",
+          "status": "observed",
+          "sha256": "fc975629a7fb86b947b0759c260b7b6357dd70d82f9b9f3fa83304cffb894ef2",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/5fda9e8a2dca0024976959dcd1089128460d46d1/config/context-budget.json"
+        },
+        {
+          "path": "pytest.ini",
+          "status": "observed",
+          "sha256": "09f1a1c98d995d5187690a75bd283e4c6930890788327e7745f9b3e7254ff452",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/5fda9e8a2dca0024976959dcd1089128460d46d1/pytest.ini"
+        },
+        {
+          "path": ".github/workflows/validate.yml",
+          "status": "observed",
+          "sha256": "1879645da961d09aa652ff3f5731d49036049a4795943dd3523f6fc747334bca",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/5fda9e8a2dca0024976959dcd1089128460d46d1/.github/workflows/validate.yml"
+        },
+        {
+          "path": "scripts/measure_controller_baseline_ci.py",
+          "status": "observed",
+          "sha256": "26675e44f750b6888bb1647189747d13059d0f7e0f4fe0a2a585e5ad269f4faf",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/5fda9e8a2dca0024976959dcd1089128460d46d1/scripts/measure_controller_baseline_ci.py"
+        },
+        {
+          "path": "entregar-issue/scripts/report_controller_baseline.py",
+          "status": "observed",
+          "sha256": "8e8ba60b96a640a7373f76da6aa7699bf6ac69ad061b1c1a5c673d9322586903",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/5fda9e8a2dca0024976959dcd1089128460d46d1/entregar-issue/scripts/report_controller_baseline.py"
+        },
+        {
+          "path": "entregar-issue/references/controller-baseline-flows.json",
+          "status": "observed",
+          "sha256": "9b8a4af7db19ab8980b1294480865a8609b4ee3907f1cef3df586d4fd9ca4754",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/5fda9e8a2dca0024976959dcd1089128460d46d1/entregar-issue/references/controller-baseline-flows.json"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16668395836,
+          "name": "auditar-issue-skill-5fda9e8a2dca0024976959dcd1089128460d46d1",
+          "size_in_bytes": 266847,
+          "expired": false,
+          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+        },
+        {
+          "id": 16667598580,
+          "name": "entregar-issue-skill-5fda9e8a2dca0024976959dcd1089128460d46d1",
+          "size_in_bytes": 771226,
+          "expired": false,
+          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+        }
+      ],
+      "mode": "fixture-versus-operation-separated",
+      "provenance": "observed-original-run",
+      "comparable": false,
+      "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente"
+    },
+    {
+      "id": "B1",
+      "cohort": "post-pr-17",
+      "phase": "historical-original",
+      "identity": {
+        "repository": "crgasparoto-br/solverskills",
+        "subject_sha": "bb518ef9cd95ab10cd45138b38234c2a9742e7d8",
+        "tree_sha": "53990749881875b35d8329ba0ab4ee6e9e1ea767",
+        "base_branch": "main"
+      },
+      "workflow": {
+        "name": "Validate skills",
+        "run_id": 49098532409,
+        "run_url": "https://github.com/crgasparoto-br/solverskills/actions/runs/49098532409",
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-13T10:30:03Z",
+        "updated_at": "2026-12-13T10:34:57Z",
+        "wall_seconds": 294.0,
+        "created_at": "2026-12-13T10:30:03Z",
+        "queue_seconds": 0.0
+      },
+      "jobs": [
+        {
+          "id": 151031080852,
+          "name": "Structure and tests",
+          "conclusion": "success",
+          "started_at": "2026-12-13T10:30:05Z",
+          "completed_at": "2026-12-13T10:34:56Z",
+          "steps": 32
+        }
+      ],
+      "metrics": {
+        "status": "observed",
+        "passed": 4395,
+        "subtests": 76,
+        "pytest_seconds": 190.4
+      },
+      "attribution": {
+        "suite": {
+          "kind": "operation",
+          "status": "observed",
+          "run_id": 49098532409,
+          "attempt": 1
+        },
+        "fixture_flows": {
+          "status": "fixture-reference",
+          "source": "entregar-issue/references/controller-baseline-flows.json",
+          "scenarios": [
+            "normal",
+            "remediation",
+            "resume",
+            "recoverable-failure",
+            "limit"
+          ],
+          "not_observed_in_run": true
+        },
+        "operations": {
+          "runs": 1,
+          "jobs": 1,
+          "retries": 0,
+          "subprocesses": {
+            "status": "UNKNOWN",
+            "reason": "o run oficial não instrumenta processos transitivos"
+          },
+          "github_operations": {
+            "status": "UNKNOWN",
+            "reason": "chamadas GitHub não são instrumentadas pelo workflow"
+          },
+          "suite_errors": 0,
+          "denominator": "casos do JUnit e resumo do pytest do run exato"
+        }
+      },
+      "material_inputs": [
+        {
+          "path": "config/context-budget.json",
+          "status": "observed",
+          "sha256": "fc975629a7fb86b947b0759c260b7b6357dd70d82f9b9f3fa83304cffb894ef2",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/bb518ef9cd95ab10cd45138b38234c2a9742e7d8/config/context-budget.json"
+        },
+        {
+          "path": "pytest.ini",
+          "status": "observed",
+          "sha256": "09f1a1c98d995d5187690a75bd283e4c6930890788327e7745f9b3e7254ff452",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/bb518ef9cd95ab10cd45138b38234c2a9742e7d8/pytest.ini"
+        },
+        {
+          "path": ".github/workflows/validate.yml",
+          "status": "observed",
+          "sha256": "1879645da961d09aa652ff3f5731d49036049a4795943dd3523f6fc747334bca",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/bb518ef9cd95ab10cd45138b38234c2a9742e7d8/.github/workflows/validate.yml"
+        },
+        {
+          "path": "scripts/measure_controller_baseline_ci.py",
+          "status": "observed",
+          "sha256": "26675e44f750b6888bb1647189747d13059d0f7e0f4fe0a2a585e5ad269f4faf",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/bb518ef9cd95ab10cd45138b38234c2a9742e7d8/scripts/measure_controller_baseline_ci.py"
+        },
+        {
+          "path": "entregar-issue/scripts/report_controller_baseline.py",
+          "status": "observed",
+          "sha256": "8e8ba60b96a640a7373f76da6aa7699bf6ac69ad061b1c1a5c673d9322586903",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/bb518ef9cd95ab10cd45138b38234c2a9742e7d8/entregar-issue/scripts/report_controller_baseline.py"
+        },
+        {
+          "path": "entregar-issue/references/controller-baseline-flows.json",
+          "status": "observed",
+          "sha256": "9b8a4af7db19ab8980b1294480865a8609b4ee3907f1cef3df586d4fd9ca4754",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/bb518ef9cd95ab10cd45138b38234c2a9742e7d8/entregar-issue/references/controller-baseline-flows.json"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16670131192,
+          "name": "auditar-issue-skill-bb518ef9cd95ab10cd45138b38234c2a9742e7d8",
+          "size_in_bytes": 266847,
+          "expired": false,
+          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+        },
+        {
+          "id": 16669732766,
+          "name": "entregar-issue-skill-bb518ef9cd95ab10cd45138b38234c2a9742e7d8",
+          "size_in_bytes": 771226,
+          "expired": false,
+          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+        }
+      ],
+      "mode": "fixture-versus-operation-separated",
+      "provenance": "observed-original-run",
+      "comparable": false,
+      "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente"
+    },
+    {
+      "id": "G0",
+      "cohort": "pre-issue-3",
+      "phase": "pre-intervention",
+      "identity": {
+        "repository": "crgasparoto-br/solverskills",
+        "subject_sha": "3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+        "tree_sha": "a56d83011b844aa7b3e02547c1c83f5083c1018f",
+        "base_branch": "main"
+      },
+      "workflow": {
+        "name": "Validate skills",
+        "run_id": 49116701652,
+        "run_url": "https://github.com/crgasparoto-br/solverskills/actions/runs/49116701652",
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-13T13:40:30Z",
+        "updated_at": "2026-12-13T13:44:16Z",
+        "wall_seconds": 226.0,
+        "created_at": "2026-12-13T13:40:30Z",
+        "queue_seconds": 0.0
+      },
+      "jobs": [
+        {
+          "id": 151088499150,
+          "name": "Structure and tests",
+          "conclusion": "success",
+          "started_at": "2026-12-13T13:40:32Z",
+          "completed_at": "2026-12-13T13:44:16Z",
+          "steps": 32
+        }
+      ],
+      "metrics": {
+        "status": "observed",
+        "passed": 4400,
+        "subtests": 76,
+        "pytest_seconds": 144.54
+      },
+      "attribution": {
+        "suite": {
+          "kind": "operation",
+          "status": "observed",
+          "run_id": 49116701652,
+          "attempt": 1
+        },
+        "fixture_flows": {
+          "status": "fixture-reference",
+          "source": "entregar-issue/references/controller-baseline-flows.json",
+          "scenarios": [
+            "normal",
+            "remediation",
+            "resume",
+            "recoverable-failure",
+            "limit"
+          ],
+          "not_observed_in_run": true
+        },
+        "operations": {
+          "runs": 1,
+          "jobs": 1,
+          "retries": 0,
+          "subprocesses": {
+            "status": "UNKNOWN",
+            "reason": "o run oficial não instrumenta processos transitivos"
+          },
+          "github_operations": {
+            "status": "UNKNOWN",
+            "reason": "chamadas GitHub não são instrumentadas pelo workflow"
+          },
+          "suite_errors": 0,
+          "denominator": "casos do JUnit e resumo do pytest do run exato"
+        }
+      },
+      "material_inputs": [
+        {
+          "path": "config/context-budget.json",
+          "status": "observed",
+          "sha256": "fc975629a7fb86b947b0759c260b7b6357dd70d82f9b9f3fa83304cffb894ef2",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/config/context-budget.json"
+        },
+        {
+          "path": "pytest.ini",
+          "status": "observed",
+          "sha256": "09f1a1c98d995d5187690a75bd283e4c6930890788327e7745f9b3e7254ff452",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/pytest.ini"
+        },
+        {
+          "path": ".github/workflows/validate.yml",
+          "status": "observed",
+          "sha256": "1879645da961d09aa652ff3f5731d49036049a4795943dd3523f6fc747334bca",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/.github/workflows/validate.yml"
+        },
+        {
+          "path": "scripts/measure_controller_baseline_ci.py",
+          "status": "observed",
+          "sha256": "26675e44f750b6888bb1647189747d13059d0f7e0f4fe0a2a585e5ad269f4faf",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/scripts/measure_controller_baseline_ci.py"
+        },
+        {
+          "path": "entregar-issue/scripts/report_controller_baseline.py",
+          "status": "observed",
+          "sha256": "8e8ba60b96a640a7373f76da6aa7699bf6ac69ad061b1c1a5c673d9322586903",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/scripts/report_controller_baseline.py"
+        },
+        {
+          "path": "entregar-issue/references/controller-baseline-flows.json",
+          "status": "observed",
+          "sha256": "9b8a4af7db19ab8980b1294480865a8609b4ee3907f1cef3df586d4fd9ca4754",
+          "url": "https://github.com/crgasparoto-br/solverskills/blob/3d33ec49e9a9b0028831a535e22614575cbfb5a3/entregar-issue/references/controller-baseline-flows.json"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16677651309,
+          "name": "auditar-issue-skill-3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+          "size_in_bytes": 266847,
+          "expired": false,
+          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+        },
+        {
+          "id": 16677635985,
+          "name": "entregar-issue-skill-3d33ec49e9a9b0028831a535e22614575cbfb5a3",
+          "size_in_bytes": 771226,
+          "expired": false,
+          "digest": "UNKNOWN: GitHub API publica id/tamanho, não digest do pacote"
+        }
+      ],
+      "mode": "fixture-versus-operation-separated",
+      "provenance": "observed-original-run",
+      "comparable": false,
+      "comparison_reason": "identidades e intervenções distintas; não comparar automaticamente"
+    }
+  ]
+}
