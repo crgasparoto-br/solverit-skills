@@ -1591,7 +1591,7 @@
           "id": "OBS-245-001",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Inventário de workflows e bytes estáticos disponível; falta medir operações e custos dos dois control planes sob workload comparável.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1599,7 +1599,7 @@
           "id": "OBS-245-002",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Há checkpoints Git e run fixados; falta baseline por fase e perfil com amostra observada sem incluir conteúdo de sessão.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1607,7 +1607,7 @@
           "id": "OBS-245-003",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Resumo agregado do pytest não dá coleta, duração por caso, setup/teardown ou repetição entre etapas.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1615,7 +1615,7 @@
           "id": "OBS-245-004",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Bytes estáticos já têm unidade fonte; referências lidas, delegações e tempos de sessão não foram instrumentados.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1638,7 +1638,7 @@
           "id": "OBS-245-005",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Falta prova de paridade do relatório de eficiência com o esquema existente em uma execução observada, com todos os denominadores.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1646,7 +1646,7 @@
           "id": "OBS-245-006",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Fixture do mesmo blob e digests publicados estão identificados; ainda faltam bytes autenticados do JUnit para cobertura completa.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1669,7 +1669,7 @@
           "id": "OBS-245-007",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "A execução disponível não oferece ranking de hotspots por contribuição e risco; não remover teste por duração agregada.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1677,7 +1677,7 @@
           "id": "OBS-245-008",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "O validador do dossiê é reproduzível, mas não demonstra paridade da saída humana e por agente no relatório oficial.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1685,7 +1685,7 @@
           "id": "OBS-245-009",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "A configuração fornece certos limites; consumo observado por fase, causa de recusa e ownership ainda não foram reconciliados.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1708,7 +1708,7 @@
           "id": "OBS-245-010",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Contagem de workflows não mede retry lógico, reconciliação remota, cache ou espera externa por fase.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1716,7 +1716,7 @@
           "id": "OBS-245-011",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Sem JUnit original autenticado, não separam-se testes executados, subtestes, casos ignorados e integrações MCP.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1739,7 +1739,7 @@
           "id": "OBS-245-012",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Resumo terminal mede duração agregada; faltam spans por caso e módulo e medidas de coleta, subprocesso e espera.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1762,7 +1762,7 @@
           "id": "OBS-245-013",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Inventário inicial não comprova sobreposição de trabalho entre avaliadores, nem atribuição de hotspots por identidade.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1785,7 +1785,7 @@
           "id": "OBS-245-014",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Falta provar consumo do mesmo relatório por #247 e #248 com mapeamento autenticado de teste, risco e oráculo.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1793,7 +1793,7 @@
           "id": "OBS-245-015",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "A coorte da Skill está registrada à parte; falta reconciliação de custódia histórica e de todas as configurações e regras da intervenção.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1801,7 +1801,7 @@
           "id": "OBS-245-016",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Classificação em fixture não comprova repetição, desvio de plano ou retomada de uma sessão real.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1809,7 +1809,7 @@
           "id": "OBS-245-017",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Denominador terminal do pytest está separado do JUnit desconhecido; não há recibo autorizado de sessão nem métricas privadas.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1817,7 +1817,7 @@
           "id": "OBS-245-018",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Há B0/B1/G0, mas falta inventário completo de ambiente, orçamento e observáveis em cada intervenção relevante.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1825,7 +1825,7 @@
           "id": "OBS-245-019",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Vários campos já são UNKNOWN; falta confirmar que todos os indicadores faltantes têm motivo e independência de denominador.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1833,7 +1833,7 @@
           "id": "OBS-245-020",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "As coletas registradas não provam proporcionalidade global, nem ausência de conteúdo sensível em todo o pipeline.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1841,7 +1841,7 @@
           "id": "OBS-245-021",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Não há integração observada que prove a restrição de todas as rotas; a convenção não autoriza VPS nem credencial externa.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1849,7 +1849,7 @@
           "id": "OBS-245-022",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Os checks técnicos não autenticam por si a separação da revisão ou enforcement de toda a linhagem.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1857,7 +1857,7 @@
           "id": "OBS-245-023",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Há reuso de mecanismo; falta uma matriz de responsabilidade que demonstre que nenhum requisito canônico foi substituído.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1865,7 +1865,7 @@
           "id": "OBS-245-024",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Os bytes das duas Skills são registrados; falta comprovar a reprodução do relatório completo e sua separação operacional.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1888,7 +1888,7 @@
           "id": "OBS-245-025",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Alguns negativos existem, mas ainda não há uma matriz autenticada de todos os eixos de recusa e respectivos testes.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1911,7 +1911,7 @@
           "id": "OBS-245-026",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Quatro cenários da fixture estão fixados; falta duração observada por etapa e reprodução pelo consumidor subsequente.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1919,7 +1919,7 @@
           "id": "OBS-245-027",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "O SHA atual ainda precisa de parecer independente para o delta; checks técnicos não são substituto.",
           "main_paths": [],
           "main_tests": []
         },
@@ -1927,7 +1927,7 @@
           "id": "OBS-245-028",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "A fixture contém limit e recovery; consumo real de orçamento por cenário e operacionalidade de falhas ficam desconhecidos.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1950,7 +1950,7 @@
           "id": "OBS-245-029",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Deduplicação local de IDs JUnit não prova atribuição única entre entregar-issue e corrigir-ci.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1973,7 +1973,7 @@
           "id": "OBS-245-030",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Sem inventário nominal autenticado em JUnit, resumo não permite distinguir módulos, casos ignorados ou integrações MCP.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -1996,7 +1996,7 @@
           "id": "OBS-245-031",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Há negativos parciais no código; faltam evidências comparáveis de cobertura conjunta para runner, coorte e total de testes.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -2019,7 +2019,7 @@
           "id": "OBS-245-032",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Não há demonstração de #247 e #248 consumindo a mesma baseline com workload equivalente.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2027,7 +2027,7 @@
           "id": "OBS-245-033",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Preservação histórica não é reconstrução do que estava indisponível; readbacks G0 ainda exigem matriz de custódia.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2035,7 +2035,7 @@
           "id": "OBS-245-034",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Eventos fixture sintetizados não demonstram os cinco comportamentos em sessão observada nem um ganho real.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -2058,7 +2058,7 @@
           "id": "OBS-245-035",
           "disposition": "UNKNOWN",
           "classification": "unverified",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Identidades B0/B1/G0 estão separadas; não há amostragem e atribuição individual da totalidade das intervenções.",
           "main_paths": [],
           "main_tests": [],
           "candidate_evidence": {
@@ -2192,7 +2192,7 @@
           "id": "OBS-88-001",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "A leitura existe em perfil separado; não há prova de homologação de um publicador de escrita na arquitetura descartada.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2200,7 +2200,7 @@
           "id": "OBS-88-002",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "O MCP de auditoria observado não demonstra ingestão de requisitos e plano de entrega por um perfil de escrita.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2208,7 +2208,7 @@
           "id": "OBS-88-003",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Origem obrigatória em develop pertence à arquitetura antiga; a main única preserva a exigência de branch protegida sem equivalência automática.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2216,7 +2216,7 @@
           "id": "OBS-88-004",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Uso de SHA esperado em ações específicas não é homologação de escrita concorrente em todo o perfil.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2224,7 +2224,7 @@
           "id": "OBS-88-005",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Destino develop pertence ao fluxo anterior; ainda se exige vínculo issue/PR e CI na rota main do sucessor.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2232,7 +2232,7 @@
           "id": "OBS-88-006",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "O runner hospedado executa CI, mas não equivale a validação do executor e de seus limites no projeto histórico.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2240,7 +2240,7 @@
           "id": "OBS-88-007",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Regras atuais de main bloqueiam force-push e exclusão; não provam veto por ferramenta ou política de merge em todo cliente.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2248,7 +2248,7 @@
           "id": "OBS-88-008",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Registro de CI e PR não prova trilha OAuth por operação nem minimização de conteúdo em todos os logs.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2256,7 +2256,7 @@
           "id": "OBS-88-009",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Há escopo de leitura em um MCP; não se concede por inferência privilégios Contents/PR ou Issues de escrita.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2264,7 +2264,7 @@
           "id": "OBS-88-010",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "A autenticação do MCP de leitura é evidência de uma interface; perfis de escrita e suas autorizações seguem sem prova.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2272,7 +2272,7 @@
           "id": "OBS-88-011",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Existe allowlist de repositórios e validação de leitura; faltam invariantes de escrita em arquivos sensitivos e shells.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2280,7 +2280,7 @@
           "id": "OBS-88-012",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "O escopo visto é de leitura; rotação, revogação e bloqueio de replay não foram certificados para escrita.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2288,7 +2288,7 @@
           "id": "OBS-88-013",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Allowlist limita recursos, mas não comprova que instruções de dados externos não afetam todos os operadores.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2296,7 +2296,7 @@
           "id": "OBS-88-014",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Não confundir atestação de operador único com independência de identidade; nenhum perfil pode certificar seu candidato.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2304,7 +2304,7 @@
           "id": "OBS-88-015",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "O servidor de escrita na VPS foi abandonado; as quatro superfícies de leitura têm continuidade própria, não prova desse servidor.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2312,7 +2312,7 @@
           "id": "OBS-88-016",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Manuais de deployment na VPS ficaram sem aplicação; manter explícitos o escopo de escrita e o procedimento de rollback vigente.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2320,7 +2320,7 @@
           "id": "OBS-88-017",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Testes de autorização de leitura não certificam a matriz de recusa completa do antigo perfil de escrita.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2328,7 +2328,7 @@
           "id": "OBS-88-018",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "CI disponível confirma escopos testados; nenhuma homologação ponta a ponta do serviço histórico pode ser transferida.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2336,7 +2336,7 @@
           "id": "OBS-88-019",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Faltam recibos de observação material em todas as operações de escrita, não apenas estado final de PR.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2344,7 +2344,7 @@
           "id": "OBS-88-020",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "O código preserva superfície de leitura; requer evidência contemporânea de funcionamento operacional sem escrita.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2352,7 +2352,7 @@
           "id": "OBS-88-021",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "O encadeamento com develop na VPS é histórico; necessidade de demonstrar operação do sucessor é separada e em main.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2360,7 +2360,7 @@
           "id": "OBS-88-022",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Negativos de leitura sem OAuth não demonstram o endpoint de escrita do serviço que não foi ativado.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2368,7 +2368,7 @@
           "id": "OBS-88-023",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Ruleset da main não valida isoladamente todas as chamadas, exclusões de arquivos ou repositórios externos.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2376,7 +2376,7 @@
           "id": "OBS-88-024",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Um compare-and-set por operação não prova que todas as rotas bloqueiam concorrência silenciosa.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2384,7 +2384,7 @@
           "id": "OBS-88-025",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Não ver segredo nos registros amostrados não prova ausência em todos os retornos, logs e commits.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2392,7 +2392,7 @@
           "id": "OBS-88-026",
           "disposition": "UNKNOWN",
           "classification": "residual-write-control",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "CI verde é observação separada da auditoria exact-SHA do candidato que publicou a evidência.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2400,7 +2400,7 @@
           "id": "OBS-88-027",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Plano de deployment e reversão na VPS aposentado; o sucessor requer sua própria prova quando aplicável.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2408,7 +2408,7 @@
           "id": "OBS-88-028",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "O workspace remoto de training-system com branch develop não faz parte da main única; compatibilidade externa exige recorte próprio.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2416,7 +2416,7 @@
           "id": "OBS-88-029",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Runner GitHub registra logs de CI; não comprova workspace da VPS nem disponibilização de todos os resultados ao Chat.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2424,7 +2424,7 @@
           "id": "OBS-88-030",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Não homologar remediação automatizada por evidência de um CI saudável; trilha de falha e correção segue sem verificação.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2432,7 +2432,7 @@
           "id": "OBS-88-031",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Isolamento do host da VPS não é aplicável à rota adotada; o controle residual de não expor credenciais permanece.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2440,7 +2440,7 @@
           "id": "OBS-88-032",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Ruleset da main não testa executor aposentado; nenhuma evidência deve autorizar escrita direta.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2448,7 +2448,7 @@
           "id": "OBS-88-033",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Recuperação de job e disponibilidade do SSH eram obrigações do executor VPS não adotado; não presumir idempotência da rota atual.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2456,7 +2456,7 @@
           "id": "OBS-88-034",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Reinício do serviço VPS não foi homologado; no sucessor a trilha retomável deve ser demonstrada separadamente.",
           "main_paths": [],
           "main_tests": []
         },
@@ -2464,7 +2464,7 @@
           "id": "OBS-88-035",
           "disposition": "UNKNOWN",
           "classification": "legacy-architecture-or-mixed",
-          "reason": "Sem prova discriminante por obrigação; referências do owner são apenas pistas de investigação.",
+          "reason": "Não existe aceite transferível do piloto histórico; fluxo ponta a ponta na rota autorizada precisa de sua própria evidência.",
           "main_paths": [],
           "main_tests": []
         }

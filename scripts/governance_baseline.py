@@ -583,6 +583,96 @@ def verify_baseline_facets(root: Path, base_sha: str) -> None:
             raise ValueError("obligation-matrix: símbolo de capacidade ausente")
 
 
+# Reviewed on frozen issue bodies only; these are gaps, never acceptance.
+REVIEWED_BODY_HASHES = {
+    88: "ed8349aae768609400bb0d544c93c453185ce0cfad3d552d5e15277603ef4806",
+    245: "966b9542d55a9b60f63034a861196aee08e615b5fc7c6ee3880f4ba243c48ed8",
+}
+REVIEWED_GAPS = {
+    88: {
+        "OBS-88-001": "A leitura existe em perfil separado; não há prova de homologação de um publicador de escrita na arquitetura descartada.",
+        "OBS-88-002": "O MCP de auditoria observado não demonstra ingestão de requisitos e plano de entrega por um perfil de escrita.",
+        "OBS-88-003": "Origem obrigatória em develop pertence à arquitetura antiga; a main única preserva a exigência de branch protegida sem equivalência automática.",
+        "OBS-88-004": "Uso de SHA esperado em ações específicas não é homologação de escrita concorrente em todo o perfil.",
+        "OBS-88-005": "Destino develop pertence ao fluxo anterior; ainda se exige vínculo issue/PR e CI na rota main do sucessor.",
+        "OBS-88-006": "O runner hospedado executa CI, mas não equivale a validação do executor e de seus limites no projeto histórico.",
+        "OBS-88-007": "Regras atuais de main bloqueiam force-push e exclusão; não provam veto por ferramenta ou política de merge em todo cliente.",
+        "OBS-88-008": "Registro de CI e PR não prova trilha OAuth por operação nem minimização de conteúdo em todos os logs.",
+        "OBS-88-009": "Há escopo de leitura em um MCP; não se concede por inferência privilégios Contents/PR ou Issues de escrita.",
+        "OBS-88-010": "A autenticação do MCP de leitura é evidência de uma interface; perfis de escrita e suas autorizações seguem sem prova.",
+        "OBS-88-011": "Existe allowlist de repositórios e validação de leitura; faltam invariantes de escrita em arquivos sensitivos e shells.",
+        "OBS-88-012": "O escopo visto é de leitura; rotação, revogação e bloqueio de replay não foram certificados para escrita.",
+        "OBS-88-013": "Allowlist limita recursos, mas não comprova que instruções de dados externos não afetam todos os operadores.",
+        "OBS-88-014": "Não confundir atestação de operador único com independência de identidade; nenhum perfil pode certificar seu candidato.",
+        "OBS-88-015": "O servidor de escrita na VPS foi abandonado; as quatro superfícies de leitura têm continuidade própria, não prova desse servidor.",
+        "OBS-88-016": "Manuais de deployment na VPS ficaram sem aplicação; manter explícitos o escopo de escrita e o procedimento de rollback vigente.",
+        "OBS-88-017": "Testes de autorização de leitura não certificam a matriz de recusa completa do antigo perfil de escrita.",
+        "OBS-88-018": "CI disponível confirma escopos testados; nenhuma homologação ponta a ponta do serviço histórico pode ser transferida.",
+        "OBS-88-019": "Faltam recibos de observação material em todas as operações de escrita, não apenas estado final de PR.",
+        "OBS-88-020": "O código preserva superfície de leitura; requer evidência contemporânea de funcionamento operacional sem escrita.",
+        "OBS-88-021": "O encadeamento com develop na VPS é histórico; necessidade de demonstrar operação do sucessor é separada e em main.",
+        "OBS-88-022": "Negativos de leitura sem OAuth não demonstram o endpoint de escrita do serviço que não foi ativado.",
+        "OBS-88-023": "Ruleset da main não valida isoladamente todas as chamadas, exclusões de arquivos ou repositórios externos.",
+        "OBS-88-024": "Um compare-and-set por operação não prova que todas as rotas bloqueiam concorrência silenciosa.",
+        "OBS-88-025": "Não ver segredo nos registros amostrados não prova ausência em todos os retornos, logs e commits.",
+        "OBS-88-026": "CI verde é observação separada da auditoria exact-SHA do candidato que publicou a evidência.",
+        "OBS-88-027": "Plano de deployment e reversão na VPS aposentado; o sucessor requer sua própria prova quando aplicável.",
+        "OBS-88-028": "O workspace remoto de training-system com branch develop não faz parte da main única; compatibilidade externa exige recorte próprio.",
+        "OBS-88-029": "Runner GitHub registra logs de CI; não comprova workspace da VPS nem disponibilização de todos os resultados ao Chat.",
+        "OBS-88-030": "Não homologar remediação automatizada por evidência de um CI saudável; trilha de falha e correção segue sem verificação.",
+        "OBS-88-031": "Isolamento do host da VPS não é aplicável à rota adotada; o controle residual de não expor credenciais permanece.",
+        "OBS-88-032": "Ruleset da main não testa executor aposentado; nenhuma evidência deve autorizar escrita direta.",
+        "OBS-88-033": "Recuperação de job e disponibilidade do SSH eram obrigações do executor VPS não adotado; não presumir idempotência da rota atual.",
+        "OBS-88-034": "Reinício do serviço VPS não foi homologado; no sucessor a trilha retomável deve ser demonstrada separadamente.",
+        "OBS-88-035": "Não existe aceite transferível do piloto histórico; fluxo ponta a ponta na rota autorizada precisa de sua própria evidência.",
+    },
+    245: {
+        "OBS-245-001": "Inventário de workflows e bytes estáticos disponível; falta medir operações e custos dos dois control planes sob workload comparável.",
+        "OBS-245-002": "Há checkpoints Git e run fixados; falta baseline por fase e perfil com amostra observada sem incluir conteúdo de sessão.",
+        "OBS-245-003": "Resumo agregado do pytest não dá coleta, duração por caso, setup/teardown ou repetição entre etapas.",
+        "OBS-245-004": "Bytes estáticos já têm unidade fonte; referências lidas, delegações e tempos de sessão não foram instrumentados.",
+        "OBS-245-005": "Falta prova de paridade do relatório de eficiência com o esquema existente em uma execução observada, com todos os denominadores.",
+        "OBS-245-006": "Fixture do mesmo blob e digests publicados estão identificados; ainda faltam bytes autenticados do JUnit para cobertura completa.",
+        "OBS-245-007": "A execução disponível não oferece ranking de hotspots por contribuição e risco; não remover teste por duração agregada.",
+        "OBS-245-008": "O validador do dossiê é reproduzível, mas não demonstra paridade da saída humana e por agente no relatório oficial.",
+        "OBS-245-009": "A configuração fornece certos limites; consumo observado por fase, causa de recusa e ownership ainda não foram reconciliados.",
+        "OBS-245-010": "Contagem de workflows não mede retry lógico, reconciliação remota, cache ou espera externa por fase.",
+        "OBS-245-011": "Sem JUnit original autenticado, não separam-se testes executados, subtestes, casos ignorados e integrações MCP.",
+        "OBS-245-012": "Resumo terminal mede duração agregada; faltam spans por caso e módulo e medidas de coleta, subprocesso e espera.",
+        "OBS-245-013": "Inventário inicial não comprova sobreposição de trabalho entre avaliadores, nem atribuição de hotspots por identidade.",
+        "OBS-245-014": "Falta provar consumo do mesmo relatório por #247 e #248 com mapeamento autenticado de teste, risco e oráculo.",
+        "OBS-245-015": "A coorte da Skill está registrada à parte; falta reconciliação de custódia histórica e de todas as configurações e regras da intervenção.",
+        "OBS-245-016": "Classificação em fixture não comprova repetição, desvio de plano ou retomada de uma sessão real.",
+        "OBS-245-017": "Denominador terminal do pytest está separado do JUnit desconhecido; não há recibo autorizado de sessão nem métricas privadas.",
+        "OBS-245-018": "Há B0/B1/G0, mas falta inventário completo de ambiente, orçamento e observáveis em cada intervenção relevante.",
+        "OBS-245-019": "Vários campos já são UNKNOWN; falta confirmar que todos os indicadores faltantes têm motivo e independência de denominador.",
+        "OBS-245-020": "As coletas registradas não provam proporcionalidade global, nem ausência de conteúdo sensível em todo o pipeline.",
+        "OBS-245-021": "Não há integração observada que prove a restrição de todas as rotas; a convenção não autoriza VPS nem credencial externa.",
+        "OBS-245-022": "Os checks técnicos não autenticam por si a separação da revisão ou enforcement de toda a linhagem.",
+        "OBS-245-023": "Há reuso de mecanismo; falta uma matriz de responsabilidade que demonstre que nenhum requisito canônico foi substituído.",
+        "OBS-245-024": "Os bytes das duas Skills são registrados; falta comprovar a reprodução do relatório completo e sua separação operacional.",
+        "OBS-245-025": "Alguns negativos existem, mas ainda não há uma matriz autenticada de todos os eixos de recusa e respectivos testes.",
+        "OBS-245-026": "Quatro cenários da fixture estão fixados; falta duração observada por etapa e reprodução pelo consumidor subsequente.",
+        "OBS-245-027": "O SHA atual ainda precisa de parecer independente para o delta; checks técnicos não são substituto.",
+        "OBS-245-028": "A fixture contém limit e recovery; consumo real de orçamento por cenário e operacionalidade de falhas ficam desconhecidos.",
+        "OBS-245-029": "Deduplicação local de IDs JUnit não prova atribuição única entre entregar-issue e corrigir-ci.",
+        "OBS-245-030": "Sem inventário nominal autenticado em JUnit, resumo não permite distinguir módulos, casos ignorados ou integrações MCP.",
+        "OBS-245-031": "Há negativos parciais no código; faltam evidências comparáveis de cobertura conjunta para runner, coorte e total de testes.",
+        "OBS-245-032": "Não há demonstração de #247 e #248 consumindo a mesma baseline com workload equivalente.",
+        "OBS-245-033": "Preservação histórica não é reconstrução do que estava indisponível; readbacks G0 ainda exigem matriz de custódia.",
+        "OBS-245-034": "Eventos fixture sintetizados não demonstram os cinco comportamentos em sessão observada nem um ganho real.",
+        "OBS-245-035": "Identidades B0/B1/G0 estão separadas; não há amostragem e atribuição individual da totalidade das intervenções.",
+    },
+}
+
+
+def reviewed_gap(source: dict[str, Any], item: dict[str, Any]) -> str:
+    number = source["number"]
+    if source["body"]["sha256"] != REVIEWED_BODY_HASHES.get(number):
+        return REVIEW_REASON
+    return REVIEWED_GAPS.get(number, {}).get(item["id"], REVIEW_REASON)
+
+
 def obligation_details(source: dict[str, Any]) -> list[dict[str, Any]]:
     rows = []
     for item in source["obligations"]:
@@ -592,7 +682,7 @@ def obligation_details(source: dict[str, Any]) -> list[dict[str, Any]]:
                               if int(item["id"].rsplit("-", 1)[1]) in ARCHITECTURE_OR_MIXED_88
                               else "residual-write-control")
         detail = {"id": item["id"], "disposition": "UNKNOWN", "classification": classification,
-                  "reason": REVIEW_REASON, "main_paths": [], "main_tests": []}
+                  "reason": reviewed_gap(source, item), "main_paths": [], "main_tests": []}
         evidence = candidate_evidence(source, item)
         if evidence is not None:
             detail["candidate_evidence"] = evidence

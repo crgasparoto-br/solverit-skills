@@ -317,3 +317,22 @@ def test_manual_reconciliation_checks_comment_identity_and_coverage(change):
         manual["rows"].pop(index)
     with pytest.raises(ValueError, match=r"origem divergente|identidade da âncora|âncora omitida"):
         baseline.validate_manual_obligations(ROOT, snapshots, coverage, manual)
+
+
+@pytest.mark.parametrize("number", (88, 245))
+def test_reviewed_gaps_are_specific_and_never_transfer_acceptance(number):
+    sources = baseline.load_snapshots(ROOT)["origins"]
+    source = next(row for row in sources if row["number"] == number)
+    details = baseline.obligation_details(source)
+    assert len(details) == len({row["reason"] for row in details}) == 35
+    assert all(row["reason"] != baseline.REVIEW_REASON and row["disposition"] == "UNKNOWN" for row in details)
+
+    changed = copy.deepcopy(source)
+    changed["body"]["sha256"] = "0" * 64
+    assert all(row["reason"] == baseline.REVIEW_REASON for row in baseline.obligation_details(changed))
+
+    matrix = load("docs/governance/obligation-matrix.json")
+    row = next(row for row in matrix["rows"] if row["source_number"] == number)
+    row["obligation_details"][0]["reason"] = row["obligation_details"][1]["reason"]
+    with pytest.raises(ValueError, match="disposição individual divergente"):
+        baseline.validate_matrix(ROOT, baseline.load_snapshots(ROOT), matrix)
