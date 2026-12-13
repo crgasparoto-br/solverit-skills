@@ -77,7 +77,7 @@ def test_token_is_step_scoped_and_only_check_write_is_granted():
 def test_concurrency_serializes_events_without_cancelling_newer_revocations():
     config = workflow()
     assert config["concurrency"]["cancel-in-progress"] == "false"
-    assert config["concurrency"]["queue"] == "max"
+    assert set(config["concurrency"]) == {"group", "cancel-in-progress"}
     assert "github.repository" in config["concurrency"]["group"]
 
 

@@ -26,7 +26,6 @@ permissions:
 concurrency:
   group: session-review-${{ github.repository }}
   cancel-in-progress: false
-  queue: max
 
 jobs:
   verify:

@@ -28,7 +28,6 @@ permissions:
 concurrency:
   group: solo-audit-attestation-${{ github.repository }}
   cancel-in-progress: false
-  queue: max
 
 jobs:
   revalidate:
