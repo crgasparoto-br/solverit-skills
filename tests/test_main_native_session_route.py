@@ -169,7 +169,9 @@ def test_main_workflow_isolated_and_never_a_release_or_review_issuer():
 
 
 @pytest.mark.parametrize("field", [None, "base_ref", "legacy_handoff_required", "contract.path",
-                                   "m1-valid", "m1-downgrade", "m1-missing-control", "m1-wrong-command"])
+                                   "m1-valid", "m1-downgrade", "m1-missing-control", "m1-wrong-command",
+                                   "baseline-valid", "baseline-downgrade", "baseline-missing-control",
+                                   "baseline-wrong-command", "combined-valid"])
 def test_main_revalidates_artifact_policy_independently(tmp_path, monkeypatch, field):
     sys.path.insert(0, str(TOOL.parent))
     candidate_index = importlib.import_module("build_test_candidate_index")
@@ -190,16 +192,33 @@ def test_main_revalidates_artifact_policy_independently(tmp_path, monkeypatch, f
     log = b"one control passed"
     junit = tmp_path / "pytest-exact-head.xml"
     isolation = importlib.import_module("run_main_evidence_tests")
-    m1 = str(field).startswith("m1-")
-    lane = isolation.EXTENDED_TEST_TARGETS if m1 else isolation.TEST_TARGETS
-    suites = [Path(name).stem for name in isolation.M1_TEST_TARGETS]
-    reported = suites[:1] if field == "m1-missing-control" else suites if m1 else []
+    m1 = str(field).startswith("m1-") or field == "combined-valid"
+    baseline = str(field).startswith("baseline-") or field == "combined-valid"
+    lane = isolation.TEST_TARGETS
+    if m1:
+        lane += isolation.M1_TEST_TARGETS
+    if baseline:
+        lane += isolation.BASELINE_TEST_TARGETS
+    suites = [
+        Path(name).stem
+        for name in (
+            *(isolation.M1_TEST_TARGETS if m1 else ()),
+            *(isolation.BASELINE_TEST_TARGETS if baseline else ()),
+        )
+    ]
+    reported = suites
+    if field == "m1-missing-control":
+        reported = suites[:1]
+    elif field == "baseline-missing-control":
+        reported = []
     xml = '<testsuite><testcase classname="module" name="test_control"/>'
     xml += "".join(f'<testcase classname="tests.{suite}" name="test_control"/>' for suite in reported)
     junit.write_bytes((xml + "</testsuite>").encode())
     (tmp_path / "pytest-exact-head.log").write_bytes(log)
-    receipt_lane = isolation.TEST_TARGETS if field == "m1-downgrade" else lane
-    recorded_command = isolation.TEST_COMMAND if field == "m1-wrong-command" else isolation.test_command(lane)
+    receipt_lane = isolation.TEST_TARGETS if field in {"m1-downgrade", "baseline-downgrade"} else lane
+    recorded_command = isolation.TEST_COMMAND if field in {
+        "m1-wrong-command", "baseline-wrong-command"
+    } else isolation.test_command(lane)
     blob = io.BytesIO()
     with zipfile.ZipFile(blob, "w") as package:
         payload = {
@@ -240,7 +259,7 @@ def test_main_revalidates_artifact_policy_independently(tmp_path, monkeypatch, f
         if path == f"/repos/{REPOSITORY}/git/trees/{tests_tree}":
             return {"sha": tests_tree, "truncated": False, "tree": [
                 {"path": f"{suite}.py", "type": "blob", "mode": "100644", "sha": blob_sha}
-                for suite in suites if m1
+                for suite in suites
             ]}
         assert path in records and not binary
         return records[path]
@@ -262,6 +281,9 @@ def test_main_revalidates_artifact_policy_independently(tmp_path, monkeypatch, f
         "m1-downgrade": "receipt differs",
         "m1-missing-control": "control inventory omits a required suite",
         "m1-wrong-command": "recorded main command",
+        "baseline-downgrade": "receipt differs",
+        "baseline-missing-control": "control inventory omits a required suite",
+        "baseline-wrong-command": "recorded main command",
     }
     if field in rejected:
         with pytest.raises(ValueError, match=rejected[field]):
@@ -271,7 +293,7 @@ def test_main_revalidates_artifact_policy_independently(tmp_path, monkeypatch, f
         assert metadata["artifact_id"] == 71
         assert metadata["technical_evidence_origin"] == origin
         assert metadata["audit_transport"] == "native-github-audit"
-        assert len(tests) == (3 if m1 else 1)
+        assert len(tests) == 1 + len(reported)
 
 
 @pytest.mark.parametrize("base,linear", [("main", True), ("main", False), ("develop", False)])

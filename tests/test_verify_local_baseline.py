@@ -13,7 +13,7 @@ from scripts import verify_local_baseline as baseline
 def report(monkeypatch: pytest.MonkeyPatch) -> dict:
     def fake_git(_root: Path, command: str, *args: str) -> bytes:
         if command == "cat-file":
-            return b"fixture"
+            return b"7" if args[0] == "-s" else b"fixture"
         return b"tree" if args[0].endswith("^{tree}") else b"blob"
 
     monkeypatch.setattr(baseline, "git", fake_git)
@@ -28,6 +28,7 @@ def report(monkeypatch: pytest.MonkeyPatch) -> dict:
                 "commit": sha,
                 "tree": "tree",
                 "normalized_case_denominator": None,
+                "denominator_reason": "not supported by static Git measurements",
                 "static_context_bytes": [
                     {"path": path, "blob_sha": "blob", "bytes": 7}
                     for path in sorted(baseline.PATHS)
@@ -90,4 +91,30 @@ def test_static_reader_rejects_duplicate_checkpoint(report: dict) -> None:
 def test_static_reader_rejects_wrong_blob(report: dict) -> None:
     report["checkpoints"][0]["static_context_bytes"][0]["blob_sha"] = "different"
     with pytest.raises(ValueError, match="wrong blob or raw byte count"):
+        baseline.verify(Path(), report)
+
+
+def test_static_reader_rejects_missing_schema_fields(report: dict) -> None:
+    del report["checkpoints"][0]["denominator_reason"]
+    with pytest.raises(ValueError, match="invalid checkpoint schema"):
+        baseline.verify(Path(), report)
+
+
+def test_static_reader_rejects_oversized_report(tmp_path: Path) -> None:
+    path = tmp_path / "report.json"
+    path.write_bytes(b" " * (baseline.MAX_REPORT_BYTES + 1))
+    with pytest.raises(ValueError, match="report exceeds the read limit"):
+        baseline.load_report(path)
+
+
+def test_static_reader_rejects_oversized_blob(report: dict, monkeypatch: pytest.MonkeyPatch) -> None:
+    original_git = baseline.git
+
+    def fake_large_git(root: Path, command: str, *args: str) -> bytes:
+        if command == "cat-file" and args[0] == "-s":
+            return str(baseline.MAX_BLOB_BYTES + 1).encode()
+        return original_git(root, command, *args)
+
+    monkeypatch.setattr(baseline, "git", fake_large_git)
+    with pytest.raises(ValueError, match="blob exceeds the read limit"):
         baseline.verify(Path(), report)

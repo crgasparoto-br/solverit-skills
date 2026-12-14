@@ -45,7 +45,16 @@ M1_TEST_TARGETS = (
     "tests/test_external_homologation.py",
     "tests/test_external_homologation_documentation.py",
 )
+BASELINE_TEST_TARGETS = ("tests/test_verify_local_baseline.py",)
 EXTENDED_TEST_TARGETS = TEST_TARGETS + M1_TEST_TARGETS
+BASELINE_LANE_TARGETS = TEST_TARGETS + BASELINE_TEST_TARGETS
+EXTENDED_BASELINE_TEST_TARGETS = TEST_TARGETS + M1_TEST_TARGETS + BASELINE_TEST_TARGETS
+TEST_LANES = (
+    TEST_TARGETS,
+    EXTENDED_TEST_TARGETS,
+    BASELINE_LANE_TARGETS,
+    EXTENDED_BASELINE_TEST_TARGETS,
+)
 # Pytest uses a class-qualified JUnit classname for the documentation unittest suite.
 _M1_JUNIT_CLASSNAMES = {
     "tests/test_external_homologation_documentation.py": frozenset({
@@ -55,23 +64,28 @@ _M1_JUNIT_CLASSNAMES = {
 
 
 def test_command(targets: tuple[str, ...]) -> str:
-    """Render one of the two host-known invocations; never interpolate material bytes."""
-    if targets not in (TEST_TARGETS, EXTENDED_TEST_TARGETS):
+    """Render a host-known invocation; never interpolate material bytes."""
+    if targets not in TEST_LANES:
         raise ValueError("unknown protected main test lane")
     return ("python -m pytest -vv --basetemp=/work/pytest --junitxml=/result/pytest-exact-head.xml "
             + " ".join(targets))
 
 
-def _targets_for_m1_count(count: int) -> tuple[str, ...]:
-    if count == 0:
-        return TEST_TARGETS
-    if count == len(M1_TEST_TARGETS):
-        return EXTENDED_TEST_TARGETS
-    raise ValueError("protected M1 test targets must be present as an exact pair")
+def _targets_for_optional_lanes(m1_count: int, baseline_count: int) -> tuple[str, ...]:
+    if m1_count not in (0, len(M1_TEST_TARGETS)):
+        raise ValueError("protected M1 test targets must be present as an exact pair")
+    if baseline_count not in (0, len(BASELINE_TEST_TARGETS)):
+        raise ValueError("protected baseline test target inventory is incomplete")
+    targets = TEST_TARGETS
+    if m1_count:
+        targets += M1_TEST_TARGETS
+    if baseline_count:
+        targets += BASELINE_TEST_TARGETS
+    return targets
 
 
 def select_test_targets(material: Path) -> tuple[str, ...]:
-    """Admit the two literal, ordinary M1 files as a pair in a trusted checkout."""
+    """Admit only literal, ordinary optional test targets in a trusted checkout."""
     test_dir = material / "tests"
     try:
         test_dir_info = test_dir.lstat()
@@ -80,17 +94,21 @@ def select_test_targets(material: Path) -> tuple[str, ...]:
         return TEST_TARGETS
     if not stat.S_ISDIR(test_dir_info.st_mode):
         raise ValueError("protected main test directory is not ordinary")
+    optional_targets = (*M1_TEST_TARGETS, *BASELINE_TEST_TARGETS)
     present = []
-    for name in M1_TEST_TARGETS:
+    for name in optional_targets:
         try:
             info = (material / name).lstat()
         except FileNotFoundError:
             present.append(False)
             continue
         if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-            raise ValueError("protected M1 test target is not ordinary")
+            raise ValueError("protected main test target is not ordinary")
         present.append(True)
-    return _targets_for_m1_count(sum(present))
+    return _targets_for_optional_lanes(
+        sum(present[:len(M1_TEST_TARGETS)]),
+        sum(present[len(M1_TEST_TARGETS):]),
+    )
 
 
 def _git_entry(tree: dict, name: str, *, types: tuple[tuple[str, str], ...]) -> dict | None:
@@ -134,10 +152,15 @@ def authenticated_test_targets(repo: str, head: str, api) -> tuple[str, ...]:
     if tests is None:
         return TEST_TARGETS
     children = _read_git_tree(api, path, tests["sha"])
-    return _targets_for_m1_count(sum(
+    optional_targets = (*M1_TEST_TARGETS, *BASELINE_TEST_TARGETS)
+    present = [
         _git_entry(children, Path(name).name, types=(("blob", "100644"), ("blob", "100755"))) is not None
-        for name in M1_TEST_TARGETS
-    ))
+        for name in optional_targets
+    ]
+    return _targets_for_optional_lanes(
+        sum(present[:len(M1_TEST_TARGETS)]),
+        sum(present[len(M1_TEST_TARGETS):]),
+    )
 
 
 MAX_BYTES = 8 * 1024 * 1024
@@ -282,7 +305,7 @@ def run(material: Path, locks: Path, wheels: Path, evidence: Path, head: str) ->
 def receipt(evidence: Path, head: str, *, targets: tuple[str, ...] = TEST_TARGETS) -> dict:
     # Legacy lane remains byte-for-byte unchanged. The new lane binds its exact command.
     command = test_command(targets)
-    extended = targets == EXTENDED_TEST_TARGETS
+    extended = targets != TEST_TARGETS
     fields = {"command": command} if extended else {}
     return {"schema_version": 2 if extended else 1, "material_head_sha": head,
             "image": IMAGE, "lane": list(targets), **fields,
@@ -356,26 +379,31 @@ def _read_record(path: Path) -> dict:
 
 
 def require_recorded_lane(facts: dict, index: dict, head: str, targets: tuple[str, ...]) -> None:
-    """Validate the actual recorded command and prove both M1 suites were collected."""
+    """Validate the recorded command and prove all selected control suites passed."""
     execution = facts.get("execution")
     if (facts.get("subject_sha") != head or index.get("subject_sha") != head
             or not isinstance(execution, dict) or execution.get("command") != test_command(targets)):
         raise ValueError("recorded main command or evidence subject differs from the protected test lane")
-    if targets == EXTENDED_TEST_TARGETS:
+    required_targets = []
+    if all(name in targets for name in M1_TEST_TARGETS):
+        required_targets.extend(M1_TEST_TARGETS)
+    if all(name in targets for name in BASELINE_TEST_TARGETS):
+        required_targets.extend(BASELINE_TEST_TARGETS)
+    if required_targets:
         tests = index.get("tests")
         if not isinstance(tests, list):
-            raise ValueError("protected M1 control inventory is malformed")
+            raise ValueError("protected main control inventory is malformed")
         suites = set()
         for item in tests:
             if isinstance(item, dict) and isinstance(item.get("id"), str) and item.get("status") == "passed":
                 suite, separator, case = item["id"].partition("::")
                 if separator and case:
                     suites.add(suite)
-        for name in M1_TEST_TARGETS:
+        for name in required_targets:
             suite = Path(name).stem
             accepted = {suite, f"tests.{suite}"} | _M1_JUNIT_CLASSNAMES.get(name, frozenset())
             if suites.isdisjoint(accepted):
-                raise ValueError("protected M1 control inventory omits a required suite")
+                raise ValueError("protected main control inventory omits a required suite")
 
 
 def main() -> int:

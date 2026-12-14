@@ -13,5 +13,10 @@ python scripts/verify_local_baseline.py
 
 O comando verifica commits, árvores, blobs, tamanhos e ausência de dupla contagem.
 Se um objeto Git não estiver disponível, a validação falha; não troca o checkpoint.
+O leitor aceita somente o esquema v3, limita o relatório a 16 KiB e cada blob
+projetado a 1 MiB.
+Na coleta nativa em PR, a política confiável inclui a suíte do leitor somente
+quando o HEAD material contém esse arquivo como blob Git regular; o JUnit precisa
+registrar a suíte aprovada nominalmente.
 O denominador de casos de teste continua desconhecido neste relatório. Isso não
 é evidência de CI, sessão real, tempo de execução ou aceite da #3.
