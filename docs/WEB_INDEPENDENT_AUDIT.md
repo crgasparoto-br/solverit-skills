@@ -474,9 +474,15 @@ obrigatorios no SHA. Cada requisito ainda precisa de tres controles
 distintos efetivamente aprovados no ZIP isolado. Se um criterio depender
 de Docker ou de outra capacidade nao oferecida no isolamento, ele fica
 bloqueado, sem substituir testes por skips ou invocar Docker privilegiado.
-Uma nova lane exige revisao da politica protegida, prova de isolamento e
-controles executados antes de integrar novos alvos; a PR nao amplia sua
-propria lista.
+
+A lane opcional `tests/test_verify_local_baseline.py` e fixa na politica
+protegida. O coletor a seleciona somente quando o HEAD testado contem esse
+caminho como blob Git regular; a verificacao do artefato deriva a mesma lane
+da arvore Git autenticada. O recibo vincula o comando exato, e o indice JUnit
+precisa registrar a suite nominalmente com casos aprovados. A ausencia do
+arquivo preserva a selecao anterior. A PR que adiciona essa lane nao altera
+a lista confiavel usada para coletar a si propria: a politica so passa a
+valer para futuras coletas depois de chegar a `main`.
 
 A mesma conta GitHub autorizada pode operar as duas conversas, mas a revisao
 deve acontecer em um contexto real e distinto. A referencia real da
