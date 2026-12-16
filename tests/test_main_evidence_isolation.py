@@ -78,6 +78,49 @@ def test_main_m1_lane_admits_only_exact_ordinary_pair(tmp_path, layout):
             runner.select_test_targets(tmp_path)
 
 
+@pytest.mark.parametrize("layout", ["absent", "present", "symlink", "directory", "hardlink", "parent-symlink"])
+def test_baseline_lane_admits_only_exact_ordinary_target(tmp_path, layout):
+    if layout == "parent-symlink":
+        other = tmp_path / "other"
+        other.mkdir()
+        (tmp_path / "tests").symlink_to(other, target_is_directory=True)
+    else:
+        (tmp_path / "tests").mkdir()
+    target = tmp_path / runner.BASELINE_TEST_TARGETS[0]
+    if layout == "present":
+        target.write_text("fixture")
+    elif layout == "symlink":
+        target.symlink_to(tmp_path / "outside")
+    elif layout == "directory":
+        target.mkdir()
+    elif layout == "hardlink":
+        outside = tmp_path / "outside"
+        outside.write_text("fixture")
+        target.hardlink_to(outside)
+
+    if layout == "absent":
+        assert runner.select_test_targets(tmp_path) == runner.TEST_TARGETS
+    elif layout == "present":
+        assert runner.select_test_targets(tmp_path) == runner.BASELINE_LANE_TARGETS
+        args = runner.docker_args(*(tmp_path,) * 4, HEAD, targets=runner.BASELINE_LANE_TARGETS)
+        assert args[-1].endswith("exec " + runner.test_command(runner.BASELINE_LANE_TARGETS))
+    else:
+        with pytest.raises(ValueError, match="protected main test"):
+            runner.select_test_targets(tmp_path)
+
+
+def test_baseline_lane_combines_only_complete_trusted_groups(tmp_path):
+    (tmp_path / "tests").mkdir()
+    (tmp_path / runner.BASELINE_TEST_TARGETS[0]).write_text("baseline fixture")
+    for target in runner.M1_TEST_TARGETS:
+        (tmp_path / target).write_text("M1 fixture")
+
+    assert runner.select_test_targets(tmp_path) == runner.EXTENDED_BASELINE_TEST_TARGETS
+    with pytest.raises(ValueError, match="M1 test targets must be present as an exact pair"):
+        (tmp_path / runner.M1_TEST_TARGETS[1]).unlink()
+        runner.select_test_targets(tmp_path)
+
+
 def test_main_m1_receipt_must_match_the_independently_selected_lane(tmp_path):
     (tmp_path / runner.LOG).write_bytes(b"test fixture")
     (tmp_path / runner.XML).write_bytes(b"<testsuite/>")
@@ -97,6 +140,18 @@ def test_main_m1_receipt_must_match_the_independently_selected_lane(tmp_path):
         receipt_file.write_text(json.dumps(invalid, sort_keys=True))
         with pytest.raises(ValueError, match="receipt differs"):
             runner.require_receipt(tmp_path, HEAD, targets=lane)
+
+
+def test_baseline_lane_receipt_binds_its_exact_command(tmp_path):
+    (tmp_path / runner.LOG).write_bytes(b"test fixture")
+    (tmp_path / runner.XML).write_bytes(b"<testsuite/>")
+    receipt_file = tmp_path / "main-test-containment.json"
+    lane = runner.BASELINE_LANE_TARGETS
+    receipt_file.write_text(json.dumps(runner.receipt(tmp_path, HEAD, targets=lane), sort_keys=True))
+
+    runner.require_receipt(tmp_path, HEAD, targets=lane)
+    with pytest.raises(ValueError, match="receipt differs"):
+        runner.require_receipt(tmp_path, HEAD)
 
 
 @pytest.mark.parametrize("kind", ["ordinary", "symlink", "large"])
@@ -120,17 +175,29 @@ def test_only_bounded_ordinary_result_crosses_boundary(tmp_path, monkeypatch, ki
 
 @pytest.mark.parametrize("change", [None, "log", "lane", "number", "head", "missing",
                                     "facts-command", "verify-head", "workflow-head", "wrong-workspace",
-                                    "M1-valid", "M1-downgrade", "M1-controls"])
+                                    "M1-valid", "M1-downgrade", "M1-controls",
+                                    "baseline-valid", "baseline-downgrade", "baseline-controls",
+                                    "combined-valid"])
 def test_host_receipt_validation_through_workflow_cli(tmp_path, change):
     material = tmp_path / "material"
     material.mkdir()
     subprocess.run(["git", "init", "-q", str(material)], check=True)
-    wanted = runner.EXTENDED_TEST_TARGETS if str(change).startswith("M1-") else runner.TEST_TARGETS
-    if wanted == runner.EXTENDED_TEST_TARGETS:
+    m1 = str(change).startswith("M1-") or change == "combined-valid"
+    baseline = str(change).startswith("baseline-") or change == "combined-valid"
+    wanted = runner.TEST_TARGETS
+    if m1:
+        wanted += runner.M1_TEST_TARGETS
+    if baseline:
+        wanted += runner.BASELINE_TEST_TARGETS
+    if m1 or baseline:
         (material / "tests").mkdir()
-        for target in runner.M1_TEST_TARGETS:
+        optional_targets = (
+            *(runner.M1_TEST_TARGETS if m1 else ()),
+            *(runner.BASELINE_TEST_TARGETS if baseline else ()),
+        )
+        for target in optional_targets:
             (material / target).write_text("fixture")
-        subprocess.run(["git", "-C", str(material), "add", "--", *runner.M1_TEST_TARGETS], check=True)
+        subprocess.run(["git", "-C", str(material), "add", "--", *optional_targets], check=True)
     subprocess.run(["git", "-C", str(material), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
                     "commit", "-q", "--allow-empty", "-m", "fixture"], check=True)
     head = subprocess.check_output(["git", "-C", str(material), "rev-parse", "HEAD"], text=True).strip()
@@ -147,7 +214,7 @@ def test_host_receipt_validation_through_workflow_cli(tmp_path, change):
         metadata["exit_code"] = 0.0
     elif change == "head":
         metadata["material_head_sha"] = "3" * 40
-    elif change == "M1-downgrade":
+    elif change in {"M1-downgrade", "baseline-downgrade"}:
         metadata = runner.receipt(evidence, head)
     if change != "missing":
         (evidence / "main-test-containment.json").write_text(json.dumps(metadata, sort_keys=True), encoding="utf-8")
@@ -168,16 +235,21 @@ def test_host_receipt_validation_through_workflow_cli(tmp_path, change):
     (evidence / "test-execution-facts.json").write_text(json.dumps({
         "subject_sha": head, "execution": {"command": command},
     }))
-    accepted = runner.M1_TEST_TARGETS if wanted == runner.EXTENDED_TEST_TARGETS else ()
+    accepted = [
+        *(runner.M1_TEST_TARGETS if m1 else ()),
+        *(runner.BASELINE_TEST_TARGETS if baseline else ()),
+    ]
     if change == "M1-controls":
         accepted = accepted[:1]
+    elif change == "baseline-controls":
+        accepted = [target for target in accepted if target in runner.M1_TEST_TARGETS]
     (evidence / "test-candidate-index.json").write_text(json.dumps({
         "subject_sha": head,
         "tests": [{"id": f"tests.{Path(item).stem}::test_fixture", "status": "passed"} for item in accepted],
     }))
     common = [sys.executable, "-I", str(SCRIPT), "--head", observed_head, "--evidence", str(evidence)]
     observed = subprocess.run([*common, "--verify"], env=env, capture_output=True, text=True, check=False)
-    assert observed.returncode == (0 if change in {None, "M1-valid"} else 2)
+    assert observed.returncode == (0 if change in {None, "M1-valid", "baseline-valid", "combined-valid"} else 2)
 
 
 _M1_DOC_MODULE = "tests.test_external_homologation_documentation"
@@ -202,6 +274,26 @@ def test_recorded_main_m1_lane_matches_only_fixed_junit_classname(suite, status,
         {"id": "tests.test_external_homologation::test_fixture", "status": "passed"},
         {"id": f"{suite}::test_appended_early_activation_exception_does_not_preserve_protected_bootstrap",
          "status": status},
+    ]}
+    if expected:
+        runner.require_recorded_lane(facts, index, head, targets)
+        return
+    with pytest.raises(ValueError, match="omits a required suite"):
+        runner.require_recorded_lane(facts, index, head, targets)
+
+
+@pytest.mark.parametrize(("suite", "status", "expected"), [
+    ("tests.test_verify_local_baseline", "passed", True),
+    ("test_verify_local_baseline", "passed", True),
+    ("tests.test_verify_local_baseline_lookalike", "passed", False),
+    ("tests.test_verify_local_baseline", "skipped", False),
+])
+def test_recorded_baseline_lane_requires_its_named_passing_suite(suite, status, expected):
+    head = "1" * 40
+    targets = runner.BASELINE_LANE_TARGETS
+    facts = {"subject_sha": head, "execution": {"command": runner.test_command(targets)}}
+    index = {"subject_sha": head, "tests": [
+        {"id": f"{suite}::test_rejects_bad_baseline", "status": status},
     ]}
     if expected:
         runner.require_recorded_lane(facts, index, head, targets)
@@ -251,6 +343,44 @@ def test_authenticated_main_m1_lane_uses_only_complete_exact_git_inventory(case)
         assert paths == list(answers)
     else:
         with pytest.raises(ValueError, match=r"protected (?:main|M1)"):
+            runner.authenticated_test_targets("team/skill", HEAD, api)
+
+
+@pytest.mark.parametrize("case", ["absent", "present", "symlink", "gitlink", "duplicate", "truncated"])
+def test_authenticated_baseline_lane_uses_only_exact_git_inventory(case):
+    root_sha, tests_sha, blob_sha = "2" * 40, "3" * 40, "4" * 40
+    baseline_entry = {"path": Path(runner.BASELINE_TEST_TARGETS[0]).name,
+                      "type": "blob", "mode": "100644", "sha": blob_sha}
+    entries = [baseline_entry]
+    if case == "absent":
+        entries = [{"path": "test_verify_local_baseline_extra.py", "type": "blob",
+                    "mode": "100644", "sha": blob_sha}]
+    elif case == "symlink":
+        baseline_entry["mode"] = "120000"
+    elif case == "gitlink":
+        baseline_entry.update(type="commit", mode="160000")
+    elif case == "duplicate":
+        entries.append(dict(baseline_entry))
+    tests = {"path": "tests", "type": "tree", "mode": "040000", "sha": tests_sha}
+    repo = "/repos/team/skill"
+    answers = {
+        f"{repo}/git/commits/{HEAD}": {"sha": HEAD, "tree": {"sha": root_sha}},
+        f"{repo}/git/trees/{root_sha}": {
+            "sha": root_sha, "truncated": False, "tree": [tests],
+        },
+        f"{repo}/git/trees/{tests_sha}": {
+            "sha": tests_sha, "truncated": case == "truncated", "tree": entries,
+        },
+    }
+
+    def api(path):
+        return answers[path]
+
+    if case in {"absent", "present"}:
+        expected = runner.BASELINE_LANE_TARGETS if case == "present" else runner.TEST_TARGETS
+        assert runner.authenticated_test_targets("team/skill", HEAD, api) == expected
+    else:
+        with pytest.raises(ValueError, match=r"protected (?:main|baseline)"):
             runner.authenticated_test_targets("team/skill", HEAD, api)
 
 
